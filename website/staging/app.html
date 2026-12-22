@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Health Record</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100dvh;padding:20px;color:white;background:radial-gradient(ellipse at 78% 20%,#466494,transparent 60%),linear-gradient(145deg,#121f39,#253452 60%,#553f58);font:15px system-ui}
+main{width:min(600px,100%);padding:clamp(20px,5vw,36px);background:#111e34ef;border:1px solid #ffffff29;border-radius:20px;box-shadow:0 26px 76px #0004}
+input,button,select{font:inherit;padding:12px;border-radius:9px;border:1px solid #ffffff30;color:inherit;background:#0a1528;width:100%;margin-top:10px}
+button{background:#aad5ff;color:#092143;font-weight:600;cursor:pointer}button:disabled{opacity:.6}h1{font-size:24px;margin:0}p{line-height:1.5;color:#c6d6eb}option{padding:6px}#prompt{white-space:pre-wrap;max-height:18vh;overflow:auto;font-size:14px}#logout{background:transparent;color:white;width:auto;float:right;margin:0;padding:6px 10px;font-size:13px}
+</style>
+<main><button hidden id="logout">Sign out</button><h1>Agent Health Record</h1>
+<p id="status" role="status">Checking your session…</p>
+<form id="login" hidden><label>Workstation mode<select id="mode"><option value="ghr">GUI only</option><option value="ahr">AHR · GUI + 78 tools</option><option value="review">Reviewer · switch between both</option></select></label><input type="password" autocomplete="current-password" aria-label="Password" placeholder="Password" required><button>Sign in</button></form>
+<form hidden id="choose"><input type="search" aria-label="Find a task or patient" placeholder="Search by task, patient or role">
+<select size="6" aria-label="Tasks"></select><p id="patients"></p><p id="prompt"></p><button>Open chart</button></form>
+<noscript>Enable JavaScript to open patient charts.</noscript></main>
+<script type="module">
+const $=id=>document.getElementById(id),login=$('login'),choose=$('choose'),status=$('status'),logout=$('logout');
+const search=choose.querySelector('input'),list=choose.querySelector('select'),open=choose.querySelector('button');
+let tasks=[],active;
+async function api(path,body){
+ const res=await fetch('/staging/'+path,{cache:'no-store',signal:AbortSignal.timeout(55000),...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
+ if(res.status===401){login.hidden=false;choose.hidden=logout.hidden=true;throw Error(path==='login'?'Check your password and retry.':'Sign in to open the private workstation.')}
+ if(!res.ok||res.redirected)throw Error(res.status===409?'A preview is busy. Retry shortly.':'Could not load records. Retry or choose another task.');
+ return res.json();
+}
+function preview(){
+ const t=tasks.find(t=>t.task_id===list.value);
+ $('patients').textContent=t?t.role+' · '+t.mrns.join(', '):'No matching tasks';
+ $('prompt').textContent=t?.prompt||'';
+ open.disabled=!t;
+}
+function filter(){
+ const q=search.value.toLowerCase().trim();
+ list.replaceChildren();
+ for(const t of tasks)if([t.task_id,t.role,...t.mrns,...t.target_accessions,t.prompt].join(' ').toLowerCase().includes(q))
+ list.add(new Option(t.task_id+' · '+t.mrns.length+' patient'+(t.mrns.length===1?'':'s'),t.task_id));
+ if(!q&&active)list.value=active;else if(list.length)list.selectedIndex=0;
+ preview();
+}
+async function start(pass){
+ login.querySelector('button').disabled=true;
+ try{
+  if(pass)await api('login',{password:pass,mode:$('mode').value});
+  const me=await api('api/me');
+  tasks=(await api('api/tasks')).tasks;active=me.activeTaskId;
+  login.reset();login.hidden=true;choose.hidden=logout.hidden=false;
+  status.textContent=tasks.length+' tasks · '+(me.activeArm==='ahr'?'Agent tools on':'GUI only')+(me.mode==='review'?' · Switch tools inside the desktop':' · Fixed for this session');
+  filter();
+  if(me.assigned&&tasks.length===1){list.value=tasks[0].task_id;choose.requestSubmit()}
+ }catch(e){status.textContent=e.message}
+ finally{login.querySelector('button').disabled=false}
+}
+login.onsubmit=e=>{e.preventDefault();start(login.querySelector('input').value)};
+search.oninput=filter;list.onchange=preview;list.ondblclick=()=>open.click();
+logout.onclick=async()=>{try{await api('logout',{});location.replace('/')}catch(e){status.textContent=e.message}};
+choose.onsubmit=async e=>{
+ e.preventDefault();if(open.disabled||!list.value)return;
+ const id=list.value;list.disabled=search.disabled=open.disabled=logout.disabled=true;
+ status.textContent='Opening '+id+'…';
+ try{
+  if(id!==active){active=null;const result=await api('api/tasks/'+encodeURIComponent(id)+'/launch',{});if(result.task.task_id!==id)throw Error('Task changed. Retry.')}
+  location.replace('/index.html#chart');
+ }catch(e){status.textContent=e.message;list.disabled=search.disabled=open.disabled=logout.disabled=false}
+};
+start();
+</script></html>

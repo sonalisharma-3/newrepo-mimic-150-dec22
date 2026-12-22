@@ -1,0 +1,33 @@
+{
+  "name": "hospital-desktop",
+  "version": "0.10.0",
+  "private": true,
+  "description": "Unbranded hospital desktop: EHR, PACS, pathology, laboratory, pharmacy, nursing, beds, monitoring, patient portal and payer portal.",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "workspaces": [
+    "server",
+    "packages/*",
+    "web/*"
+  ],
+  "scripts": {
+    "start": "node staging/server.mjs",
+    "test": "bash check-local.sh"
+  },
+  "devDependencies": {
+    "@cornerstonejs/core": "^5.17.1",
+    "@cornerstonejs/dicom-image-loader": "^5.17.1",
+    "@cornerstonejs/nifti-volume-loader": "^5.17.1",
+    "@cornerstonejs/tools": "^5.17.1",
+    "esbuild": "^0.28.2",
+    "openseadragon": "^5.0.1"
+  },
+  "dependencies": {
+    "cql-exec-fhir": "^2.2.0",
+    "cql-execution": "^3.3.2",
+    "onnxruntime-node": "^1.22.0",
+    "pg": "^8.23.1"
+  }
+}

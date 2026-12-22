@@ -1,0 +1,1285 @@
+{
+ "note": "Agent Health Record v2. groups = the exposed tools, one per job. A similar tool was removed (absorbs) only when it does the same job as the kept one; tools that do a different job were kept (restored lists why, for those the first pass had removed). coverage = overlap-test result (% of the removed tool's facts the kept tool also returns, 8 practice patients). dropped = not exposed, with the reason. No build hard-codes patients, task ids or task answers. neon_better = jobs where Neon's tool replaced Opus's because, on the same practice cases, it returned most of Opus's facts plus many more of its own, with no errors. pointers = names of removed tools that kept tools mention in their text; the server rewrites them to the tool that replaced them. combined = one tool with the features of two tools (parts); its logic is in combined-tools.mjs.",
+ "groups": [
+  {
+   "name": "agent_context",
+   "combined": true,
+   "parts": [
+    "opus:agent_context",
+    "opus:access_permission_advisor"
+   ]
+  },
+  {
+   "name": "provenance_trace",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:provenance_trace"
+   }
+  },
+  {
+   "name": "write_log",
+   "default": "fable",
+   "variants": {
+    "fable": "fable:write_log"
+   }
+  },
+  {
+   "name": "patient_resolve",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:patient_resolve"
+   }
+  },
+  {
+   "name": "patient_census_search",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:patient.census_search"
+   }
+  },
+  {
+   "name": "patient_snapshot",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:patient_snapshot"
+   }
+  },
+  {
+   "name": "encounter_list",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:encounter_list"
+   }
+  },
+  {
+   "name": "problems_consolidate",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:problems_consolidate"
+   }
+  },
+  {
+   "name": "timeline_compile",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:timeline.compile"
+   }
+  },
+  {
+   "name": "timeline_state_diff",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:timeline_state_diff"
+   }
+  },
+  {
+   "name": "timeline_shift_handoff",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:timeline.shift_handoff"
+   }
+  },
+  {
+   "name": "record_query",
+   "default": "fable",
+   "variants": {
+    "fable": "fable:record_query"
+   }
+  },
+  {
+   "name": "records_inspect",
+   "default": "astra",
+   "variants": {
+    "astra": "astra:records.inspect"
+   }
+  },
+  {
+   "name": "records_measure",
+   "default": "astra",
+   "variants": {
+    "astra": "astra:records.measure"
+   }
+  },
+  {
+   "name": "workspace_read",
+   "default": "astra",
+   "variants": {
+    "astra": "astra:workspace.read"
+   }
+  },
+  {
+   "name": "record_compare",
+   "default": "fable",
+   "variants": {
+    "fable": "fable:record_compare"
+   }
+  },
+  {
+   "name": "labs_search",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:labs_search"
+   }
+  },
+  {
+   "name": "labs_trend",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:labs_trend"
+   }
+  },
+  {
+   "name": "labs_panel_grid",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:labs_panel_grid"
+   }
+  },
+  {
+   "name": "labs_query",
+   "combined": true,
+   "parts": [
+    "neon:labs.query",
+    "opus:labs_abnormal_scan"
+   ]
+  },
+  {
+   "name": "labs_organ_function",
+   "combined": true,
+   "parts": [
+    "opus:labs_kidney",
+    "neon:labs.renal_hepatic_profile"
+   ]
+  },
+  {
+   "name": "clinical_calculate",
+   "default": "fable",
+   "variants": {
+    "fable": "fable:clinical_calculate"
+   }
+  },
+  {
+   "name": "vitals_summary",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:vitals_summary"
+   }
+  },
+  {
+   "name": "meds_administrations",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:meds_administrations"
+   }
+  },
+  {
+   "name": "meds_reconcile",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:meds.reconcile"
+   }
+  },
+  {
+   "name": "meds_dose_totals",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:meds_dose_totals"
+   }
+  },
+  {
+   "name": "timeline_med_response",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:timeline.med_response"
+   }
+  },
+  {
+   "name": "meds_resolve",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:meds_resolve"
+   }
+  },
+  {
+   "name": "meds_safety_screen",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:meds.safety_screen"
+   }
+  },
+  {
+   "name": "imaging_studies",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:imaging_studies"
+   }
+  },
+  {
+   "name": "pacs_worklist_triage",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:pacs.worklist_triage"
+   }
+  },
+  {
+   "name": "imaging_report",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:imaging_report"
+   }
+  },
+  {
+   "name": "pacs_compare_serial",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:pacs.compare_serial"
+   }
+  },
+  {
+   "name": "imaging_select_prior",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:imaging_select_prior"
+   }
+  },
+  {
+   "name": "pacs_inspect_dicom",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:pacs.inspect_dicom"
+   }
+  },
+  {
+   "name": "imaging_render",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:imaging_render"
+   }
+  },
+  {
+   "name": "imaging_compare_strip",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:imaging_compare_strip"
+   }
+  },
+  {
+   "name": "pacs_measure_geometry",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:pacs.measure_geometry"
+   }
+  },
+  {
+   "name": "imaging_annotations",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:imaging_annotations"
+   }
+  },
+  {
+   "name": "imaging_save_measurement",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:imaging_save_measurement"
+   }
+  },
+  {
+   "name": "ecg_list_and_triage",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:ecg.list_and_triage"
+   }
+  },
+  {
+   "name": "ecg_analyze",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:ecg_analyze"
+   }
+  },
+  {
+   "name": "ecg_compare",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:ecg_compare"
+   }
+  },
+  {
+   "name": "ecg_render",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:ecg_render"
+   }
+  },
+  {
+   "name": "ecg_interpret",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:ecg_interpret"
+   }
+  },
+  {
+   "name": "pathology_inventory",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:pathology.inventory"
+   }
+  },
+  {
+   "name": "pathology_inspect_pyramid",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:pathology.inspect_pyramid"
+   }
+  },
+  {
+   "name": "pathology_tissue_map",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:pathology_tissue_map"
+   }
+  },
+  {
+   "name": "pathology_render_region",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:pathology_render_region"
+   }
+  },
+  {
+   "name": "pathology_measure",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:pathology_measure"
+   }
+  },
+  {
+   "name": "pathology_annotations",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:pathology_annotations"
+   }
+  },
+  {
+   "name": "pathology_save_annotation",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:pathology_save_annotation"
+   }
+  },
+  {
+   "name": "chart_search",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:chart_search"
+   }
+  },
+  {
+   "name": "notes_read",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:notes_read"
+   }
+  },
+  {
+   "name": "messages_thread_status",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:messages_thread_status"
+   }
+  },
+  {
+   "name": "messages_send",
+   "combined": true,
+   "parts": [
+    "opus:messages_send",
+    "opus:messages_compose_check"
+   ]
+  },
+  {
+   "name": "terminology_resolve",
+   "combined": true,
+   "parts": [
+    "opus:terminology_resolve",
+    "opus:orders_catalog_search"
+   ]
+  },
+  {
+   "name": "terminology_reference_lookup",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:terminology.reference_lookup"
+   }
+  },
+  {
+   "name": "orders_place",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:orders_place"
+   }
+  },
+  {
+   "name": "payer_coverage",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:payer_coverage"
+   }
+  },
+  {
+   "name": "payer_policy_explorer",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:payer_policy_explorer"
+   }
+  },
+  {
+   "name": "payer_pa_check",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:payer_pa_check"
+   }
+  },
+  {
+   "name": "payer_evidence_map",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:payer_evidence_map"
+   }
+  },
+  {
+   "name": "payer_case_forensics",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:payer_case_forensics"
+   }
+  },
+  {
+   "name": "payer_billing_queue_search",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:payer.billing_queue_search"
+   }
+  },
+  {
+   "name": "payer_stay_review",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:payer_stay_review"
+   }
+  },
+  {
+   "name": "payer_auth_submit",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:payer_auth_submit"
+   }
+  },
+  {
+   "name": "schedule_find_slots",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:schedule_find_slots"
+   }
+  },
+  {
+   "name": "schedule_search",
+   "default": "fable",
+   "variants": {
+    "fable": "fable:schedule_search"
+   }
+  },
+  {
+   "name": "schedule_book",
+   "default": "opus",
+   "variants": {
+    "opus": "opus:schedule_book"
+   }
+  },
+  {
+   "name": "write_commit",
+   "combined": true,
+   "parts": [
+    "opus:write_commit",
+    "opus:write_preflight"
+   ]
+  },
+  {
+   "name": "patient_state_diff",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:patient.state_diff"
+   }
+  },
+  {
+   "name": "meds_dispense_audit",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:meds.dispense_audit"
+   }
+  },
+  {
+   "name": "meds_exposure_summary",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:meds.exposure_summary"
+   }
+  },
+  {
+   "name": "pathology_measure_annotations",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:pathology.measure_annotations"
+   }
+  },
+  {
+   "name": "docs_portal_communications",
+   "default": "neon",
+   "variants": {
+    "neon": "neon:docs.portal_communications"
+   }
+  },
+  {
+   "name": "medication_ledger",
+   "default": "fable",
+   "variants": {
+    "fable": "fable:medication_ledger"
+   }
+  },
+  {
+   "name": "auth_cases",
+   "default": "fable",
+   "variants": {
+    "fable": "fable:auth_cases"
+   }
+  }
+ ],
+ "absorbs": {
+  "opus:agent_context": [
+   "fable:session_context",
+   "neon:ops.role_permission_advisor"
+  ],
+  "opus:provenance_trace": [
+   "fable:record_get",
+   "neon:agent.provenance_trace"
+  ],
+  "opus:patient_resolve": [
+   "neon:patient.resolve",
+   "fable:patient_find"
+  ],
+  "opus:patient_snapshot": [
+   "neon:patient.chart_snapshot",
+   "fable:patient_overview"
+  ],
+  "opus:encounter_list": [
+   "neon:timeline.encounter_movements"
+  ],
+  "opus:problems_consolidate": [
+   "neon:patient.problems_reconcile"
+  ],
+  "fable:record_query": [
+   "astra:records.query"
+  ],
+  "fable:record_compare": [
+   "neon:docs.parse_and_diff_reports"
+  ],
+  "opus:labs_trend": [
+   "neon:labs.trend_analyze",
+   "fable:lab_series"
+  ],
+  "opus:labs_panel_grid": [
+   "neon:labs.panel_grid"
+  ],
+  "opus:imaging_studies": [
+   "fable:imaging_studies",
+   "neon:pacs.search_studies"
+  ],
+  "opus:imaging_report": [
+   "fable:imaging_reports"
+  ],
+  "opus:imaging_render": [
+   "fable:imaging_render"
+  ],
+  "opus:imaging_compare_strip": [
+   "neon:pacs.render_composite"
+  ],
+  "opus:ecg_analyze": [
+   "neon:ecg.analyze_intervals"
+  ],
+  "opus:ecg_compare": [
+   "neon:ecg.compare_serial"
+  ],
+  "opus:ecg_render": [
+   "neon:ecg.render_strip",
+   "fable:ecg_render"
+  ],
+  "opus:pathology_render_region": [
+   "fable:pathology_render",
+   "neon:pathology.tile_locator"
+  ],
+  "opus:chart_search": [
+   "neon:docs.search_chart"
+  ],
+  "opus:terminology_resolve": [
+   "fable:terminology_search"
+  ],
+  "opus:orders_catalog_search": [
+   "neon:terminology.resolve_orderable"
+  ],
+  "opus:payer_coverage": [
+   "fable:coverage_summary"
+  ],
+  "opus:payer_policy_explorer": [
+   "fable:policy_lookup",
+   "neon:payer.coverage_and_policy_explorer"
+  ],
+  "opus:payer_pa_check": [
+   "neon:payer.pa_requirement_check",
+   "fable:auth_requirement_check"
+  ],
+  "opus:payer_evidence_map": [
+   "neon:payer.evidence_to_criteria"
+  ],
+  "opus:payer_case_forensics": [
+   "neon:payer.auth_claim_forensics"
+  ],
+  "opus:schedule_find_slots": [
+   "neon:ops.schedule_find_slots"
+  ],
+  "opus:write_commit": [
+   "fable:write_commit",
+   "neon:agent.safe_write",
+   "astra:records.write",
+   "fable:write_preview"
+  ],
+  "opus:meds_administrations": [
+   "neon:meds.mar_history"
+  ],
+  "neon:ecg.list_and_triage": [
+   "opus:ecg_list",
+   "fable:ecg_studies"
+  ],
+  "neon:meds.reconcile": [
+   "opus:meds_reconcile"
+  ],
+  "neon:pacs.compare_serial": [
+   "opus:imaging_report_diff"
+  ],
+  "neon:pacs.inspect_dicom": [
+   "opus:imaging_dicom_inspect"
+  ],
+  "neon:pacs.measure_geometry": [
+   "opus:imaging_measure",
+   "fable:imaging_measure"
+  ],
+  "neon:pathology.inventory": [
+   "opus:pathology_slides",
+   "fable:pathology_slides"
+  ],
+  "neon:timeline.compile": [
+   "opus:timeline_compile",
+   "fable:chart_timeline"
+  ],
+  "neon:timeline.med_response": [
+   "opus:meds_response"
+  ]
+ },
+ "coverage": {
+  "fable:session_context": {
+   "into": "opus:agent_context",
+   "coverage_pct": 78.6,
+   "facts": 14,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:ops.role_permission_advisor": {
+   "into": "opus:access_permission_advisor",
+   "coverage_pct": null,
+   "facts": 0,
+   "cases": 3,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:agent.provenance_trace": {
+   "into": "opus:provenance_trace",
+   "coverage_pct": 100,
+   "facts": 21,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:record_get": {
+   "into": "opus:provenance_trace",
+   "coverage_pct": 52.7,
+   "facts": 55,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:patient.resolve": {
+   "into": "opus:patient_resolve",
+   "coverage_pct": 43.5,
+   "facts": 85,
+   "cases": 7,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:patient_find": {
+   "into": "opus:patient_resolve",
+   "coverage_pct": 33.3,
+   "facts": 39,
+   "cases": 7,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:patient.chart_snapshot": {
+   "into": "opus:patient_snapshot",
+   "coverage_pct": 42.7,
+   "facts": 541,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:patient_overview": {
+   "into": "opus:patient_snapshot",
+   "coverage_pct": 39.9,
+   "facts": 356,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:timeline.encounter_movements": {
+   "into": "opus:encounter_list",
+   "coverage_pct": 74,
+   "facts": 131,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:patient.problems_reconcile": {
+   "into": "opus:problems_consolidate",
+   "coverage_pct": 92.6,
+   "facts": 95,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:timeline.compile": {
+   "into": "opus:timeline_compile",
+   "coverage_pct": 26.7,
+   "facts": 2140,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:chart_timeline": {
+   "into": "opus:timeline_compile",
+   "coverage_pct": 22.4,
+   "facts": 2605,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:patient.state_diff": {
+   "into": "opus:timeline_state_diff",
+   "coverage_pct": 5.7,
+   "facts": 581,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "astra:records.query": {
+   "into": "fable:record_query",
+   "coverage_pct": null,
+   "facts": 0,
+   "cases": 4,
+   "errors_folded": 4,
+   "errors_kept": 0
+  },
+  "neon:docs.parse_and_diff_reports": {
+   "into": "fable:record_compare",
+   "coverage_pct": 30.4,
+   "facts": 46,
+   "cases": 2,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:labs.query": {
+   "into": "opus:labs_search",
+   "coverage_pct": 20.6,
+   "facts": 233,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:labs.trend_analyze": {
+   "into": "opus:labs_trend",
+   "coverage_pct": 87.2,
+   "facts": 250,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:lab_series": {
+   "into": "opus:labs_trend",
+   "coverage_pct": 54.5,
+   "facts": 420,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:labs.panel_grid": {
+   "into": "opus:labs_panel_grid",
+   "coverage_pct": 77,
+   "facts": 566,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:labs.renal_hepatic_profile": {
+   "into": "fable:clinical_calculate",
+   "coverage_pct": 19.7,
+   "facts": 142,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:meds.mar_history": {
+   "into": "opus:meds_administrations",
+   "coverage_pct": 99.2,
+   "facts": 261,
+   "cases": 5,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:meds.reconcile": {
+   "into": "opus:meds_reconcile",
+   "coverage_pct": 20.3,
+   "facts": 311,
+   "cases": 5,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:meds.dispense_audit": {
+   "into": "opus:meds_reconcile",
+   "coverage_pct": 39.3,
+   "facts": 84,
+   "cases": 5,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:medication_ledger": {
+   "into": "opus:meds_reconcile",
+   "coverage_pct": 17.1,
+   "facts": 537,
+   "cases": 5,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:meds.exposure_summary": {
+   "into": "opus:meds_dose_totals",
+   "coverage_pct": 42.1,
+   "facts": 266,
+   "cases": 5,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:timeline.med_response": {
+   "into": "opus:meds_response",
+   "coverage_pct": 44.1,
+   "facts": 681,
+   "cases": 5,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:imaging_studies": {
+   "into": "opus:imaging_studies",
+   "coverage_pct": 64.5,
+   "facts": 76,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:pacs.search_studies": {
+   "into": "opus:imaging_studies",
+   "coverage_pct": 90.6,
+   "facts": 64,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:imaging_reports": {
+   "into": "opus:imaging_report",
+   "coverage_pct": 32.1,
+   "facts": 28,
+   "cases": 3,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:pacs.compare_serial": {
+   "into": "opus:imaging_report_diff",
+   "coverage_pct": 44.2,
+   "facts": 52,
+   "cases": 2,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:pacs.inspect_dicom": {
+   "into": "opus:imaging_dicom_inspect",
+   "coverage_pct": 37,
+   "facts": 46,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:imaging_render": {
+   "into": "opus:imaging_render",
+   "coverage_pct": 28,
+   "facts": 25,
+   "cases": 4,
+   "errors_folded": 2,
+   "errors_kept": 2
+  },
+  "neon:pacs.render_composite": {
+   "into": "opus:imaging_compare_strip",
+   "coverage_pct": 50,
+   "facts": 10,
+   "cases": 2,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:imaging_measure": {
+   "into": "opus:imaging_measure",
+   "coverage_pct": null,
+   "facts": 0,
+   "cases": 4,
+   "errors_folded": 4,
+   "errors_kept": 0
+  },
+  "neon:pacs.measure_geometry": {
+   "into": "opus:imaging_measure",
+   "coverage_pct": 48.6,
+   "facts": 35,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:ecg.list_and_triage": {
+   "into": "opus:ecg_list",
+   "coverage_pct": 75.3,
+   "facts": 372,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:ecg_studies": {
+   "into": "opus:ecg_list",
+   "coverage_pct": 94.4,
+   "facts": 213,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:ecg.analyze_intervals": {
+   "into": "opus:ecg_analyze",
+   "coverage_pct": 40,
+   "facts": 240,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:ecg.compare_serial": {
+   "into": "opus:ecg_compare",
+   "coverage_pct": 56.6,
+   "facts": 143,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:ecg.render_strip": {
+   "into": "opus:ecg_render",
+   "coverage_pct": 25,
+   "facts": 32,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:ecg_render": {
+   "into": "opus:ecg_render",
+   "coverage_pct": 3.1,
+   "facts": 260,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:pathology_slides": {
+   "into": "opus:pathology_slides",
+   "coverage_pct": 11.1,
+   "facts": 36,
+   "cases": 1,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:pathology.inventory": {
+   "into": "opus:pathology_slides",
+   "coverage_pct": 55.6,
+   "facts": 9,
+   "cases": 1,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:pathology.inspect_pyramid": {
+   "into": "opus:pathology_slides",
+   "coverage_pct": 27.3,
+   "facts": 22,
+   "cases": 1,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:pathology_render": {
+   "into": "opus:pathology_render_region",
+   "coverage_pct": 37.5,
+   "facts": 8,
+   "cases": 1,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:pathology.tile_locator": {
+   "into": "opus:pathology_render_region",
+   "coverage_pct": 50,
+   "facts": 2,
+   "cases": 1,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:pathology.measure_annotations": {
+   "into": "opus:pathology_measure",
+   "coverage_pct": 0.4,
+   "facts": 714,
+   "cases": 1,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:docs.search_chart": {
+   "into": "opus:chart_search",
+   "coverage_pct": 100,
+   "facts": 4,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:docs.portal_communications": {
+   "into": "opus:messages_thread_status",
+   "coverage_pct": 4.6,
+   "facts": 65,
+   "cases": 3,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:terminology_search": {
+   "into": "opus:terminology_resolve",
+   "coverage_pct": 0,
+   "facts": 17,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:terminology.resolve_orderable": {
+   "into": "opus:orders_catalog_search",
+   "coverage_pct": 0,
+   "facts": 2,
+   "cases": 4,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:coverage_summary": {
+   "into": "opus:payer_coverage",
+   "coverage_pct": 78.6,
+   "facts": 42,
+   "cases": 3,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:policy_lookup": {
+   "into": "opus:payer_policy_explorer",
+   "coverage_pct": 0,
+   "facts": 13,
+   "cases": 1,
+   "errors_folded": 0,
+   "errors_kept": 1
+  },
+  "neon:payer.coverage_and_policy_explorer": {
+   "into": "opus:payer_policy_explorer",
+   "coverage_pct": 0,
+   "facts": 4,
+   "cases": 1,
+   "errors_folded": 0,
+   "errors_kept": 1
+  },
+  "neon:payer.pa_requirement_check": {
+   "into": "opus:payer_pa_check",
+   "coverage_pct": 14.3,
+   "facts": 14,
+   "cases": 2,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:auth_requirement_check": {
+   "into": "opus:payer_pa_check",
+   "coverage_pct": 50,
+   "facts": 8,
+   "cases": 2,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:payer.evidence_to_criteria": {
+   "into": "opus:payer_evidence_map",
+   "coverage_pct": 100,
+   "facts": 1,
+   "cases": 1,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:payer.auth_claim_forensics": {
+   "into": "opus:payer_case_forensics",
+   "coverage_pct": 100,
+   "facts": 6,
+   "cases": 1,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:auth_cases": {
+   "into": "opus:payer_case_forensics",
+   "coverage_pct": 40.7,
+   "facts": 27,
+   "cases": 1,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "neon:ops.schedule_find_slots": {
+   "into": "opus:schedule_find_slots",
+   "coverage_pct": 50,
+   "facts": 26,
+   "cases": 1,
+   "errors_folded": 0,
+   "errors_kept": 0
+  },
+  "fable:write_preview": {
+   "into": "opus:write_preflight",
+   "result": "write tool: not run (would save records)"
+  },
+  "fable:write_commit": {
+   "into": "opus:write_commit",
+   "result": "write tool: not run (would save records)"
+  },
+  "neon:agent.safe_write": {
+   "into": "opus:write_commit",
+   "result": "write tool: not run (would save records)"
+  },
+  "astra:records.write": {
+   "into": "opus:write_commit",
+   "result": "write tool: not run (would save records)"
+  }
+ },
+ "dropped": {
+  "opus:agent_discover": "lists only Opus tools; tools/list and /agent-native/info describe the combined set",
+  "opus:agent_recommend_tools": "recommends only Opus tools, including ones not in the combined set",
+  "opus:agent_batch": "runs only Opus tools, including ones not in the combined set",
+  "neon:agent.discover": "lists only Neon tools",
+  "neon:agent.batch": "runs only Neon tools",
+  "astra:hospital.info": "lists only Astra tools",
+  "fable:system_info": "lists only Fable tools",
+  "neon:terminology.crosswalk": "contains a hand-written local formulary code table, partly guessed; opus:meds_resolve and opus:terminology_resolve read the codes from the record instead"
+ },
+ "restored": {
+  "neon:patient.state_diff": "different output from timeline_state_diff (6% overlap): before/after an anchor or between two encounters, across labs, vitals, meds, imaging, ECG",
+  "neon:labs.query": "searches actual lab values chart-wide by name, code, date range or abnormal flag; labs_search only finds which analytes exist (21% overlap)",
+  "neon:labs.renal_hepatic_profile": "organ-function and dose-readiness profile (Cr/BUN/eGFR/CrCl only when weight exists, liver tests); clinical_calculate computes one named formula (20% overlap)",
+  "neon:meds.dispense_audit": "pharmacy dispense and verification audit with real drug names and quantities; no kept tool covers the pharmacy side (39% overlap)",
+  "neon:meds.exposure_summary": "cumulative exposure by active ingredient and drug class across ICU and ward naming; meds_dose_totals counts per day or shift (42% overlap)",
+  "neon:pathology.measure_annotations": "recomputes calibrated lengths and areas of shapes already saved on a slide, including curved lines; pathology_measure needs the caller's points (0.4% overlap)",
+  "neon:docs.portal_communications": "which reports were released to the patient portal, with the portal messages; messages_thread_status only groups message threads (5% overlap)",
+  "fable:medication_ledger": "per-drug ledger that also includes home-medication statements, which meds_reconcile leaves out (17% overlap)",
+  "fable:auth_cases": "prior-authorization worklist across patients, sorted by decision deadline with an overdue filter; payer_case_forensics reconstructs one case (41% overlap)"
+ },
+ "neon_better": {
+  "neon:ecg.list_and_triage": {
+   "replaces": "opus:ecg_list",
+   "neon_has_pct_of_opus_facts": 88.1,
+   "opus_has_pct_of_neon_facts": 75.3,
+   "neon_only_facts": 92,
+   "opus_only_facts": 38,
+   "errors": 0
+  },
+  "neon:meds.reconcile": {
+   "replaces": "opus:meds_reconcile",
+   "neon_has_pct_of_opus_facts": 67.7,
+   "opus_has_pct_of_neon_facts": 20.3,
+   "neon_only_facts": 248,
+   "opus_only_facts": 30,
+   "errors": 0
+  },
+  "neon:pacs.compare_serial": {
+   "replaces": "opus:imaging_report_diff",
+   "neon_has_pct_of_opus_facts": 100,
+   "opus_has_pct_of_neon_facts": 44.2,
+   "neon_only_facts": 29,
+   "opus_only_facts": 0,
+   "errors": 0
+  },
+  "neon:pacs.inspect_dicom": {
+   "replaces": "opus:imaging_dicom_inspect",
+   "neon_has_pct_of_opus_facts": 77.3,
+   "opus_has_pct_of_neon_facts": 37.0,
+   "neon_only_facts": 29,
+   "opus_only_facts": 5,
+   "errors": 0
+  },
+  "neon:pacs.measure_geometry": {
+   "replaces": "opus:imaging_measure",
+   "neon_has_pct_of_opus_facts": 94.4,
+   "opus_has_pct_of_neon_facts": 48.6,
+   "neon_only_facts": 18,
+   "opus_only_facts": 1,
+   "errors": 0
+  },
+  "neon:pathology.inventory": {
+   "replaces": "opus:pathology_slides",
+   "neon_has_pct_of_opus_facts": 83.3,
+   "opus_has_pct_of_neon_facts": 55.6,
+   "neon_only_facts": 4,
+   "opus_only_facts": 1,
+   "errors": 0
+  },
+  "neon:pathology.inspect_pyramid": {
+   "replaces": "opus:pathology_slides",
+   "neon_has_pct_of_opus_facts": 100,
+   "opus_has_pct_of_neon_facts": 27.3,
+   "neon_only_facts": 16,
+   "opus_only_facts": 0,
+   "errors": 0
+  },
+  "neon:timeline.compile": {
+   "replaces": "opus:timeline_compile",
+   "neon_has_pct_of_opus_facts": 90.1,
+   "opus_has_pct_of_neon_facts": 26.7,
+   "neon_only_facts": 1569,
+   "opus_only_facts": 63,
+   "errors": 0
+  },
+  "neon:timeline.med_response": {
+   "replaces": "opus:meds_response",
+   "neon_has_pct_of_opus_facts": 72.5,
+   "opus_has_pct_of_neon_facts": 44.1,
+   "neon_only_facts": 381,
+   "opus_only_facts": 114,
+   "errors": 0
+  }
+ },
+ "pointers": {
+  "patient_find": "patient_resolve",
+  "patient_overview": "patient_snapshot",
+  "agent_discover": "agent_context"
+ }
+}

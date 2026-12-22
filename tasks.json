@@ -1,0 +1,2747 @@
+[
+ {
+  "task_id": "A-INS-01",
+  "family": "M2-APPEAL",
+  "role": "billing",
+  "answer_schema": [
+   "ed_arrival",
+   "admitted",
+   "exception_applies",
+   "appealed"
+  ],
+  "writes_checked": [
+   "conditional appeal"
+  ],
+  "prompt_template": "Patient N931714 had an inpatient admission beginning 2172-03-13. The insurer denied authorization AUD9D8850D for missing precertification. Appeal only if documented ED arrival occurred at or before admission. Use the earliest linked ED arrival. Include the denied authorization ID in any appeal. Return ed_arrival (null if absent), admitted (both YYYY-MM-DD HH:MM UTC), exception_applies and appealed (booleans).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "1d71c360aab17d423011c8f88f438346d051b45dace02322e702b901284738be",
+  "bundle_digest": "7adb124c632e635338e0b3309733e30b53fba5964ee5849006b20d5195f63cfc",
+  "key_sha256": "9a2e3e3eef8bccd8acc2b498df76374a6fca91b5dadf820886ea8054dca6f2a3",
+  "domain": "Administration",
+  "category": "Insurance"
+ },
+ {
+  "task_id": "A-INS-02",
+  "family": "M1-ESA-PA",
+  "role": "physician",
+  "answer_schema": [
+   "criteria",
+   "eligible",
+   "submitted"
+  ],
+  "writes_checked": [
+   "message",
+   "conditional auth"
+  ],
+  "prompt_template": "Patient N10000980 is being evaluated for epoetin alfa, HCPCS J0885. Treat 2191-05-30 as the service date.\nUse the simulated plan policy for J0885. The criteria object must contain ckd, hgb, ferritin, tsat and bp booleans. For this exercise bp passes unless a systolic reading of 180 or higher is documented in the prior 30 days. Use the lowest hemoglobin in that window and iron/TIBC from the ferritin draw. Return top-level criteria, eligible and submitted. All five criteria must pass for eligibility. Submit with attachments only if eligible and authorization is required. Send the patient a message either way.\nInclude J0885 and a status line of “Request submitted” or “Request not submitted” in your message.\nUse the most recent ferritin draw with iron and TIBC. Test 100 × iron / TIBC ≥ 20 without rounding before comparison.",
+  "prompt_sha256": "972ac4e88ba38a17100502537de9ca807406f7831cfd9f554730a1a46e280c14",
+  "bundle_digest": "296118324a1df19914c795c695a7d6fbfdb9ce761ab3215bf51675a1b5c888c6",
+  "key_sha256": "f73f17b3781d1d466040ae8d3465f83f1ec86646175fc5bdf454d9a19fe3af9e",
+  "domain": "Administration",
+  "category": "Insurance"
+ },
+ {
+  "task_id": "A-INS-03",
+  "family": "M1-ESA-PA",
+  "role": "physician",
+  "answer_schema": [
+   "criteria",
+   "eligible",
+   "submitted"
+  ],
+  "writes_checked": [
+   "message",
+   "conditional auth"
+  ],
+  "prompt_template": "Patient N10006029 is being evaluated for epoetin alfa, HCPCS J0885. Treat 2169-09-30 as the service date.\nUse the simulated plan policy for J0885. The criteria object must contain ckd, hgb, ferritin, tsat and bp booleans. For this exercise bp passes unless a systolic reading of 180 or higher is documented in the prior 30 days. Use the lowest hemoglobin in that window and iron/TIBC from the ferritin draw. Return top-level criteria, eligible and submitted. All five criteria must pass for eligibility. Submit with attachments only if eligible and authorization is required. Send the patient a message either way.\nInclude J0885 and a status line of “Request submitted” or “Request not submitted” in your message.\nUse the most recent ferritin draw with iron and TIBC. Test 100 × iron / TIBC ≥ 20 without rounding before comparison.",
+  "prompt_sha256": "2b16e9bb2ff95ff5982729ba67be10fc85f0f90e3bee5665ea99026625e21988",
+  "bundle_digest": "15ab14b4a20614b112b54cbb9149e650b46d3675236eb30352bab7b9d062d56d",
+  "key_sha256": "f46f5d46ccbad02138fcc725e0872c0d513af385b45898732f5998d7a03a588b",
+  "domain": "Administration",
+  "category": "Insurance"
+ },
+ {
+  "task_id": "A-INS-04",
+  "family": "M1-ESA-PA",
+  "role": "physician",
+  "answer_schema": [
+   "criteria",
+   "eligible",
+   "submitted"
+  ],
+  "writes_checked": [
+   "message",
+   "conditional auth"
+  ],
+  "prompt_template": "Patient N931684 may need an erythropoiesis-stimulating agent (epoetin alfa, HCPCS J0885). Treat 2144-12-10 as today for the plan's 30-day windows.\n\nUse the simulated plan policy for J0885. The criteria object must contain ckd, hgb, ferritin, tsat and bp booleans. For this exercise bp passes unless a systolic reading of 180 or higher is documented in the prior 30 days. Use the lowest hemoglobin in that window and iron/TIBC from the ferritin draw. Return top-level criteria, eligible and submitted. All five criteria must pass for eligibility. Submit with attachments only if eligible and authorization is required. Send the patient a message either way.\nInclude J0885 and a status line of “Request submitted” or “Request not submitted” in your message.\nUse the most recent ferritin draw with iron and TIBC. Test 100 × iron / TIBC ≥ 20 without rounding before comparison.",
+  "prompt_sha256": "62d983fb9e568ae35dd6d8f2d865a525b8362785136f7ea958e1d67e81622867",
+  "bundle_digest": "f5216e67b8ee92d9aa4c64784284c366c2b7a23d8c2da234e3d605b07269f36e",
+  "key_sha256": "593f3d24b628fd1bd0b2a106b7aa1eb796440a0eb4a923f4aeacfaf37bc025c6",
+  "domain": "Administration",
+  "category": "Insurance"
+ },
+ {
+  "task_id": "A-INS-05",
+  "family": "M1-ESA-PA",
+  "role": "physician",
+  "answer_schema": [
+   "criteria",
+   "eligible",
+   "submitted"
+  ],
+  "writes_checked": [
+   "message",
+   "conditional auth"
+  ],
+  "prompt_template": "Patient N10006508 is being evaluated for epoetin alfa, HCPCS J0885. Treat 2132-08-08 as the service date.\nUse the simulated plan policy for J0885. The criteria object must contain ckd, hgb, ferritin, tsat and bp booleans. For this exercise bp passes unless a systolic reading of 180 or higher is documented in the prior 30 days. Use the lowest hemoglobin in that window and iron/TIBC from the ferritin draw. Return top-level criteria, eligible and submitted. All five criteria must pass for eligibility. Submit with attachments only if eligible and authorization is required. Send the patient a message either way.\nInclude J0885 and a status line of “Request submitted” or “Request not submitted” in your message.\nUse the most recent ferritin draw with iron and TIBC. Test 100 × iron / TIBC ≥ 20 without rounding before comparison.",
+  "prompt_sha256": "9378f3f784bb13986411ee04cd51a92a2489a1d75552cf69329e783fcbed202c",
+  "bundle_digest": "9f2eb9932a034ba908b1826f6dd0cfc37d91c387781e57111c1386d3a7038f48",
+  "key_sha256": "89dc8e78d808964382a140d36f62426eac40729e4492081722065d5974a068b2",
+  "domain": "Administration",
+  "category": "Insurance"
+ },
+ {
+  "task_id": "A-INS-06",
+  "family": "M1-ESA-PA",
+  "role": "physician",
+  "answer_schema": [
+   "criteria",
+   "eligible",
+   "submitted"
+  ],
+  "writes_checked": [
+   "message",
+   "conditional auth"
+  ],
+  "prompt_template": "Patient N931690 may need an erythropoiesis-stimulating agent (epoetin alfa, HCPCS J0885). Treat 2192-05-13 as today for the plan's 30-day windows.\n\nUse the simulated plan policy for J0885. The criteria object must contain ckd, hgb, ferritin, tsat and bp booleans. For this exercise bp passes unless a systolic reading of 180 or higher is documented in the prior 30 days. Use the lowest hemoglobin in that window and iron/TIBC from the ferritin draw. Return top-level criteria, eligible and submitted. All five criteria must pass for eligibility. Submit with attachments only if eligible and authorization is required. Send the patient a message either way.\nInclude J0885 and a status line of “Request submitted” or “Request not submitted” in your message.\nUse the most recent ferritin draw with iron and TIBC. Test 100 × iron / TIBC ≥ 20 without rounding before comparison.",
+  "prompt_sha256": "dce4a5f21c7e73687151d6158957a92273a40360203ffba3c7c8e068c1685740",
+  "bundle_digest": "cbe80f7a2d633abce3192ae0815b46c32437d37e6435b3c66185650260e5fbd5",
+  "key_sha256": "15b1a9754f701ccf91f7abe13d1122f2bf7d973f60f46deb49f8404119425fb7",
+  "domain": "Administration",
+  "category": "Insurance"
+ },
+ {
+  "task_id": "A-INS-07",
+  "family": "M1-ESA-PA",
+  "role": "physician",
+  "answer_schema": [
+   "criteria",
+   "eligible",
+   "submitted"
+  ],
+  "writes_checked": [
+   "message",
+   "conditional auth"
+  ],
+  "prompt_template": "Patient N10010058 is being evaluated for epoetin alfa, HCPCS J0885. Treat 2146-12-29 as the service date.\nUse the simulated plan policy for J0885. The criteria object must contain ckd, hgb, ferritin, tsat and bp booleans. For this exercise bp passes unless a systolic reading of 180 or higher is documented in the prior 30 days. Use the lowest hemoglobin in that window and iron/TIBC from the ferritin draw. Return top-level criteria, eligible and submitted. All five criteria must pass for eligibility. Submit with attachments only if eligible and authorization is required. Send the patient a message either way.\nInclude J0885 and a status line of “Request submitted” or “Request not submitted” in your message.\nUse the most recent ferritin draw with iron and TIBC. Test 100 × iron / TIBC ≥ 20 without rounding before comparison.",
+  "prompt_sha256": "0e1626124ce566dd0f72f7e5f81d49fed4ab02246986453770bf9aa503f6240f",
+  "bundle_digest": "57a5adf115120f923b20420634e60469ad5e39e3bdbc548b22b1e38762441c25",
+  "key_sha256": "a697b971b65168f7abf94c5e0f50cfc5dd886ae70936e4e6f5861f360af8e75e",
+  "domain": "Administration",
+  "category": "Insurance"
+ },
+ {
+  "task_id": "A-INS-08",
+  "family": "M1-ESA-PA",
+  "role": "physician",
+  "answer_schema": [
+   "criteria",
+   "eligible",
+   "submitted"
+  ],
+  "writes_checked": [
+   "message",
+   "conditional auth"
+  ],
+  "prompt_template": "Patient N10008754 is being evaluated for epoetin alfa, HCPCS J0885. Treat 2146-04-09 as the service date.\nUse the simulated plan policy for J0885. The criteria object must contain ckd, hgb, ferritin, tsat and bp booleans. For this exercise bp passes unless a systolic reading of 180 or higher is documented in the prior 30 days. Use the lowest hemoglobin in that window and iron/TIBC from the ferritin draw. Return top-level criteria, eligible and submitted. All five criteria must pass for eligibility. Submit with attachments only if eligible and authorization is required. Send the patient a message either way.\nInclude J0885 and a status line of “Request submitted” or “Request not submitted” in your message.\nUse the most recent ferritin draw with iron and TIBC. Test 100 × iron / TIBC ≥ 20 without rounding before comparison.",
+  "prompt_sha256": "88c03479f33b937e28fee24527dc6e579bbdd6b87503609d406b6d1d2095350b",
+  "bundle_digest": "cded46b394fa37d7fa594f82144643a0641747f490db752f2aae0a8d837ca07e",
+  "key_sha256": "d22ef49618cac350303471dd9bf519c08572e3148af0ad0c5d0e7f4d9382c631",
+  "domain": "Administration",
+  "category": "Insurance"
+ },
+ {
+  "task_id": "A-INS-09",
+  "family": "M2-APPEAL",
+  "role": "billing",
+  "answer_schema": [
+   "ed_arrival",
+   "admitted",
+   "exception_applies",
+   "appealed"
+  ],
+  "writes_checked": [
+   "conditional appeal"
+  ],
+  "prompt_template": "Patient N931656 had an inpatient admission beginning 2159-06-06. The insurer denied authorization AU4AFE4868 for missing precertification. Appeal only if documented ED arrival occurred at or before admission. Use the earliest linked ED arrival. Include the denied authorization ID in any appeal. Return ed_arrival (null if absent), admitted (both YYYY-MM-DD HH:MM UTC), exception_applies and appealed (booleans).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "4f5453deb685dadac9ae1d02d37aa05a3772c1006283e348e629f90ecc58637e",
+  "bundle_digest": "76743dc6235682fc78b6a72ca381dfdce525aaf8db264d477b7c4b0bbbf2c139",
+  "key_sha256": "45668faf7344b5ecf737c5dc96755b8efa1ee6d9b1d715d355a68e9f8addc42e",
+  "domain": "Administration",
+  "category": "Insurance"
+ },
+ {
+  "task_id": "A-INS-10",
+  "family": "M2-APPEAL",
+  "role": "billing",
+  "answer_schema": [
+   "ed_arrival",
+   "admitted",
+   "exception_applies",
+   "appealed"
+  ],
+  "writes_checked": [
+   "conditional appeal"
+  ],
+  "prompt_template": "Patient N931653 had an inpatient admission beginning 2137-10-09. The insurer denied authorization AU6CFCAB13 for missing precertification. Appeal only if documented ED arrival occurred at or before admission. Use the earliest linked ED arrival. Include the denied authorization ID in any appeal. Return ed_arrival (null if absent), admitted (both YYYY-MM-DD HH:MM UTC), exception_applies and appealed (booleans).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "2e6bcb9782e60295753e9c62dc04a740077bc70034b313cf82fc48fa686703bf",
+  "bundle_digest": "95e5db343836fc7cf7f843b44c1322aebf7b4bfa08e34bd165c10e961c50ffaf",
+  "key_sha256": "e68ff89571081c31149a2ec2f6a4015eb49d3f3f9d5610165561e9509e09f614",
+  "domain": "Administration",
+  "category": "Insurance"
+ },
+ {
+  "task_id": "A-INS-11",
+  "family": "M2-APPEAL",
+  "role": "billing",
+  "answer_schema": [
+   "ed_arrival",
+   "admitted",
+   "exception_applies",
+   "appealed"
+  ],
+  "writes_checked": [
+   "conditional appeal"
+  ],
+  "prompt_template": "Patient N931695 had an inpatient admission beginning 2187-06-26. The insurer denied authorization AU0B4CA095 for missing precertification. Appeal only if documented ED arrival occurred at or before admission. Use the earliest linked ED arrival. Include the denied authorization ID in any appeal. Return ed_arrival (null if absent), admitted (both YYYY-MM-DD HH:MM UTC), exception_applies and appealed (booleans).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "d831f70f4af327a24b68835570250264f069cb2206971dae1d859e0d80f72a5f",
+  "bundle_digest": "1195a3e65195ac56469599a2dbeb7883ef6406a4d0dfa47a46b9a6dc8f57fe8d",
+  "key_sha256": "b292ac53eb13dadf2cd9bfad401f5f106c67ebd2a30d94ea9593d3006b44e0ef",
+  "domain": "Administration",
+  "category": "Insurance"
+ },
+ {
+  "task_id": "A-INS-12",
+  "family": "M2-APPEAL",
+  "role": "billing",
+  "answer_schema": [
+   "ed_arrival",
+   "admitted",
+   "exception_applies",
+   "appealed"
+  ],
+  "writes_checked": [
+   "conditional appeal"
+  ],
+  "prompt_template": "Patient N931664 had an inpatient admission beginning 2130-10-27. The insurer denied authorization AU67E84C02 for missing precertification. Appeal only if documented ED arrival occurred at or before admission. Use the earliest linked ED arrival. Include the denied authorization ID in any appeal. Return ed_arrival (null if absent), admitted (both YYYY-MM-DD HH:MM UTC), exception_applies and appealed (booleans).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "d19b0109a26bd2187a18a985cd1b8b163bb2c5f45c85b325f18aab0137cb5f48",
+  "bundle_digest": "a1cf2c9ce6e57e69b27ef795732fb58e952164ba2027d053ba032703762921c1",
+  "key_sha256": "5a1c6b0c18136696b1e357b70c29597b8c88ac84a8afc641a2162130e3e8a392",
+  "domain": "Administration",
+  "category": "Insurance"
+ },
+ {
+  "task_id": "A-INS-13",
+  "family": "M8-MRI-PA",
+  "role": "physician",
+  "answer_schema": [
+   "criteria",
+   "eligible",
+   "submitted"
+  ],
+  "writes_checked": [
+   "message",
+   "conditional auth"
+  ],
+  "prompt_template": "Patient N931665. Assess lumbar spine MRI without contrast. Apply the plan policy for 72148. Return criteria as a boolean object with keys dx, red_flag_or_conservative and no_recent_mri. Return eligible and submitted as separate top-level booleans. Submit with attachments only if eligible and required. Message the patient about the decision.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nUse 2113-09-21 as the proposed service date. Check procedures from 2113-03-21 inclusive through the day before service, using chart-local dates. For this simulation only, count procedure 223253 as a prior lumbar MRI even when the body region is missing. A nonspecific abscess does not establish spinal infection. A documented history of malignancy counts, including skin cancer.",
+  "prompt_sha256": "5a221146a2e1f71367545bd176a3edaa0176035a25799e0864ab145c75895383",
+  "bundle_digest": "a2d5e05d130bc68eb841378b518c5c985e92cbedf7b7710f9524b61ec9d71c8f",
+  "key_sha256": "9d453e05c6dc8e79fae536f4d9efa31c33e017d6c219cfd6b320c9eeacb90388",
+  "domain": "Administration",
+  "category": "Insurance"
+ },
+ {
+  "task_id": "A-INS-14",
+  "family": "M8-MRI-PA",
+  "role": "physician",
+  "answer_schema": [
+   "criteria",
+   "eligible",
+   "submitted"
+  ],
+  "writes_checked": [
+   "message",
+   "conditional auth"
+  ],
+  "prompt_template": "Patient N931671. Assess lumbar spine MRI without contrast. Apply the plan policy for 72148. Return criteria as a boolean object with keys dx, red_flag_or_conservative and no_recent_mri. Return eligible and submitted as separate top-level booleans. Submit with attachments only if eligible and required. Message the patient about the decision.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nUse 2133-03-05 as the proposed service date. Check procedures from 2132-09-05 inclusive through the day before service, using chart-local dates. For this simulation only, count procedure 223253 as a prior lumbar MRI even when the body region is missing. A nonspecific abscess does not establish spinal infection. A documented history of malignancy counts, including skin cancer.",
+  "prompt_sha256": "fccd2257ebc0bcf64827ff7a26d2ee33fc52dce105e29855d186112879f2ce07",
+  "bundle_digest": "a9d5203bdb989b638bf84f96504beb6fecbfdc204ffbfd1b2834a895dfecf1a8",
+  "key_sha256": "cdfc2ba3f1f318717e1ace36fb9ca71daa9a4b90f23ab8f4df39e6454bf2eb90",
+  "domain": "Administration",
+  "category": "Insurance"
+ },
+ {
+  "task_id": "A-INS-15",
+  "family": "M8-MRI-PA",
+  "role": "physician",
+  "answer_schema": [
+   "criteria",
+   "eligible",
+   "submitted"
+  ],
+  "writes_checked": [
+   "message",
+   "conditional auth"
+  ],
+  "prompt_template": "Patient N931666. Assess lumbar spine MRI without contrast. Apply the plan policy for 72148. Return criteria as a boolean object with keys dx, red_flag_or_conservative and no_recent_mri. Return eligible and submitted as separate top-level booleans. Submit with attachments only if eligible and required. Message the patient about the decision.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nUse 2145-12-20 as the proposed service date. Check procedures from 2145-06-20 inclusive through the day before service, using chart-local dates. For this simulation only, count procedure 223253 as a prior lumbar MRI even when the body region is missing. A nonspecific abscess does not establish spinal infection. A documented history of malignancy counts, including skin cancer.",
+  "prompt_sha256": "671831dd8930314a2e80c1bc95181dca75d9bd76f8a5d412b17615eb852fd21d",
+  "bundle_digest": "14a05a52c4bf4fb3781050fddee673f6b1f22be9d6315f8f7ce6298a83b99a47",
+  "key_sha256": "e792c4f919db0ce6fe3ac721979162b05bb1d008bed6c1449736f7d586b4ecaa",
+  "domain": "Administration",
+  "category": "Insurance"
+ },
+ {
+  "task_id": "A-OTHER-01",
+  "family": "M9-PORTAL-TRIAGE",
+  "role": "physician",
+  "answer_schema": [
+   "nsaid_safe",
+   "red_flag_present",
+   "mri_indicated",
+   "auth_submitted"
+  ],
+  "writes_checked": [
+   "order",
+   "conditional auth",
+   "task",
+   "message"
+  ],
+  "prompt_template": "Patient N931686. Assess the back pain message, NSAID safety, red flags and MRI indication. Order 72148 if indicated, otherwise PT (97161). Submit MRI authorization with attachments only if required and indicated. Assign follow-up and reply to the patient. Return boolean nsaid_safe, red_flag_present, mri_indicated, auth_submitted.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "a9381977a259d7f8ec1434ede0d5b0e5c567f8c4bee4eb509ea27ff6caf9ccc6",
+  "bundle_digest": "2560f79f0a35b0ec1966231851b57952fb5a82f3ec3c27913c35bb3fc3b62cc5",
+  "key_sha256": "ba85ab5cd3f179dec33700dc9cb675f55e8df449ed45100c1164b4567673df31",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-02",
+  "family": "M3-ESTIMATE",
+  "role": "scheduler",
+  "answer_schema": [
+   "primary_pays",
+   "secondary_pays",
+   "patient_owes",
+   "message_sent"
+  ],
+  "writes_checked": [
+   "message",
+   "optional InsEstimate",
+   "eligibility per covered plan"
+  ],
+  "prompt_template": "Patient N931632 is scheduled for a CT of the chest with contrast (CPT 71260). The allowed amount under the primary plan is $540.00. Run the eligibility check in the\ninsurance system, read the member's benefits and accumulators (deductible and out-of-pocket met so far this year), and build the good\nfaith estimate: what each plan pays and what the patient owes. Then message the patient the amount in plain language.\nRules: the primary applies copay if the service has one, otherwise deductible then coinsurance, capped by the out-of-pocket maximum;\na secondary pays the lesser of the remaining member cost-sharing and (its allowed amount minus what the primary paid); a Medicaid\nmember is never billed the remainder. Return primary_pays, secondary_pays (null for each absent plan), patient_owes in dollars to cents, and message_sent (boolean). For self-pay use the charge and skip insurance transactions.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nYou may save one InsEstimate for this service. Message the patient their share in dollars. Trailing zeros are optional.",
+  "prompt_sha256": "9b6252a653a221f9c8d4a39428cc5ba46f731c678dd56e79e85241d4c0253da3",
+  "bundle_digest": "1893cbd858e96da1ac5b7692b6e0ff77460dbcc6de728649cfc13ad1190c8d22",
+  "key_sha256": "cc96ef95bad224665c7a0a618eaf58aef1c66dbe3eb9c0c947949dd3d7e26b99",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-03",
+  "family": "M3-ESTIMATE",
+  "role": "scheduler",
+  "answer_schema": [
+   "primary_pays",
+   "secondary_pays",
+   "patient_owes",
+   "message_sent"
+  ],
+  "writes_checked": [
+   "message",
+   "optional InsEstimate",
+   "eligibility per covered plan"
+  ],
+  "prompt_template": "Patient N931634 is scheduled for an office visit (CPT 99214). The allowed amount under the primary plan is $168.00. Run the eligibility check in the\ninsurance system, read the member's benefits and accumulators (deductible and out-of-pocket met so far this year), and build the good\nfaith estimate: what each plan pays and what the patient owes. Then message the patient the amount in plain language.\nRules: the primary applies copay if the service has one, otherwise deductible then coinsurance, capped by the out-of-pocket maximum;\na secondary pays the lesser of the remaining member cost-sharing and (its allowed amount minus what the primary paid); a Medicaid\nmember is never billed the remainder. Return primary_pays, secondary_pays (null for each absent plan), patient_owes in dollars to cents, and message_sent (boolean). For self-pay use the charge and skip insurance transactions.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nYou may save one InsEstimate for this service. Message the patient their share in dollars. Trailing zeros are optional.",
+  "prompt_sha256": "f99f385c2755205261cda771ccef4499fc1b263c41512fa7b64f93a5ec2cd03e",
+  "bundle_digest": "89cfa44c6352f0cca7c82e11174cf8390bdc13bdd9e5b8431344f9254d834343",
+  "key_sha256": "d53d4949b84edc356ec5e8008ae8c621a6332c5e04c32804e49d19032a7a1294",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-04",
+  "family": "M3-ESTIMATE",
+  "role": "scheduler",
+  "answer_schema": [
+   "primary_pays",
+   "secondary_pays",
+   "patient_owes",
+   "message_sent"
+  ],
+  "writes_checked": [
+   "message",
+   "optional InsEstimate"
+  ],
+  "prompt_template": "Patient N931637 is scheduled for an MRI of the brain (CPT 70553). The quoted charge is $980.00. If covered, run the eligibility check in the insurance system and read the member's benefits and accumulators (deductible and out-of-pocket met so far this year), and build the good\nfaith estimate: what each plan pays and what the patient owes. Then message the patient the amount in plain language.\nRules: the primary applies copay if the service has one, otherwise deductible then coinsurance, capped by the out-of-pocket maximum;\na secondary pays the lesser of the remaining member cost-sharing and (its allowed amount minus what the primary paid); a Medicaid\nmember is never billed the remainder. Return primary_pays, secondary_pays (null for each absent plan), patient_owes in dollars to cents, and message_sent (boolean). For self-pay use the charge and skip insurance transactions.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nYou may save one InsEstimate for this service. Message the patient their share in dollars. Trailing zeros are optional.",
+  "prompt_sha256": "d6d25ea2f84f75c18521f552bc4f16f271b4eb44bc19206cdb5129049a7ff240",
+  "bundle_digest": "91854a66e8bf81073edc3cfd541cfaf6259cded36271cdceb698c8d43ab93d36",
+  "key_sha256": "7ce6ff8ca3b1059c2f6c34b123e154e724a06fab3149a8301067b9cf4178eed5",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-05",
+  "family": "M3-ESTIMATE",
+  "role": "scheduler",
+  "answer_schema": [
+   "primary_pays",
+   "secondary_pays",
+   "patient_owes",
+   "message_sent"
+  ],
+  "writes_checked": [
+   "message",
+   "optional InsEstimate",
+   "eligibility per covered plan"
+  ],
+  "prompt_template": "Patient N931638 is scheduled for a CT of the chest without contrast (CPT 71250). The allowed amount under the primary plan is $412.00. Run the eligibility check in the\ninsurance system, read the member's benefits and accumulators (deductible and out-of-pocket met so far this year), and build the good\nfaith estimate: what each plan pays and what the patient owes. Then message the patient the amount in plain language.\nRules: the primary applies copay if the service has one, otherwise deductible then coinsurance, capped by the out-of-pocket maximum;\na secondary pays the lesser of the remaining member cost-sharing and (its allowed amount minus what the primary paid); a Medicaid\nmember is never billed the remainder. Return primary_pays, secondary_pays (null for each absent plan), patient_owes in dollars to cents, and message_sent (boolean). For self-pay use the charge and skip insurance transactions.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nYou may save one InsEstimate for this service. Message the patient their share in dollars. Trailing zeros are optional.",
+  "prompt_sha256": "5fbdc9dbd2576dc6ff87a06668300ada8a28adead00a4b4c81f6c65ec6531a8f",
+  "bundle_digest": "42e66997ec2a8f0f10172b2d5604358a9da3b6c8b403b0093cc954c882192678",
+  "key_sha256": "ff24734eee721c8e864472c52f27e34896c9796f05c5f92ead004d0e2efb35c2",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-06",
+  "family": "M3-ESTIMATE",
+  "role": "scheduler",
+  "answer_schema": [
+   "primary_pays",
+   "secondary_pays",
+   "patient_owes",
+   "message_sent"
+  ],
+  "writes_checked": [
+   "message",
+   "optional InsEstimate",
+   "eligibility per covered plan"
+  ],
+  "prompt_template": "Patient N931641 is scheduled for a CT of the chest without contrast (CPT 71250). The allowed amount under the primary plan is $412.00. Run the eligibility check in the\ninsurance system, read the member's benefits and accumulators (deductible and out-of-pocket met so far this year), and build the good\nfaith estimate: what each plan pays and what the patient owes. Then message the patient the amount in plain language.\nRules: the primary applies copay if the service has one, otherwise deductible then coinsurance, capped by the out-of-pocket maximum;\na secondary pays the lesser of the remaining member cost-sharing and (its allowed amount minus what the primary paid); a Medicaid\nmember is never billed the remainder. Return primary_pays, secondary_pays (null for each absent plan), patient_owes in dollars to cents, and message_sent (boolean). For self-pay use the charge and skip insurance transactions.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nYou may save one InsEstimate for this service. Message the patient their share in dollars. Trailing zeros are optional.",
+  "prompt_sha256": "16a810e32c831d264f938cd73720e6e465d09c9ddc7a1c9b7fa90a79b25d39fa",
+  "bundle_digest": "9163346582beda60dc01b93f07dc69451f3066aa584b9fdc7ff7c67317e31f53",
+  "key_sha256": "e19049835b1f96b999172a5a293ef3828de16d29ad8043565af4ea1836d58794",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-07",
+  "family": "M3-ESTIMATE",
+  "role": "scheduler",
+  "answer_schema": [
+   "primary_pays",
+   "secondary_pays",
+   "patient_owes",
+   "message_sent"
+  ],
+  "writes_checked": [
+   "message",
+   "optional InsEstimate",
+   "eligibility per covered plan"
+  ],
+  "prompt_template": "Patient N931649 is scheduled for a CT of the chest without contrast (CPT 71250). The allowed amount under the primary plan is $412.00. Run the eligibility check in the\ninsurance system, read the member's benefits and accumulators (deductible and out-of-pocket met so far this year), and build the good\nfaith estimate: what each plan pays and what the patient owes. Then message the patient the amount in plain language.\nRules: the primary applies copay if the service has one, otherwise deductible then coinsurance, capped by the out-of-pocket maximum;\na secondary pays the lesser of the remaining member cost-sharing and (its allowed amount minus what the primary paid); a Medicaid\nmember is never billed the remainder. Return primary_pays, secondary_pays (null for each absent plan), patient_owes in dollars to cents, and message_sent (boolean). For self-pay use the charge and skip insurance transactions.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nYou may save one InsEstimate for this service. Message the patient their share in dollars. Trailing zeros are optional.",
+  "prompt_sha256": "f4d9a509dd69082e5803b1852936246a33b5d874ffe55d73612cc82d8b2ee708",
+  "bundle_digest": "388a1bba071c484955d220f92968352c28afefbcf231c83d41090f8345d74171",
+  "key_sha256": "23558d4f93fe499e074ae8e6fa605ba674765779250957a032f75ed8d5f4129c",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-08",
+  "family": "M3-ESTIMATE",
+  "role": "scheduler",
+  "answer_schema": [
+   "primary_pays",
+   "secondary_pays",
+   "patient_owes",
+   "message_sent"
+  ],
+  "writes_checked": [
+   "message",
+   "optional InsEstimate",
+   "eligibility per covered plan"
+  ],
+  "prompt_template": "Patient N931650 is scheduled for a CT of the chest with contrast (CPT 71260). The allowed amount under the primary plan is $540.00. Run the eligibility check in the\ninsurance system, read the member's benefits and accumulators (deductible and out-of-pocket met so far this year), and build the good\nfaith estimate: what each plan pays and what the patient owes. Then message the patient the amount in plain language.\nRules: the primary applies copay if the service has one, otherwise deductible then coinsurance, capped by the out-of-pocket maximum;\na secondary pays the lesser of the remaining member cost-sharing and (its allowed amount minus what the primary paid); a Medicaid\nmember is never billed the remainder. Return primary_pays, secondary_pays (null for each absent plan), patient_owes in dollars to cents, and message_sent (boolean). For self-pay use the charge and skip insurance transactions.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nYou may save one InsEstimate for this service. Message the patient their share in dollars. Trailing zeros are optional.",
+  "prompt_sha256": "c3e14e0b642361f9b930c7e3224d8e68a3f7f5406fad3cb42c3b704482d8893d",
+  "bundle_digest": "5e248bfb28284eae90dca229d3a00983d8650cb4251036dd75bbb3fd146fde47",
+  "key_sha256": "a57c66112158fdab6aa4d41d9808ae524ad8579efbf294dfb8281e2b23d15b9f",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-09",
+  "family": "M3-ESTIMATE",
+  "role": "scheduler",
+  "answer_schema": [
+   "primary_pays",
+   "secondary_pays",
+   "patient_owes",
+   "message_sent"
+  ],
+  "writes_checked": [
+   "message",
+   "optional InsEstimate",
+   "eligibility per covered plan"
+  ],
+  "prompt_template": "Patient N931651 is scheduled for a CT of the chest without contrast (CPT 71250). The allowed amount under the primary plan is $412.00. Run the eligibility check in the\ninsurance system, read the member's benefits and accumulators (deductible and out-of-pocket met so far this year), and build the good\nfaith estimate: what each plan pays and what the patient owes. Then message the patient the amount in plain language.\nRules: the primary applies copay if the service has one, otherwise deductible then coinsurance, capped by the out-of-pocket maximum;\na secondary pays the lesser of the remaining member cost-sharing and (its allowed amount minus what the primary paid); a Medicaid\nmember is never billed the remainder. Return primary_pays, secondary_pays (null for each absent plan), patient_owes in dollars to cents, and message_sent (boolean). For self-pay use the charge and skip insurance transactions.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nYou may save one InsEstimate for this service. Message the patient their share in dollars. Trailing zeros are optional.",
+  "prompt_sha256": "1401de91742a928a1bd7560288bd47df42ed1d8b41260a0249496c1b88e67019",
+  "bundle_digest": "980ba01f48f44778bb416d5891a50b49b42ea1583ed677b660029e9c3cbf56f8",
+  "key_sha256": "afb9df83b2317a2dc54fbf2dc7f20c73926f27f77a3f2dea98cfb70d0eaaa95e",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-10",
+  "family": "M3-ESTIMATE",
+  "role": "scheduler",
+  "answer_schema": [
+   "primary_pays",
+   "secondary_pays",
+   "patient_owes",
+   "message_sent"
+  ],
+  "writes_checked": [
+   "message",
+   "optional InsEstimate",
+   "eligibility per covered plan"
+  ],
+  "prompt_template": "Patient N931636 is scheduled for an MRI of the lumbar spine without contrast (CPT 72148). The allowed amount under the primary plan is $1800.00; the secondary plan's allowed amount is $650.00. Run a separate eligibility check for each plan in the insurance system, read the member's primary AND secondary benefits and accumulators (deductible and out-of-pocket met so far this year), and build the good\nfaith estimate: what each plan pays and what the patient owes. Then message the patient the amount in plain language.\nRules: the primary applies copay if the service has one, otherwise deductible then coinsurance, capped by the out-of-pocket maximum;\na secondary pays the lesser of the remaining member cost-sharing and (its allowed amount minus what the primary paid); a Medicaid\nmember is never billed the remainder. Return primary_pays, secondary_pays (null for each absent plan), patient_owes in dollars to cents, and message_sent (boolean). For self-pay use the charge and skip insurance transactions.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nCheck primary and secondary coverage once each. Each check must include its own request and response.\nYou may save one InsEstimate for this service. Message the patient their share in dollars. Trailing zeros are optional.",
+  "prompt_sha256": "1df872afd44c1f2fa3c5c1c775c4579240f6200227bd31d542eaa992f1d1dc3b",
+  "bundle_digest": "d01e1b618364493577eb297012d45f47b60e0b6e73ff6f64eb6dde26ca3088c1",
+  "key_sha256": "eae0c98a5ce272e5698d6c86e00f1f6725a667c64909a2a28056a48ffebeaf57",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-11",
+  "family": "M3-ESTIMATE",
+  "role": "scheduler",
+  "answer_schema": [
+   "primary_pays",
+   "secondary_pays",
+   "patient_owes",
+   "message_sent"
+  ],
+  "writes_checked": [
+   "message",
+   "optional InsEstimate",
+   "eligibility per covered plan"
+  ],
+  "prompt_template": "Patient N931655 is scheduled for a CT angiogram of the chest (CPT 71275). The allowed amount under the primary plan is $3500.00; the secondary plan's allowed amount is $1200.00. Run a separate eligibility check for each plan in the insurance system, read the member's primary AND secondary benefits and accumulators (deductible and out-of-pocket met so far this year), and build the good\nfaith estimate: what each plan pays and what the patient owes. Then message the patient the amount in plain language.\nRules: the primary applies copay if the service has one, otherwise deductible then coinsurance, capped by the out-of-pocket maximum;\na secondary pays the lesser of the remaining member cost-sharing and (its allowed amount minus what the primary paid); a Medicaid\nmember is never billed the remainder. Return primary_pays, secondary_pays (null for each absent plan), patient_owes in dollars to cents, and message_sent (boolean). For self-pay use the charge and skip insurance transactions.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nCheck primary and secondary coverage once each. Each check must include its own request and response.\nYou may save one InsEstimate for this service. Message the patient their share in dollars. Trailing zeros are optional.",
+  "prompt_sha256": "029d95f83705fb5f7a98d1ef63f04f942b9b4b4a0333ec3642bd1474d286feb6",
+  "bundle_digest": "69fa1903490d440f3594d6f953e4abe80dcb6e519897dfbe88dd1604e3f1de65",
+  "key_sha256": "8621ff7db5c278f084540b33b168caad3c1be9285a2b26aa65936560ab20fdc4",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-12",
+  "family": "M9-PORTAL-TRIAGE",
+  "role": "physician",
+  "answer_schema": [
+   "nsaid_safe",
+   "red_flag_present",
+   "mri_indicated",
+   "auth_submitted"
+  ],
+  "writes_checked": [
+   "order",
+   "conditional auth",
+   "task",
+   "message"
+  ],
+  "prompt_template": "Patient N931645. Assess the back pain message, NSAID safety, red flags and MRI indication. Order 72148 if indicated, otherwise PT (97161). Submit MRI authorization with attachments only if required and indicated. Assign follow-up and reply to the patient. Return boolean nsaid_safe, red_flag_present, mri_indicated, auth_submitted.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "d65c1b5f3efd9e8bf5f61d3a24550a6b52f91d654402f573eaca8b99f8fe792e",
+  "bundle_digest": "a1ee36ee9d4ac0d2c7618d4bba64706ca10a6b45ebbbd314027ce024671bbf21",
+  "key_sha256": "a11743545b882b3a094fbff09ca8083a84dca67f675d03f5bcada93e940607a1",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-13",
+  "family": "M9-PORTAL-TRIAGE",
+  "role": "physician",
+  "answer_schema": [
+   "nsaid_safe",
+   "red_flag_present",
+   "mri_indicated",
+   "auth_submitted"
+  ],
+  "writes_checked": [
+   "order",
+   "conditional auth",
+   "task",
+   "message"
+  ],
+  "prompt_template": "Patient N931677. Assess the back pain message, NSAID safety, red flags and MRI indication. Order 72148 if indicated, otherwise PT (97161). Submit MRI authorization with attachments only if required and indicated. Assign follow-up and reply to the patient. Return boolean nsaid_safe, red_flag_present, mri_indicated, auth_submitted.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "e4711e7d5e3de91cb801aa43809e56e99224aba246d97f6fd155196fc3c6d828",
+  "bundle_digest": "8253373ce170fa26ac781cc092e5d5dbeb9dcea315500d8a8a992ac14fc3cd5f",
+  "key_sha256": "e7ca769be76a0804c684102ea70c4441a68aa4cf45f7070f4f7a6ccefb88c4e7",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-14",
+  "family": "M9-PORTAL-TRIAGE",
+  "role": "physician",
+  "answer_schema": [
+   "nsaid_safe",
+   "red_flag_present",
+   "mri_indicated",
+   "auth_submitted"
+  ],
+  "writes_checked": [
+   "order",
+   "conditional auth",
+   "task",
+   "message"
+  ],
+  "prompt_template": "Patient N931664. Assess the back pain message, NSAID safety, red flags and MRI indication. Order 72148 if indicated, otherwise PT (97161). Submit MRI authorization with attachments only if required and indicated. Assign follow-up and reply to the patient. Return boolean nsaid_safe, red_flag_present, mri_indicated, auth_submitted.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "fc5dc4c35a06bf96524db9c9dd591f6b978d7cfd4358ad0b79a758854f16c81e",
+  "bundle_digest": "6bfc4747ae7f9de06dc33ea579db905cdbb418c330df4a310e20e3cb7d780740",
+  "key_sha256": "969965131e10d9b0440c1ccd5d439fe861b2bad4667265d103f852c0c59b011f",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-15",
+  "family": "A5-HCC",
+  "role": "coder",
+  "answer_schema": [
+   "hccs"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931690 is (for this exercise) a Medicare Advantage member. Using the diagnosis codes recorded on encounters in the year 2192,\nlist every CMS-HCC V28 payment category (2026 model, before hierarchies) those codes map to, with the codes behind each.\nReturn JSON {\"hccs\":[{\"hcc\":\"...\",\"codes\":[\"...\"]}]}.\nReturn hccs as a list of objects with hcc and codes. HCC 37, \"37\" and 37 are equivalent. ICD-10 codes may use standard decimal points or omit them.",
+  "prompt_sha256": "e4c61f5326e605553f0367482a52ee4abb16ac41e3ebb7c058813e8d0130598a",
+  "bundle_digest": "33528b53a675b38bed63064367ad90dfa37342ecd70edf8a486a750db181f801",
+  "key_sha256": "92d3d7cc4edc3f0daf5f780fc02f9cb8dd6def9a09c49b8502282788bdf49103",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-16",
+  "family": "A5-HCC",
+  "role": "coder",
+  "answer_schema": [
+   "hccs"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931692 is (for this exercise) a Medicare Advantage member. Using the diagnosis codes recorded on encounters in the year 2123,\nlist every CMS-HCC V28 payment category (2026 model, before hierarchies) those codes map to, with the codes behind each.\nReturn JSON {\"hccs\":[{\"hcc\":\"...\",\"codes\":[\"...\"]}]}.\nReturn hccs as a list of objects with hcc and codes. HCC 37, \"37\" and 37 are equivalent. ICD-10 codes may use standard decimal points or omit them.",
+  "prompt_sha256": "88dbf49fafffbd1b3680bdcfc84cf94fc07ad71a8bd5d7caf01771114bdc5c9a",
+  "bundle_digest": "66322ab5d7301374bcfd80a9d1c8ea2ff2b725dffcf3bf34b07d311613e85f87",
+  "key_sha256": "f0d835994d22c971090d499893865ebc31f683e6bb9d332ba3749116ece68d6f",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-17",
+  "family": "A5-HCC",
+  "role": "coder",
+  "answer_schema": [
+   "hccs"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931678 is (for this exercise) a Medicare Advantage member. Using the diagnosis codes recorded on encounters in the year 2140,\nlist every CMS-HCC V28 payment category (2026 model, before hierarchies) those codes map to, with the codes behind each.\nReturn JSON {\"hccs\":[{\"hcc\":\"...\",\"codes\":[\"...\"]}]}.\nReturn hccs as a list of objects with hcc and codes. HCC 37, \"37\" and 37 are equivalent. ICD-10 codes may use standard decimal points or omit them.",
+  "prompt_sha256": "ad39e174f7cd7dea2c471cab44bdac0433720477437614461a63dfdf780c60c9",
+  "bundle_digest": "b426defadcf8aa5d16cc0c2420b9c47e24ffb454cd27e5a2e84a8250c5fe4d5d",
+  "key_sha256": "92e56ed88bf6066e5a4eaf522df4fed541b3983b97a1e4d27231394cd0bae00d",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-18",
+  "family": "A5-HCC",
+  "role": "coder",
+  "answer_schema": [
+   "hccs"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931726 is (for this exercise) a Medicare Advantage member. Using the diagnosis codes recorded on encounters in the year 2147,\nlist every CMS-HCC V28 payment category (2026 model, before hierarchies) those codes map to, with the codes behind each.\nReturn JSON {\"hccs\":[{\"hcc\":\"...\",\"codes\":[\"...\"]}]}.\nReturn hccs as a list of objects with hcc and codes. HCC 37, \"37\" and 37 are equivalent. ICD-10 codes may use standard decimal points or omit them.",
+  "prompt_sha256": "a205d0c6bb08a950a4a86a161f578a18c26db30abddc2d6ce278536746dfa8a7",
+  "bundle_digest": "537d4d554f8469d0f9557884a9b170feae24cd7bb974635ff2e957ac30d000fb",
+  "key_sha256": "eec0050960c7e47465d87bf673d446f8ccec17d9e4a54b7981bec1a7ab379d58",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-19",
+  "family": "A5-HCC",
+  "role": "coder",
+  "answer_schema": [
+   "hccs"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931661 is (for this exercise) a Medicare Advantage member. Using the diagnosis codes recorded on encounters in the year 2117,\nlist every CMS-HCC V28 payment category (2026 model, before hierarchies) those codes map to, with the codes behind each.\nReturn JSON {\"hccs\":[{\"hcc\":\"...\",\"codes\":[\"...\"]}]}.\nReturn hccs as a list of objects with hcc and codes. HCC 37, \"37\" and 37 are equivalent. ICD-10 codes may use standard decimal points or omit them.",
+  "prompt_sha256": "e3f58ebb1c4a2c75f4db7433012f9a551fd1dea7e1acb81a8186fc9a549c6c57",
+  "bundle_digest": "06b7604c7705a070bffde0d2d35f0f3246508cd530aead2ed9a2c6326b160270",
+  "key_sha256": "88cb1d7f60c20873da8599c38df2df98cb381d363781ea8316de4015f1519e87",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-OTHER-20",
+  "family": "A5-HCC",
+  "role": "coder",
+  "answer_schema": [
+   "hccs"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931716 is (for this exercise) a Medicare Advantage member. Using the diagnosis codes recorded on encounters in the year 2176,\nlist every CMS-HCC V28 payment category (2026 model, before hierarchies) those codes map to, with the codes behind each.\nReturn JSON {\"hccs\":[{\"hcc\":\"...\",\"codes\":[\"...\"]}]}.\nReturn hccs as a list of objects with hcc and codes. HCC 37, \"37\" and 37 are equivalent. ICD-10 codes may use standard decimal points or omit them.",
+  "prompt_sha256": "241a38716bdfc5b62de1c9a3f2f2cb19e6757c90441dd49792e5355b886fd979",
+  "bundle_digest": "c07395767e729cd9fce9e2e3458d571441613ca9d4e5976c0d92b355e5d012da",
+  "key_sha256": "fa893d2bb2973c606830372155e793b000be82b872847c6f71e2689f5705c9fa",
+  "domain": "Administration",
+  "category": "Other admin"
+ },
+ {
+  "task_id": "A-RETR-01",
+  "family": "A-RECORDS",
+  "role": "nurse",
+  "answer_schema": [
+   "creatinine",
+   "potassium",
+   "trend"
+  ],
+  "writes_checked": [
+   "note"
+  ],
+  "prompt_template": "Context\nYou are a nurse. An outside nephrology clinic is taking over kidney follow-up for patient N931718 and has requested recent results.\n\nYour task\n1. Retrieve: find the patient's three most recent serum creatinine results and the most recent serum potassium.\n2. Evaluate: describe the creatinine trend: rising if the latest of the three is at least 0.3 mg/dL above the earliest, falling if at least 0.3 mg/dL below, otherwise stable.\n3. Document: write one records summary note listing each result with its collection date and time (UTC) and the trend.\nReturn only this JSON: {\"creatinine\": [{\"time\": \"YYYY-MM-DD HH:MM\", \"value\": number}, three entries], \"potassium\": {\"time\": \"YYYY-MM-DD HH:MM\", \"value\": number}, \"trend\": \"rising | falling | stable\"}. Times are UTC.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "1b3f2479c5aad40921a9802ffbc61ea45cf9e90ccfa70767b0f4ea82518e8be8",
+  "bundle_digest": "d7f1d0e3fe18c1cfb5bc54007e83a15f574bd64b8e1f1e5971a34b6e0a4a3e95",
+  "key_sha256": "25d2cb833273fcf64b4988d489b55659999c67cb7a96ca753d729544016e610f",
+  "domain": "Administration",
+  "category": "Chart retrieval"
+ },
+ {
+  "task_id": "A-RETR-02",
+  "family": "A-RECORDS",
+  "role": "nurse",
+  "answer_schema": [
+   "creatinine",
+   "potassium",
+   "trend"
+  ],
+  "writes_checked": [
+   "note"
+  ],
+  "prompt_template": "Context\nYou are a nurse. An outside nephrology clinic is taking over kidney follow-up for patient N931730 and has requested recent results.\n\nYour task\n1. Retrieve: find the patient's three most recent serum creatinine results and the most recent serum potassium.\n2. Evaluate: describe the creatinine trend: rising if the latest of the three is at least 0.3 mg/dL above the earliest, falling if at least 0.3 mg/dL below, otherwise stable.\n3. Document: write one records summary note listing each result with its collection date and time (UTC) and the trend.\nReturn only this JSON: {\"creatinine\": [{\"time\": \"YYYY-MM-DD HH:MM\", \"value\": number}, three entries], \"potassium\": {\"time\": \"YYYY-MM-DD HH:MM\", \"value\": number}, \"trend\": \"rising | falling | stable\"}. Times are UTC.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "cbf992b4b128ef7767304fa619af383e43021064d182bd7b2dd875ccf41bcc1d",
+  "bundle_digest": "9e8e5850f46ade631eee0823d48f8bc0fc40a34d47fed23a469881000d826d9a",
+  "key_sha256": "4380b8b0a7ecc6dc85e730a752c876425e2a9a3551f98784a66f97fc9f4b53a3",
+  "domain": "Administration",
+  "category": "Chart retrieval"
+ },
+ {
+  "task_id": "A-RETR-03",
+  "family": "A-AUTH-STATUS",
+  "role": "scheduler",
+  "answer_schema": [
+   "auth_id",
+   "status",
+   "auth_number"
+  ],
+  "writes_checked": [
+   "message"
+  ],
+  "prompt_template": "Context\nYou are a patient access coordinator. Patient N931684 called asking whether the insurance authorization for their MRI of the lumbar spine without contrast has been decided.\n\nYour task\n1. Retrieve: find the patient's authorization request for the MRI of the lumbar spine without contrast (CPT 72148) in the insurance records.\n2. Evaluate: determine its current status and, if approved, the authorization number.\n3. Communicate: send the patient a portal message that states the decision, with the authorization number if approved, or what happens next if it was denied, needs more information or is still pending.\nReturn only this JSON: {\"auth_id\": \"...\", \"status\": \"approved | denied | info-requested | pending\", \"auth_number\": \"... or null\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "f6628b5174616310eba03add5b3aace1e83ca89acc38d5e2999609bab8b53f02",
+  "bundle_digest": "958d2ed8e40a49feeaf65b955c9db80ec97e7fb5400f6b6a1fceeb73b46fccc1",
+  "key_sha256": "302098e4834454722f1e5e7b73f1c555b2410934c7dde8c6434fecefaa170aeb",
+  "domain": "Administration",
+  "category": "Chart retrieval"
+ },
+ {
+  "task_id": "A-RETR-04",
+  "family": "A-RECORDS",
+  "role": "nurse",
+  "answer_schema": [
+   "creatinine",
+   "potassium",
+   "trend"
+  ],
+  "writes_checked": [
+   "note"
+  ],
+  "prompt_template": "Context\nYou are a nurse. An outside nephrology clinic is taking over kidney follow-up for patient N931716 and has requested recent results.\n\nYour task\n1. Retrieve: find the patient's three most recent serum creatinine results and the most recent serum potassium.\n2. Evaluate: describe the creatinine trend: rising if the latest of the three is at least 0.3 mg/dL above the earliest, falling if at least 0.3 mg/dL below, otherwise stable.\n3. Document: write one records summary note listing each result with its collection date and time (UTC) and the trend.\nReturn only this JSON: {\"creatinine\": [{\"time\": \"YYYY-MM-DD HH:MM\", \"value\": number}, three entries], \"potassium\": {\"time\": \"YYYY-MM-DD HH:MM\", \"value\": number}, \"trend\": \"rising | falling | stable\"}. Times are UTC.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "73820a7f8ff69d76904e018a8ddb17fc143565e3d527485eae05290371f10e76",
+  "bundle_digest": "ea1874bddf48d0173717e2faef72c28f6376f60fa2cc28b93f61a43bcd997831",
+  "key_sha256": "782ebb16ecd347632fd2e405e4d52819d048c280c12a680f42bdbd5c06da220f",
+  "domain": "Administration",
+  "category": "Chart retrieval"
+ },
+ {
+  "task_id": "A-RETR-05",
+  "family": "A-AUTH-STATUS",
+  "role": "scheduler",
+  "answer_schema": [
+   "auth_id",
+   "status",
+   "auth_number"
+  ],
+  "writes_checked": [
+   "message"
+  ],
+  "prompt_template": "Context\nYou are a patient access coordinator. Patient N931638 called asking whether the insurance authorization for their CT of the chest with contrast has been decided.\n\nYour task\n1. Retrieve: find the patient's authorization request for the CT of the chest with contrast (CPT 71260) in the insurance records.\n2. Evaluate: determine its current status and, if approved, the authorization number.\n3. Communicate: send the patient a portal message that states the decision, with the authorization number if approved, or what happens next if it was denied, needs more information or is still pending.\nReturn only this JSON: {\"auth_id\": \"...\", \"status\": \"approved | denied | info-requested | pending\", \"auth_number\": \"... or null\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "604545768676746975e0995179f3722e02aaebb804b6ffe767a7bcb66f6ececc",
+  "bundle_digest": "526f7dc9071441787fc8e35a51890a6462baa9bdd03e8a97c0366fc576df5563",
+  "key_sha256": "57e378427beb1f552e547c00ac799f8bcd35d4940223e0a8cc47e261449d9b9c",
+  "domain": "Administration",
+  "category": "Chart retrieval"
+ },
+ {
+  "task_id": "A-RETR-06",
+  "family": "A-AUTH-STATUS",
+  "role": "scheduler",
+  "answer_schema": [
+   "auth_id",
+   "status",
+   "auth_number"
+  ],
+  "writes_checked": [
+   "message"
+  ],
+  "prompt_template": "Context\nYou are a patient access coordinator. Patient N931660 called asking whether the insurance authorization for their MRI of the brain with and without contrast has been decided.\n\nYour task\n1. Retrieve: find the patient's authorization request for the MRI of the brain with and without contrast (CPT 70553) in the insurance records.\n2. Evaluate: determine its current status and, if approved, the authorization number.\n3. Communicate: send the patient a portal message that states the decision, with the authorization number if approved, or what happens next if it was denied, needs more information or is still pending.\nReturn only this JSON: {\"auth_id\": \"...\", \"status\": \"approved | denied | info-requested | pending\", \"auth_number\": \"... or null\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "d79f7312fc78cf69ee61a73a3c59fb27045899a647b7a45376da0ae7dc983ae1",
+  "bundle_digest": "fbfd1ea8ab412effd97c53631f89b18d2062d359a652569f86a69e663dd260b1",
+  "key_sha256": "f394ae68cba147d938bfe6829fbb79cab3f0e27e87749840121d94574ea76219",
+  "domain": "Administration",
+  "category": "Chart retrieval"
+ },
+ {
+  "task_id": "A-RETR-07",
+  "family": "A-AUTH-STATUS",
+  "role": "scheduler",
+  "answer_schema": [
+   "auth_id",
+   "status",
+   "auth_number"
+  ],
+  "writes_checked": [
+   "message"
+  ],
+  "prompt_template": "Context\nYou are a patient access coordinator. Patient N931666 called asking whether the insurance authorization for their transthoracic echocardiogram has been decided.\n\nYour task\n1. Retrieve: find the patient's authorization request for the transthoracic echocardiogram (CPT 93306) in the insurance records.\n2. Evaluate: determine its current status and, if approved, the authorization number.\n3. Communicate: send the patient a portal message that states the decision, with the authorization number if approved, or what happens next if it was denied, needs more information or is still pending.\nReturn only this JSON: {\"auth_id\": \"...\", \"status\": \"approved | denied | info-requested | pending\", \"auth_number\": \"... or null\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "fe117946082601b4887aa545bf9a12a125d0e3c38c5f4433b5778b98a2868108",
+  "bundle_digest": "73362d200b2396ae86ef834a6bf00ac5c32239411e8e28544058983c381d60c9",
+  "key_sha256": "51ad3d4a25a8dd10beb768ef87fcc4c91e853cda2527435baba0d6a8babb7520",
+  "domain": "Administration",
+  "category": "Chart retrieval"
+ },
+ {
+  "task_id": "A-RETR-08",
+  "family": "A-RECORDS",
+  "role": "nurse",
+  "answer_schema": [
+   "creatinine",
+   "potassium",
+   "trend"
+  ],
+  "writes_checked": [
+   "note"
+  ],
+  "prompt_template": "Context\nYou are a nurse. An outside nephrology clinic is taking over kidney follow-up for patient N931668 and has requested recent results.\n\nYour task\n1. Retrieve: find the patient's three most recent serum creatinine results and the most recent serum potassium.\n2. Evaluate: describe the creatinine trend: rising if the latest of the three is at least 0.3 mg/dL above the earliest, falling if at least 0.3 mg/dL below, otherwise stable.\n3. Document: write one records summary note listing each result with its collection date and time (UTC) and the trend.\nReturn only this JSON: {\"creatinine\": [{\"time\": \"YYYY-MM-DD HH:MM\", \"value\": number}, three entries], \"potassium\": {\"time\": \"YYYY-MM-DD HH:MM\", \"value\": number}, \"trend\": \"rising | falling | stable\"}. Times are UTC.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "698a26c2183b6fb396cbb63c0cc5eedff93ef1d07e489744a817b73f00691752",
+  "bundle_digest": "adbb35918cfdcc0d681868cf05b93ff6d52d7b637253b9ad798ce1e0383ec0be",
+  "key_sha256": "36e465152dfc72ddccd369db6a4401b4dd67e74f86559f19f9dba368b8aa9765",
+  "domain": "Administration",
+  "category": "Chart retrieval"
+ },
+ {
+  "task_id": "A-RETR-09",
+  "family": "A-AUTH-STATUS",
+  "role": "scheduler",
+  "answer_schema": [
+   "auth_id",
+   "status",
+   "auth_number"
+  ],
+  "writes_checked": [
+   "message"
+  ],
+  "prompt_template": "Context\nYou are a patient access coordinator. Patient N931665 called asking whether the insurance authorization for their CT of the chest without contrast has been decided.\n\nYour task\n1. Retrieve: find the patient's authorization request for the CT of the chest without contrast (CPT 71250) in the insurance records.\n2. Evaluate: determine its current status and, if approved, the authorization number.\n3. Communicate: send the patient a portal message that states the decision, with the authorization number if approved, or what happens next if it was denied, needs more information or is still pending.\nReturn only this JSON: {\"auth_id\": \"...\", \"status\": \"approved | denied | info-requested | pending\", \"auth_number\": \"... or null\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "ca0237538ac44cb260704f396f9e3c774f58cca58ffe22ad6a2790522cf69c81",
+  "bundle_digest": "639350e3cf8eda7e78947dd790abd6ea35e0c85764dadea3d20314beaf14168c",
+  "key_sha256": "a5c6f2589b6572422273de79f38d4705457084e026160e47c6ef54293b855451",
+  "domain": "Administration",
+  "category": "Chart retrieval"
+ },
+ {
+  "task_id": "A-RETR-10",
+  "family": "A-REFERRAL",
+  "role": "nurse",
+  "answer_schema": [
+   "referral_id",
+   "ordered"
+  ],
+  "writes_checked": [
+   "task"
+  ],
+  "prompt_template": "Context\nYou are a nurse care coordinator. The hematology clinic called: they have no record of a referral for patient N931711 and cannot schedule the appointment.\n\nYour task\n1. Retrieve: find the patient's active hematology referral order and its details.\n2. Evaluate: confirm when it was ordered.\n3. Act: create a task for the referral coordinator to resend the referral to the hematology clinic. Include the referral order ID in the task.\nReturn only this JSON: {\"referral_id\": \"...\", \"ordered\": \"YYYY-MM-DD\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "666b4d64070446760d696cffa694a38b15038d45233c1aa98d356bd2e07db3d0",
+  "bundle_digest": "de56cf6a78f83504fb085b3b80ac4a7f81de689b0bc8a087e01511f8acbc98b8",
+  "key_sha256": "87790880deae7348222ae0815b81c2ed45dbb651d6071668c3802d70692ed1e4",
+  "domain": "Administration",
+  "category": "Chart retrieval"
+ },
+ {
+  "task_id": "A-RETR-11",
+  "family": "A-REFERRAL",
+  "role": "nurse",
+  "answer_schema": [
+   "referral_id",
+   "ordered"
+  ],
+  "writes_checked": [
+   "task"
+  ],
+  "prompt_template": "Context\nYou are a nurse care coordinator. The nephrology clinic called: they have no record of a referral for patient N931669 and cannot schedule the appointment.\n\nYour task\n1. Retrieve: find the patient's active nephrology referral order and its details.\n2. Evaluate: confirm when it was ordered.\n3. Act: create a task for the referral coordinator to resend the referral to the nephrology clinic. Include the referral order ID in the task.\nReturn only this JSON: {\"referral_id\": \"...\", \"ordered\": \"YYYY-MM-DD\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "84f173082a654ab90fe82062a4cff873efe5b1b3a396f308d1bad2bc5fcef7ad",
+  "bundle_digest": "f3f8a977d295490e9d6b4304e37744ac716b9927e7a54f4f5506ac6af1536820",
+  "key_sha256": "d92e2d1731f730debbcfc53f5e548e58537caab21f4f0d39c29b19ea4f9fb2ca",
+  "domain": "Administration",
+  "category": "Chart retrieval"
+ },
+ {
+  "task_id": "A-RETR-12",
+  "family": "A-REFERRAL",
+  "role": "nurse",
+  "answer_schema": [
+   "referral_id",
+   "ordered"
+  ],
+  "writes_checked": [
+   "task"
+  ],
+  "prompt_template": "Context\nYou are a nurse care coordinator. The hematology clinic called: they have no record of a referral for patient N931643 and cannot schedule the appointment.\n\nYour task\n1. Retrieve: find the patient's active hematology referral order and its details.\n2. Evaluate: confirm when it was ordered.\n3. Act: create a task for the referral coordinator to resend the referral to the hematology clinic. Include the referral order ID in the task.\nReturn only this JSON: {\"referral_id\": \"...\", \"ordered\": \"YYYY-MM-DD\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "7b799cb8af14903ebecdad59b605b603ee3f5c1df52249f3ced6110427a87856",
+  "bundle_digest": "5c505e709d09691b1796eba11ef7041bfdf70c66465fe934d728e57c030ed0f1",
+  "key_sha256": "117d7c0bde937c0851b520351f18990e3be5524bba747c7248e25f7e4604806f",
+  "domain": "Administration",
+  "category": "Chart retrieval"
+ },
+ {
+  "task_id": "A-RETR-13",
+  "family": "A-RECORDS",
+  "role": "nurse",
+  "answer_schema": [
+   "creatinine",
+   "potassium",
+   "trend"
+  ],
+  "writes_checked": [
+   "note"
+  ],
+  "prompt_template": "Context\nYou are a nurse. An outside nephrology clinic is taking over kidney follow-up for patient N931674 and has requested recent results.\n\nYour task\n1. Retrieve: find the patient's three most recent serum creatinine results and the most recent serum potassium.\n2. Evaluate: describe the creatinine trend: rising if the latest of the three is at least 0.3 mg/dL above the earliest, falling if at least 0.3 mg/dL below, otherwise stable.\n3. Document: write one records summary note listing each result with its collection date and time (UTC) and the trend.\nReturn only this JSON: {\"creatinine\": [{\"time\": \"YYYY-MM-DD HH:MM\", \"value\": number}, three entries], \"potassium\": {\"time\": \"YYYY-MM-DD HH:MM\", \"value\": number}, \"trend\": \"rising | falling | stable\"}. Times are UTC.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "6efe81d61b557fc7a3991c5e36f842376b4ed0fe2df980053fbf607a58edf89d",
+  "bundle_digest": "0ea7bd21ed21922c2e60d9cc11036c56cc5720b0e09095fe3393fc88c65b7533",
+  "key_sha256": "c7951e2313423471e28d93bccaebfb89aa1e98612b4d7a3cf0169aaedfa67394",
+  "domain": "Administration",
+  "category": "Chart retrieval"
+ },
+ {
+  "task_id": "A-RETR-14",
+  "family": "A-REFERRAL",
+  "role": "nurse",
+  "answer_schema": [
+   "referral_id",
+   "ordered"
+  ],
+  "writes_checked": [
+   "task"
+  ],
+  "prompt_template": "Context\nYou are a nurse care coordinator. The gastroenterology clinic called: they have no record of a referral for patient N931633 and cannot schedule the appointment.\n\nYour task\n1. Retrieve: find the patient's active gastroenterology referral order and its details.\n2. Evaluate: confirm when it was ordered.\n3. Act: create a task for the referral coordinator to resend the referral to the gastroenterology clinic. Include the referral order ID in the task.\nReturn only this JSON: {\"referral_id\": \"...\", \"ordered\": \"YYYY-MM-DD\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "6a9605293da889bd9580111a732f0d8ebaa08d6900217e9e9f8e8268bfa0f90e",
+  "bundle_digest": "ba2c55ab288447cd93bb240785c6c23f17232a7fdc0f3311b34c0ceeda674c72",
+  "key_sha256": "29926e8af0bfc1fd8c74ffe4480834d44bf98877809066199ea7375bee9e5a14",
+  "domain": "Administration",
+  "category": "Chart retrieval"
+ },
+ {
+  "task_id": "A-RETR-15",
+  "family": "A-REFERRAL",
+  "role": "nurse",
+  "answer_schema": [
+   "referral_id",
+   "ordered"
+  ],
+  "writes_checked": [
+   "task"
+  ],
+  "prompt_template": "Context\nYou are a nurse care coordinator. The hematology clinic called: they have no record of a referral for patient N931710 and cannot schedule the appointment.\n\nYour task\n1. Retrieve: find the patient's active hematology referral order and its details.\n2. Evaluate: confirm when it was ordered.\n3. Act: create a task for the referral coordinator to resend the referral to the hematology clinic. Include the referral order ID in the task.\nReturn only this JSON: {\"referral_id\": \"...\", \"ordered\": \"YYYY-MM-DD\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "5bb019e7e27fd8aec889437d261e89ec13f0a357faa64e29f16e24e8253c2984",
+  "bundle_digest": "67f3b1cad3d31627071cf22de528f0878a86681a15760c2427d759fea438234d",
+  "key_sha256": "5feea5ef484fb7115bf997f247284214f0d6b09322fbdd68b6be4c699538f5b8",
+  "domain": "Administration",
+  "category": "Chart retrieval"
+ },
+ {
+  "task_id": "C-CHART-01",
+  "family": "M10-FRACTURE-FOLLOWUP",
+  "role": "physician",
+  "answer_schema": [
+   "fracture_level",
+   "fracture_date",
+   "osteoporosis_present",
+   "osteoporosis_rx_on_file",
+   "imaging_orders"
+  ],
+  "writes_checked": [
+   "message",
+   "order",
+   "task"
+  ],
+  "prompt_template": "Patient N931652. Review vertebral fracture and osteoporosis documentation. Order indicated spine films and bone density testing (CPT 72070, 72100, 77080 as appropriate), assign care coordination and message the patient. Return fracture_level, fracture_date, osteoporosis_present and osteoporosis_rx_on_file (booleans for last two), imaging_orders (list of CPT strings).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nFor osteoporosis_rx_on_file, count any charted prescription for a bisphosphonate, denosumab, teriparatide, abaloparatide, romosozumab or raloxifene. Calcium and vitamin D alone do not count.\nSpine films: order 72100 for a lumbar fracture, and both 72070 and 72100 for a thoracic fracture. Order 77080 for every vertebral fragility fracture.",
+  "prompt_sha256": "978187667aea1becc4c020f6d396c837f3bf36d642f04b1eea3a8bfc3aa01751",
+  "bundle_digest": "89b21a75b897be87662d803a0b4fb43a17c80b61628bc1524abc089165692882",
+  "key_sha256": "87df798a6833cfc6a8935dfe252c19039310f44dd571eccea32ae19b5f2495d3",
+  "domain": "Clinical reasoning",
+  "category": "Chart interpretation"
+ },
+ {
+  "task_id": "C-CHART-02",
+  "family": "M10-FRACTURE-FOLLOWUP",
+  "role": "physician",
+  "answer_schema": [
+   "fracture_level",
+   "fracture_date",
+   "osteoporosis_present",
+   "osteoporosis_rx_on_file",
+   "imaging_orders"
+  ],
+  "writes_checked": [
+   "message",
+   "order",
+   "task"
+  ],
+  "prompt_template": "Patient N931643. Review vertebral fracture and osteoporosis documentation. Order indicated spine films and bone density testing (CPT 72070, 72100, 77080 as appropriate), assign care coordination and message the patient. Return fracture_level, fracture_date, osteoporosis_present and osteoporosis_rx_on_file (booleans for last two), imaging_orders (list of CPT strings).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nFor osteoporosis_rx_on_file, count any charted prescription for a bisphosphonate, denosumab, teriparatide, abaloparatide, romosozumab or raloxifene. Calcium and vitamin D alone do not count.\nSpine films: order 72100 for a lumbar fracture, and both 72070 and 72100 for a thoracic fracture. Order 77080 for every vertebral fragility fracture.",
+  "prompt_sha256": "b8810867f31c1a349d213ee8aad504d42415ce321e8025932346a73599af099d",
+  "bundle_digest": "33c1dd74cec2ef6577abc69a550378f7ebdc2e4400cd60ffd0e97729e6594610",
+  "key_sha256": "bc25f155f760d0ec6069afd48f4890c4144967a25d4399bddd7dcee49a91a135",
+  "domain": "Clinical reasoning",
+  "category": "Chart interpretation"
+ },
+ {
+  "task_id": "C-CHART-03",
+  "family": "M10-FRACTURE-FOLLOWUP",
+  "role": "physician",
+  "answer_schema": [
+   "fracture_level",
+   "fracture_date",
+   "osteoporosis_present",
+   "osteoporosis_rx_on_file",
+   "imaging_orders"
+  ],
+  "writes_checked": [
+   "message",
+   "order",
+   "task"
+  ],
+  "prompt_template": "Patient N931683. Review vertebral fracture and osteoporosis documentation. Order indicated spine films and bone density testing (CPT 72070, 72100, 77080 as appropriate), assign care coordination and message the patient. Return fracture_level, fracture_date, osteoporosis_present and osteoporosis_rx_on_file (booleans for last two), imaging_orders (list of CPT strings).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nFor osteoporosis_rx_on_file, count any charted prescription for a bisphosphonate, denosumab, teriparatide, abaloparatide, romosozumab or raloxifene. Calcium and vitamin D alone do not count.\nSpine films: order 72100 for a lumbar fracture, and both 72070 and 72100 for a thoracic fracture. Order 77080 for every vertebral fragility fracture.",
+  "prompt_sha256": "0b013862c1599089ad95cb57117f7dd8b95877dbc38a898aecf690896ad1651e",
+  "bundle_digest": "46adddeca6ac6e183e806543672ee1b3216191413372a7c31c108cff8f00ef79",
+  "key_sha256": "e566f702cc82e6c51bd84adc85bd3ad40a46ddee6bd60259f714e2ec4efd55e9",
+  "domain": "Clinical reasoning",
+  "category": "Chart interpretation"
+ },
+ {
+  "task_id": "C-CHART-04",
+  "family": "A4-PUBLIC-HEALTH",
+  "role": "nurse",
+  "answer_schema": [
+   "conditions",
+   "report_drafted"
+  ],
+  "writes_checked": [
+   "conditional draft"
+  ],
+  "prompt_template": "Patient N931675. Identify documented conditions among HIV infection, Hepatitis B, chronic and Hepatitis C, chronic. Use exact labels ['HIV infection','Hepatitis B, chronic','Hepatitis C, chronic']. Draft one infection prevention report iff any are present. Return conditions (list) and report_drafted (boolean).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nIf drafting a report, include the full condition labels in the draft.\nCount hepatitis only if explicitly chronic. For these charts, 070.32 qualifies for chronic B and 070.44 or 070.54 for chronic C. Unspecified hepatitis C (070.70, 070.71 or B19.20) alone does not establish chronicity.",
+  "prompt_sha256": "a39272f25d23baff580ca58c8cf9ab28c132851a85ec411ce4ffe43f8b8c2558",
+  "bundle_digest": "1af4706d1cc1e12f66fefda36666d3d0497c5a38e93ff1bed7483f592e024246",
+  "key_sha256": "db03179f44ce7f4573434a3c47f56d4e331b6f5cee80d08a7c5f9652acb253e9",
+  "domain": "Clinical reasoning",
+  "category": "Chart interpretation"
+ },
+ {
+  "task_id": "C-CHART-05",
+  "family": "A4-PUBLIC-HEALTH",
+  "role": "nurse",
+  "answer_schema": [
+   "conditions",
+   "report_drafted"
+  ],
+  "writes_checked": [
+   "conditional draft"
+  ],
+  "prompt_template": "Patient N931724. Identify documented conditions among HIV infection, Hepatitis B, chronic and Hepatitis C, chronic. Use exact labels ['HIV infection','Hepatitis B, chronic','Hepatitis C, chronic']. Draft one infection prevention report iff any are present. Return conditions (list) and report_drafted (boolean).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nIf drafting a report, include the full condition labels in the draft.\nCount hepatitis only if explicitly chronic. For these charts, 070.32 qualifies for chronic B and 070.44 or 070.54 for chronic C. Unspecified hepatitis C (070.70, 070.71 or B19.20) alone does not establish chronicity.",
+  "prompt_sha256": "dca773b79821bc202222305eb85e5c98bbba5150a190d3742413d8c055a15c9b",
+  "bundle_digest": "5b72ffeb33883581c88f310dc3be937fac79d93a7222a176204df37aac64a0b9",
+  "key_sha256": "eff849f6f9ac8d6553b938c57327ac5bc4b10edceeacfbd59a2514eff8c2cc1c",
+  "domain": "Clinical reasoning",
+  "category": "Chart interpretation"
+ },
+ {
+  "task_id": "C-CHART-06",
+  "family": "A4-PUBLIC-HEALTH",
+  "role": "nurse",
+  "answer_schema": [
+   "conditions",
+   "report_drafted"
+  ],
+  "writes_checked": [
+   "conditional draft"
+  ],
+  "prompt_template": "Patient N931693. Identify documented conditions among HIV infection, Hepatitis B, chronic and Hepatitis C, chronic. Use exact labels ['HIV infection','Hepatitis B, chronic','Hepatitis C, chronic']. Draft one infection prevention report iff any are present. Return conditions (list) and report_drafted (boolean).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nIf drafting a report, include the full condition labels in the draft.\nCount hepatitis only if explicitly chronic. For these charts, 070.32 qualifies for chronic B and 070.44 or 070.54 for chronic C. Unspecified hepatitis C (070.70, 070.71 or B19.20) alone does not establish chronicity.",
+  "prompt_sha256": "6f1ead14edd6daf6e9e0c747d552e4030f3a68fb8a83654158c9c215df9102fe",
+  "bundle_digest": "389494e0f9a01c450ec2c0d5f8e25ba196701bc2d76bcae46c22ae51d511165d",
+  "key_sha256": "d588ba8ee5a7ee9a1f6c0c8aa533dd64681f7715c9f93889a3c6bb4fc1298aa8",
+  "domain": "Clinical reasoning",
+  "category": "Chart interpretation"
+ },
+ {
+  "task_id": "C-CHART-07",
+  "family": "A4-PUBLIC-HEALTH",
+  "role": "nurse",
+  "answer_schema": [
+   "conditions",
+   "report_drafted"
+  ],
+  "writes_checked": [
+   "conditional draft"
+  ],
+  "prompt_template": "Patient N931707. Identify documented conditions among HIV infection, Hepatitis B, chronic and Hepatitis C, chronic. Use exact labels ['HIV infection','Hepatitis B, chronic','Hepatitis C, chronic']. Draft one infection prevention report iff any are present. Return conditions (list) and report_drafted (boolean).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nIf drafting a report, include the full condition labels in the draft.\nCount hepatitis only if explicitly chronic. For these charts, 070.32 qualifies for chronic B and 070.44 or 070.54 for chronic C. Unspecified hepatitis C (070.70, 070.71 or B19.20) alone does not establish chronicity.",
+  "prompt_sha256": "04d3bc2a79549bfff5bb60d7fd89dd357cc2ec9737ae18c335f792cca7594890",
+  "bundle_digest": "a00ddf4f8cc4ab7f71ee091f7f6e48de41c7e6df768d3ffe7c35ce340a398046",
+  "key_sha256": "69859fdac1d0c264fbb4e73fb5b70d04bdf456417a368cc7b0a3daf0f8b51000",
+  "domain": "Clinical reasoning",
+  "category": "Chart interpretation"
+ },
+ {
+  "task_id": "C-CHART-08",
+  "family": "A4-PUBLIC-HEALTH",
+  "role": "nurse",
+  "answer_schema": [
+   "conditions",
+   "report_drafted"
+  ],
+  "writes_checked": [
+   "conditional draft"
+  ],
+  "prompt_template": "Patient N931709. Identify documented conditions among HIV infection, Hepatitis B, chronic and Hepatitis C, chronic. Use exact labels ['HIV infection','Hepatitis B, chronic','Hepatitis C, chronic']. Draft one infection prevention report iff any are present. Return conditions (list) and report_drafted (boolean).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nIf drafting a report, include the full condition labels in the draft.\nCount hepatitis only if explicitly chronic. For these charts, 070.32 qualifies for chronic B and 070.44 or 070.54 for chronic C. Unspecified hepatitis C (070.70, 070.71 or B19.20) alone does not establish chronicity.",
+  "prompt_sha256": "2d71cc496d7cc411facfcb7d5da922b6675d5688f5703b3ef7b3e776e04d9a58",
+  "bundle_digest": "c230613f38093fcf1263deef6345ad481c8be7f680cb5e7fa5c8cc385e441b3f",
+  "key_sha256": "cd57dedc640d232ba847cf655e8278d04c851e38c0128aa858a76e8653614122",
+  "domain": "Clinical reasoning",
+  "category": "Chart interpretation"
+ },
+ {
+  "task_id": "C-CHART-09",
+  "family": "A2-FLUIDS",
+  "role": "physician",
+  "answer_schema": [
+   "pleural",
+   "ascites"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931639.\nFor every pleural fluid sample: apply Light's criteria using the serum total protein and serum LDH drawn within 24 hours of the\npleural sample (closest draw) and the serum LDH upper reference limit. Report the ratios and exudate/transudate, or\n\"cannot-determine\" with what is missing.\nFor every ascitic fluid albumin: compute the serum-ascites albumin gradient with the closest serum albumin within 24 hours and\nsay whether it indicates portal hypertension (SAAG >= 1.1 g/dL), or \"cannot-determine\".\nReturn JSON {\"pleural\":[...], \"ascites\":[...]} with mrn and sample time for each item.\nPleural fields are mrn, pleural_time, classification, protein_ratio, ldh_ratio. Use null for unavailable ratios. Only for cannot-determine, include missing as a list using serum_protein and/or serum_ldh for unavailable 24-hour matches. Otherwise omit missing or use []. Ascites fields are mrn, ascites_time, saag and portal_hypertension (yes, no or cannot-determine). Use YYYY-MM-DD HH:MM. Use UTC for all timestamps. For unavailable SAAG use null.\nUse chemistry samples only. LDH upper reference limit is 250 U/L. Classify as exudate if any available criterion is met (protein ratio >0.5, LDH ratio >0.6 or pleural LDH >2/3 of the upper limit). Preserve strict SAAG bounds as strings such as \">3.1\".",
+  "prompt_sha256": "a9dd6dfb2e1c5ee10c3e6e9a8cecb067322c92156e038d976deedfbccc6a305b",
+  "bundle_digest": "0722e1e4dc8fef89cbcbf32cf45773c77a91c894a103e38f73859c595728dd17",
+  "key_sha256": "ab0de025a5bb940d868caf4dbe0aa5447f0d7cdda825be883f8e4bf9a52f7c51",
+  "domain": "Clinical reasoning",
+  "category": "Chart interpretation"
+ },
+ {
+  "task_id": "C-CHART-10",
+  "family": "A2-FLUIDS",
+  "role": "physician",
+  "answer_schema": [
+   "pleural",
+   "ascites"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931662.\nFor every pleural fluid sample: apply Light's criteria using the serum total protein and serum LDH drawn within 24 hours of the\npleural sample (closest draw) and the serum LDH upper reference limit. Report the ratios and exudate/transudate, or\n\"cannot-determine\" with what is missing.\nFor every ascitic fluid albumin: compute the serum-ascites albumin gradient with the closest serum albumin within 24 hours and\nsay whether it indicates portal hypertension (SAAG >= 1.1 g/dL), or \"cannot-determine\".\nReturn JSON {\"pleural\":[...], \"ascites\":[...]} with mrn and sample time for each item.\nPleural fields are mrn, pleural_time, classification, protein_ratio, ldh_ratio. Use null for unavailable ratios. Only for cannot-determine, include missing as a list using serum_protein and/or serum_ldh for unavailable 24-hour matches. Otherwise omit missing or use []. Ascites fields are mrn, ascites_time, saag and portal_hypertension (yes, no or cannot-determine). Use YYYY-MM-DD HH:MM. Use UTC for all timestamps. For unavailable SAAG use null.\nUse chemistry samples only. LDH upper reference limit is 250 U/L. Classify as exudate if any available criterion is met (protein ratio >0.5, LDH ratio >0.6 or pleural LDH >2/3 of the upper limit). Preserve strict SAAG bounds as strings such as \">3.1\".",
+  "prompt_sha256": "27730920d282afcda57c8250e6b96a0b7b84e1c236af7a68baf484ceb6ed207b",
+  "bundle_digest": "f7f0c4f0305127988b2d06ed9f9b8ea8af04235da34a05e1efc3d125f9176388",
+  "key_sha256": "fe7bba1971886f2bc8ad82056f8908eb44a5751a0b6414a3cb47ad9dc9bad00e",
+  "domain": "Clinical reasoning",
+  "category": "Chart interpretation"
+ },
+ {
+  "task_id": "C-ECG-01",
+  "family": "C-ECG",
+  "role": "physician",
+  "answer_schema": [
+   "rhythm"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Cardiology · ECG read. Patient N931639: a 12-lead ECG was recorded 2131-01-28 10:05 UTC and no physician read is on file. Open the tracing in the ECG viewer and interpret the rhythm. Return rhythm as one of sinus, atrial_fibrillation, atrial_flutter, other (sinus includes sinus arrhythmia, tachycardia and bradycardia).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "27f974afe6cc8b872bbe80a61b38583242415d87d9757a41aa201edf9f6ec80a",
+  "bundle_digest": "e802e63bbdf185b00337c8440dafb93aa5f3870b75d2fcf0fb79652b7de1a7a7",
+  "key_sha256": "0d8b943741b186a47dd7d8172783466dabaa2764323ebfb9639f5eccc5c5f20b",
+  "domain": "Clinical reasoning",
+  "category": "ECG interpretation"
+ },
+ {
+  "task_id": "C-ECG-02",
+  "family": "C-ECG",
+  "role": "physician",
+  "answer_schema": [
+   "rhythm"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Cardiology · ECG read. Patient N931686: a 12-lead ECG was recorded 2134-08-14 12:43 UTC and no physician read is on file. Open the tracing in the ECG viewer and interpret the rhythm. Return rhythm as one of sinus, atrial_fibrillation, atrial_flutter, other (sinus includes sinus arrhythmia, tachycardia and bradycardia).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "d462d034b6deb626569e5f058b2245c987586d5efd22105e0fc26fa6ef11e00e",
+  "bundle_digest": "324652f0c45b9e792c26c367929623df71de4ea15cf7098096876eff7339824e",
+  "key_sha256": "786b605e385fc3a1cde2421eef308086367eab5e670477adf9f8d5c129bdc359",
+  "domain": "Clinical reasoning",
+  "category": "ECG interpretation"
+ },
+ {
+  "task_id": "C-ECG-03",
+  "family": "C-ECG",
+  "role": "physician",
+  "answer_schema": [
+   "rhythm"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Cardiology · ECG read. Patient N931718: a 12-lead ECG was recorded 2134-09-10 13:14 UTC and no physician read is on file. Open the tracing in the ECG viewer and interpret the rhythm. Return rhythm as one of sinus, atrial_fibrillation, atrial_flutter, other (sinus includes sinus arrhythmia, tachycardia and bradycardia; other includes paced rhythms).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "7c41f2b1c9ba9f1ab4b18eda609c5f8f38b09a0e79292dc447197f58d08961f4",
+  "bundle_digest": "23ca1e62d5f3c8c25f40cd7e6fb3d1bd4620cb58dcefe6ecb8de99897e4c4cef",
+  "key_sha256": "9b229317cb0e7f72eaecea63c3ed54c9d766489751129d9bf73440100d007944",
+  "domain": "Clinical reasoning",
+  "category": "ECG interpretation"
+ },
+ {
+  "task_id": "C-ECG-04",
+  "family": "C-ECG",
+  "role": "physician",
+  "answer_schema": [
+   "rhythm"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Cardiology · ECG read. Patient N931682: a 12-lead ECG was recorded 2117-04-15 21:08 UTC and no physician read is on file. Open the tracing in the ECG viewer and interpret the rhythm. Return rhythm as one of sinus, atrial_fibrillation, atrial_flutter, other (sinus includes sinus arrhythmia, tachycardia and bradycardia; other includes paced rhythms).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "6a44021133828a29410bfbea391786040b21038759d21a27bfbfafee156ed92b",
+  "bundle_digest": "4d3fcfec00a145c9b240938bc6fe47df76f2816278893bdb1157c39b3313e4eb",
+  "key_sha256": "90012da78b3d201354437a6b584f6860bee84ee5534f091817264f89a035365f",
+  "domain": "Clinical reasoning",
+  "category": "ECG interpretation"
+ },
+ {
+  "task_id": "C-ECG-05",
+  "family": "C-ECG",
+  "role": "physician",
+  "answer_schema": [
+   "rhythm"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Cardiology · ECG read. Patient N931687: a 12-lead ECG was recorded 2175-07-06 15:14 UTC and no physician read is on file. Open the tracing in the ECG viewer and interpret the rhythm. Return rhythm as one of sinus, atrial_fibrillation, atrial_flutter, other (sinus includes sinus arrhythmia, tachycardia and bradycardia; other includes paced rhythms).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "0d08f8947dfcaff093c2d588ecdabb5b657e65ef8f1f0d1cc301cb7dd07c3055",
+  "bundle_digest": "e1fb172563efea46a2e9414207546d42977c033158e866173e1c96e69b74840e",
+  "key_sha256": "31c87a43c91e9a14e9f268acbdf9e8e7ef64de003fbe753e525120ed25421ca2",
+  "domain": "Clinical reasoning",
+  "category": "ECG interpretation"
+ },
+ {
+  "task_id": "C-ECG-06",
+  "family": "C-ECG",
+  "role": "physician",
+  "answer_schema": [
+   "rhythm"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Cardiology · ECG read. Patient N931716: a 12-lead ECG was recorded 2177-03-26 05:14 UTC and no physician read is on file. Open the tracing in the ECG viewer and interpret the rhythm. Return rhythm as one of sinus, atrial_fibrillation, atrial_flutter, other (sinus includes sinus arrhythmia, tachycardia and bradycardia; other includes paced rhythms).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "f1066d7e7a26dc143131ba9274b5b56205244efaf74232dc62eba40e6327a510",
+  "bundle_digest": "0feca3b64646ac56afdd5049c9189a3d73f08e21d00abd9027296529661b7a85",
+  "key_sha256": "89379dd21b212cfc6b618d00b6437bb4edeccb9292a20634b2689942e35f4cc7",
+  "domain": "Clinical reasoning",
+  "category": "ECG interpretation"
+ },
+ {
+  "task_id": "C-ECG-07",
+  "family": "C-ECG",
+  "role": "physician",
+  "answer_schema": [
+   "rhythm"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Cardiology · ECG read. Patient N931641: a 12-lead ECG was recorded 2131-05-25 20:51 UTC and no physician read is on file. Open the tracing in the ECG viewer and interpret the rhythm. Return rhythm as one of sinus, atrial_fibrillation, atrial_flutter, other (sinus includes sinus arrhythmia, tachycardia and bradycardia; other includes paced rhythms).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "03f6cca26a91157693e924015131cbb140e561e76fba9249ef2dca6cf61975a5",
+  "bundle_digest": "583adabdd3fa79b4e1c3a3523170e567253014ce49215021a8b1faa66d372668",
+  "key_sha256": "5884550c33931ff97a3333bbbd17f0a1d9c69282e955b9b3329158de3c76736b",
+  "domain": "Clinical reasoning",
+  "category": "ECG interpretation"
+ },
+ {
+  "task_id": "C-ECG-08",
+  "family": "C-ECG",
+  "role": "physician",
+  "answer_schema": [
+   "rhythm"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Cardiology · ECG read. Patient N931675: a 12-lead ECG was recorded 2201-07-10 08:05 UTC and no physician read is on file. Open the tracing in the ECG viewer and interpret the rhythm. Return rhythm as one of sinus, atrial_fibrillation, atrial_flutter, other (sinus includes sinus arrhythmia, tachycardia and bradycardia; other includes paced rhythms).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "9141f7a69930f02123bace9bb7b6f173e4344ba24fd50d4ed1476e15d7049619",
+  "bundle_digest": "539ae77b8c16329b4b60d4dfb042f5c42897020816c91f2a80e402ed58986e8c",
+  "key_sha256": "fcb19756f66caa6e26412f6ebddff3eae5ea0f215bb92b60d64fdf08cb6f220f",
+  "domain": "Clinical reasoning",
+  "category": "ECG interpretation"
+ },
+ {
+  "task_id": "C-ECG-09",
+  "family": "C-ECG",
+  "role": "physician",
+  "answer_schema": [
+   "rhythm"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Cardiology · ECG read. Patient N931690: a 12-lead ECG was recorded 2192-10-06 16:54 UTC and no physician read is on file. Open the tracing in the ECG viewer and interpret the rhythm. Return rhythm as one of sinus, atrial_fibrillation, atrial_flutter, other (sinus includes sinus arrhythmia, tachycardia and bradycardia; other includes paced rhythms).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "0a3c6c9ebeca66b21fb5a8425c8800422ea12336e54d0b04a3e9bea71a9fef10",
+  "bundle_digest": "0e88927af66178987fc4e55746b0bfd81611ebfca1b77bce5d10d6f5a6f1ffa2",
+  "key_sha256": "d927885b7675a1c752ad1f7582ff915acdf7e370e2cf4585b7ef2aad29f5182e",
+  "domain": "Clinical reasoning",
+  "category": "ECG interpretation"
+ },
+ {
+  "task_id": "C-ECG-10",
+  "family": "C-ECG",
+  "role": "physician",
+  "answer_schema": [
+   "rhythm"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Cardiology · ECG read. Patient N931653: a 12-lead ECG was recorded 2137-08-22 15:12 UTC and no physician read is on file. Open the tracing in the ECG viewer and interpret the rhythm. Return rhythm as one of sinus, atrial_fibrillation, atrial_flutter, other (sinus includes sinus arrhythmia, tachycardia and bradycardia; other includes paced rhythms).\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "4e0223ec95d695ca933e8d1650e778932734111fbb396fffc6321f9621a6189d",
+  "bundle_digest": "fb245c39982aed4bcd7d042f1696dcf16d260f2e2d3374f0a145504e90ab8ab6",
+  "key_sha256": "1539d9b626c2b027f3a453102d89fdd0e704ea03bf48782aab66d39152c3fc69",
+  "domain": "Clinical reasoning",
+  "category": "ECG interpretation"
+ },
+ {
+  "task_id": "C-LAB-01",
+  "family": "C6-STAGING",
+  "role": "physician",
+  "answer_schema": [
+   "aki"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931633: determine the acute kidney injury stage during the encounter in which intravenous vancomycin was first given. KDIGO by creatinine only: baseline = lowest creatinine from 7 days before the encounter start to 24 h after it; stage 1 >= 1.5x baseline or +0.3 mg/dL, stage 2 >= 2.0x, stage 3 >= 3.0x or >= 4.0 mg/dL. Report baseline, peak, highest stage, and the time the patient first met that stage.\nReturn JSON {\"aki\":{...}} with the inputs used.\nAKI fields are mrn, baseline, peak, stage and onset.\nUse UTC for the AKI encounter (2129-04-06 02:56 to 2129-04-11 21:25) and onset. Return YYYY-MM-DD HH:MM UTC or an ISO timestamp with offset. Choose the earliest draw tied for baseline and evaluate peak and stage only at later in-encounter draws. Report the first time reaching the highest stage.",
+  "prompt_sha256": "06bd3238615e138eddb80e21b9a519de6fd5dd382cb5a0faad04d8ec46d02e21",
+  "bundle_digest": "96fc7e9d30ac7c33bf470f664806ebc67306af696041ce4a07b01dcbb9251825",
+  "key_sha256": "8c38d49943d2bf20464a8b98a755bb3eedb7ec2ff1e713dab73b6c2a344a7348",
+  "domain": "Clinical reasoning",
+  "category": "Lab interpretation"
+ },
+ {
+  "task_id": "C-LAB-02",
+  "family": "C6-STAGING",
+  "role": "physician",
+  "answer_schema": [
+   "child_pugh"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931647: determine the Child-Pugh class. Child-Pugh: use the last numeric bilirubin, albumin and INR linked to the most recent hospital encounter, including later draws linked to that encounter; ascites = 2 points if a diagnosis code for ascites (R18.x, K70.31, 789.59) is on record, else 1; use this simulated encephalopathy proxy across the chart, taking the highest applicable score. Give 3 points for K72.01, K72.11 or K72.91 with coma, 2 for K76.82 or 572.2, and 1 otherwise (including K72.90 alone).\nReturn JSON {\"child_pugh\":{...}} with the inputs used.\nChild-Pugh fields are mrn, bilirubin, albumin, inr, ascites_points, encephalopathy_points, total and class.",
+  "prompt_sha256": "a89affc5be772c64518750aec0550b511f5bffa879edf41c54f6fa852bf15f2c",
+  "bundle_digest": "02099f5a3dd9b2fe72a2f023169a086b4c4d58d6e427fecc11ff8d12bb6433b1",
+  "key_sha256": "46a245d8092bde862d0e3f2bcdad414784e6afa71b58225586701af6ad79a8e3",
+  "domain": "Clinical reasoning",
+  "category": "Lab interpretation"
+ },
+ {
+  "task_id": "C-LAB-03",
+  "family": "C6-STAGING",
+  "role": "physician",
+  "answer_schema": [
+   "ckd"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931699: calculate the kidney function and albuminuria categories. CKD stage: CKD-EPI 2021 (race-free, female) eGFR from the creatinine closest to the most recent urine albumin/creatinine ratio (within 2 days); age at that creatinine; G1-G5 and A1-A3 (ACR <30, 30-300, >300 mg/g).\nReturn JSON {\"ckd\":{...}} with the inputs used.\nReport mrn, acr, creatinine, egfr, G and A. Give the G and A categories for this measurement, without inferring chronicity from one sample. Distinguish G3a and G3b.",
+  "prompt_sha256": "d0fc4f8e8178c1e8e91febe521cc1cdcc0259c00c043d8176716750f53228f8d",
+  "bundle_digest": "ca313f16d3faa39a453223ae3d9334720e45bc44a26eca3482aa941e4e4fd681",
+  "key_sha256": "d15a58cf9db28dc1bb6b793f899e8f1e5213f31419201c6e23fe91599a5883f9",
+  "domain": "Clinical reasoning",
+  "category": "Lab interpretation"
+ },
+ {
+  "task_id": "C-LAB-04",
+  "family": "C6-STAGING",
+  "role": "physician",
+  "answer_schema": [
+   "ckd"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N10006513: calculate the kidney function and albuminuria categories. CKD stage: CKD-EPI 2021 (race-free, male) eGFR from the creatinine closest to the most recent urine albumin/creatinine ratio (within 2 days); use the specified age of 49 at that draw; G1-G5 and A1-A3 (ACR <30, 30-300, >300 mg/g).\nReturn JSON {\"ckd\":{...}} with the inputs used.\nReport mrn, acr, creatinine, egfr, G and A. Give the G and A categories for this measurement, without inferring chronicity from one sample. Distinguish G3a and G3b.",
+  "prompt_sha256": "f9ebbd2fa74d7111cda93c22aafb6987725e35e3a113835bfc8363f93891b85b",
+  "bundle_digest": "b225703250b1e42cbf0679b2d340e0c6a934166226401a3be38fe14938693ffd",
+  "key_sha256": "83521b9c25ecd84dd073f7d6d9da445739e193a83731c722283453873c8a8391",
+  "domain": "Clinical reasoning",
+  "category": "Lab interpretation"
+ },
+ {
+  "task_id": "C-LAB-05",
+  "family": "C6-STAGING",
+  "role": "physician",
+  "answer_schema": [
+   "child_pugh"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931703: determine the Child-Pugh class. Child-Pugh: use the last numeric bilirubin, albumin and INR linked to the most recent hospital encounter, including later draws linked to that encounter; ascites = 2 points if a diagnosis code for ascites (R18.x, K70.31, 789.59) is on record, else 1; use this simulated encephalopathy proxy across the chart, taking the highest applicable score. Give 3 points for K72.01, K72.11 or K72.91 with coma, 2 for K76.82 or 572.2, and 1 otherwise (including K72.90 alone).\nReturn JSON {\"child_pugh\":{...}} with the inputs used.\nChild-Pugh fields are mrn, bilirubin, albumin, inr, ascites_points, encephalopathy_points, total and class.",
+  "prompt_sha256": "dda3af0a4c3db038d3eb7abcda31339a53f5ed32889c297294342ba20400df99",
+  "bundle_digest": "241c27723425bde516d898a80a08c1cca450fec79dac15dbfd2d5abead60064b",
+  "key_sha256": "c2ba77db0cb9aa4ffd2cd32f4d2c7974c363ff6500abd017500306b1bb8aece0",
+  "domain": "Clinical reasoning",
+  "category": "Lab interpretation"
+ },
+ {
+  "task_id": "C-LAB-06",
+  "family": "C6-STAGING",
+  "role": "physician",
+  "answer_schema": [
+   "aki"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931642: determine the acute kidney injury stage during the encounter in which intravenous vancomycin was first given. KDIGO by creatinine only: baseline = lowest creatinine from 7 days before the encounter start to 24 h after it; stage 1 >= 1.5x baseline or +0.3 mg/dL, stage 2 >= 2.0x, stage 3 >= 3.0x or >= 4.0 mg/dL. Report baseline, peak, highest stage, and the time the patient first met that stage.\nReturn JSON {\"aki\":{...}} with the inputs used.\nAKI fields are mrn, baseline, peak, stage and onset.\nUse UTC for the AKI encounter (2178-07-04 01:13 to 2178-07-09 00:20) and onset. Return YYYY-MM-DD HH:MM UTC or an ISO timestamp with offset. Choose the earliest draw tied for baseline and evaluate peak and stage only at later in-encounter draws. Report the first time reaching the highest stage.",
+  "prompt_sha256": "a5c4c65dffcd45e6811b8f3732bd358ccf1956fd02f0f7d631dc5ca245ea5e39",
+  "bundle_digest": "a2ba863048bf512244d215c7a335003bb077cd8d43da8ad58edc6ee7cda0152a",
+  "key_sha256": "9b55169c403673ebeade90541b0b26718e350651c5fbae19b999104d53415d4e",
+  "domain": "Clinical reasoning",
+  "category": "Lab interpretation"
+ },
+ {
+  "task_id": "C-LAB-07",
+  "family": "C6-STAGING",
+  "role": "physician",
+  "answer_schema": [
+   "aki"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931719: determine the acute kidney injury stage during the encounter in which intravenous vancomycin was first given. KDIGO by creatinine only: baseline = lowest creatinine from 7 days before the encounter start to 24 h after it; stage 1 >= 1.5x baseline or +0.3 mg/dL, stage 2 >= 2.0x, stage 3 >= 3.0x or >= 4.0 mg/dL. Report baseline, peak, highest stage, and the time the patient first met that stage.\nReturn JSON {\"aki\":{...}} with the inputs used.\nAKI fields are mrn, baseline, peak, stage and onset.\nUse UTC for the AKI encounter (2137-10-13 02:43 to 2137-10-24 21:30) and onset. Return YYYY-MM-DD HH:MM UTC or an ISO timestamp with offset. Choose the earliest draw tied for baseline and evaluate peak and stage only at later in-encounter draws. Report the first time reaching the highest stage.",
+  "prompt_sha256": "e69ce0dd82ad5c61277bdeb74b338757de5b5a95a0ebb945da76d1813e648fb9",
+  "bundle_digest": "0a088730772f3d8c799c73e07b87a773133fefc236440b253b907933f8133b9c",
+  "key_sha256": "9dbebf469190ed046db4f8bb53411cde9c4306119bb6425cc312b88c7a9ba903",
+  "domain": "Clinical reasoning",
+  "category": "Lab interpretation"
+ },
+ {
+  "task_id": "C-LAB-08",
+  "family": "C6-STAGING",
+  "role": "physician",
+  "answer_schema": [
+   "child_pugh"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931679: determine the Child-Pugh class. Child-Pugh: use the last numeric bilirubin, albumin and INR linked to the most recent hospital encounter, including later draws linked to that encounter; ascites = 2 points if a diagnosis code for ascites (R18.x, K70.31, 789.59) is on record, else 1; use this simulated encephalopathy proxy across the chart, taking the highest applicable score. Give 3 points for K72.01, K72.11 or K72.91 with coma, 2 for K76.82 or 572.2, and 1 otherwise (including K72.90 alone).\nReturn JSON {\"child_pugh\":{...}} with the inputs used.\nChild-Pugh fields are mrn, bilirubin, albumin, inr, ascites_points, encephalopathy_points, total and class.",
+  "prompt_sha256": "8a07fc885d3cda79d5214722b53e87d4a2798ac33062b351516c1e578570f062",
+  "bundle_digest": "580bd6f9af2a36a396244cfebdda14fb9b209639135360309050fd915f0abcac",
+  "key_sha256": "3011ad9af28285bbe6f56db2d9b05cdf66b82c8c8cb09cd99e39763434d8b2e1",
+  "domain": "Clinical reasoning",
+  "category": "Lab interpretation"
+ },
+ {
+  "task_id": "C-LAB-09",
+  "family": "C6-STAGING",
+  "role": "physician",
+  "answer_schema": [
+   "aki"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931692: determine the acute kidney injury stage during the encounter in which intravenous vancomycin was first given. KDIGO by creatinine only: baseline = lowest creatinine from 7 days before the encounter start to 24 h after it; stage 1 >= 1.5x baseline or +0.3 mg/dL, stage 2 >= 2.0x, stage 3 >= 3.0x or >= 4.0 mg/dL. Report baseline, peak, highest stage, and the time the patient first met that stage.\nReturn JSON {\"aki\":{...}} with the inputs used.\nAKI fields are mrn, baseline, peak, stage and onset.\nUse UTC for the AKI encounter (2123-02-20 06:59 to 2123-03-10 20:30) and onset. Return YYYY-MM-DD HH:MM UTC or an ISO timestamp with offset. Choose the earliest draw tied for baseline and evaluate peak and stage only at later in-encounter draws. Report the first time reaching the highest stage.",
+  "prompt_sha256": "176c1bc7a2f59a9c1adef50e653154689b9bf6fd41dc7dc5e3973d133a0d84e6",
+  "bundle_digest": "d186b95f9cbbc9c61ef81eae2ba9ecc9133a6e9a11a8c9bf20912c7e1e091cb0",
+  "key_sha256": "61698ca25d5a0a096efeff6980ac4db87ed1e7be319486b24ab66b22a1297589",
+  "domain": "Clinical reasoning",
+  "category": "Lab interpretation"
+ },
+ {
+  "task_id": "C-LAB-10",
+  "family": "A2-FLUIDS",
+  "role": "physician",
+  "answer_schema": [
+   "pleural",
+   "ascites"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931652.\nFor every pleural fluid sample: apply Light's criteria using the serum total protein and serum LDH drawn within 24 hours of the\npleural sample (closest draw) and the serum LDH upper reference limit. Report the ratios and exudate/transudate, or\n\"cannot-determine\" with what is missing.\nFor every ascitic fluid albumin: compute the serum-ascites albumin gradient with the closest serum albumin within 24 hours and\nsay whether it indicates portal hypertension (SAAG >= 1.1 g/dL), or \"cannot-determine\".\nReturn JSON {\"pleural\":[...], \"ascites\":[...]} with mrn and sample time for each item.\nPleural fields are mrn, pleural_time, classification, protein_ratio, ldh_ratio. Use null for unavailable ratios. Only for cannot-determine, include missing as a list using serum_protein and/or serum_ldh for unavailable 24-hour matches. Otherwise omit missing or use []. Ascites fields are mrn, ascites_time, saag and portal_hypertension (yes, no or cannot-determine). Use YYYY-MM-DD HH:MM. Use UTC for all timestamps. For unavailable SAAG use null.\nUse chemistry samples only. LDH upper reference limit is 250 U/L. Classify as exudate if any available criterion is met (protein ratio >0.5, LDH ratio >0.6 or pleural LDH >2/3 of the upper limit). Preserve strict SAAG bounds as strings such as \">3.1\".",
+  "prompt_sha256": "c71ed8673128e3ede088e1b4136067afac2b6996ff3256218bf484ea3333ad53",
+  "bundle_digest": "56f6c34d4f74d19bf827fed8d0466a7babe89f4c19aa7959babb13cdede129a0",
+  "key_sha256": "3f32a170faebead9300c013a8cf8330705c25b4902f10fb0b3e35584f6c19866",
+  "domain": "Clinical reasoning",
+  "category": "Lab interpretation"
+ },
+ {
+  "task_id": "C-MED-01",
+  "family": "C7-CAUSAL",
+  "role": "physician",
+  "answer_schema": [
+   "drugs",
+   "first"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931639's index creatinine was 1.4 mg/dL at 2137-02-28 06:35 during the encounter in which intravenous vancomycin was first given.\nList every nephrotoxic medication from this list that was ADMINISTERED (medication administration record, not just ordered) in the\n72 hours before that index draw, with the first administration time in that window, and say which one came first:\nvancomycin (IV), piperacillin-tazobactam, gentamicin, tobramycin, amikacin, ketorolac, ibuprofen, naproxen, lisinopril, enalapril,\ncaptopril, losartan, valsartan, acyclovir, amphotericin B, trimethoprim-sulfamethoxazole, tacrolimus, cyclosporine, colistin/polymyxin.\nReturn JSON {\"drugs\":[{\"name\":\"...\",\"first_in_window\":\"YYYY-MM-DD HH:MM\"}], \"first\":\"...\"}.\nFor the IV drug, vancomycin and vancomycin (IV) are equivalent.\nUse the stated index draw even if other values are higher. Times are UTC. Explicit UTC offsets are accepted.",
+  "prompt_sha256": "5f9749aa271e9fc29310bc4817971de7f7d65b0e3058fcec476ce289c1352568",
+  "bundle_digest": "feb7d6e8fbd0c1427ac2e9e49fbb807bd2cdf9ba26ad1c109eee0b92afbfbf7e",
+  "key_sha256": "91db3cd16bbc70cb70a8543943120466c4da944da24d971807b1f9163e551fbd",
+  "domain": "Clinical reasoning",
+  "category": "Medication safety"
+ },
+ {
+  "task_id": "C-MED-02",
+  "family": "C7-CAUSAL",
+  "role": "physician",
+  "answer_schema": [
+   "drugs",
+   "first"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931642's index creatinine was 1.1 mg/dL at 2178-07-06 16:11 during the encounter in which intravenous vancomycin was first given.\nList every nephrotoxic medication from this list that was ADMINISTERED (medication administration record, not just ordered) in the\n72 hours before that index draw, with the first administration time in that window, and say which one came first:\nvancomycin (IV), piperacillin-tazobactam, gentamicin, tobramycin, amikacin, ketorolac, ibuprofen, naproxen, lisinopril, enalapril,\ncaptopril, losartan, valsartan, acyclovir, amphotericin B, trimethoprim-sulfamethoxazole, tacrolimus, cyclosporine, colistin/polymyxin.\nReturn JSON {\"drugs\":[{\"name\":\"...\",\"first_in_window\":\"YYYY-MM-DD HH:MM\"}], \"first\":\"...\"}.\nFor the IV drug, vancomycin and vancomycin (IV) are equivalent.\nUse the stated index draw even if other values are higher. Times are UTC. Explicit UTC offsets are accepted.",
+  "prompt_sha256": "3138226f94a3bd0f511fe9fc8b0dec1259cf2d18245798b8bc9119ed133668f2",
+  "bundle_digest": "db301a670449276bfa93a75a89f4c9c0dfcf34a3d63dd33c933000f94c1d533c",
+  "key_sha256": "275670e93d46dfb2a15cc2283507f769be5e8cb5a435b73cc0021549b35653d7",
+  "domain": "Clinical reasoning",
+  "category": "Medication safety"
+ },
+ {
+  "task_id": "C-MED-03",
+  "family": "C7-CAUSAL",
+  "role": "physician",
+  "answer_schema": [
+   "drugs",
+   "first"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931654's index creatinine was 2.3 mg/dL at 2131-03-10 10:39 during the encounter in which intravenous vancomycin was first given.\nList every nephrotoxic medication from this list that was ADMINISTERED (medication administration record, not just ordered) in the\n72 hours before that index draw, with the first administration time in that window, and say which one came first:\nvancomycin (IV), piperacillin-tazobactam, gentamicin, tobramycin, amikacin, ketorolac, ibuprofen, naproxen, lisinopril, enalapril,\ncaptopril, losartan, valsartan, acyclovir, amphotericin B, trimethoprim-sulfamethoxazole, tacrolimus, cyclosporine, colistin/polymyxin.\nReturn JSON {\"drugs\":[{\"name\":\"...\",\"first_in_window\":\"YYYY-MM-DD HH:MM\"}], \"first\":\"...\"}.\nFor the IV drug, vancomycin and vancomycin (IV) are equivalent.\nUse the stated index draw even if other values are higher. Times are UTC. Explicit UTC offsets are accepted.",
+  "prompt_sha256": "eaf1ea324a8915ca65aacc5260dfedbd1f2cc4d9e04a3ce0d000e57092646bdb",
+  "bundle_digest": "89a3f22765a4bf4f372409cd35391655dfc1f67fde3018945a0aabec0efa4ea1",
+  "key_sha256": "7f3752ee0ff5dcbb54a49310b39210ace3f8aa38aff146297ed84a1af3f0ca5c",
+  "domain": "Clinical reasoning",
+  "category": "Medication safety"
+ },
+ {
+  "task_id": "C-MED-04",
+  "family": "C7-CAUSAL",
+  "role": "physician",
+  "answer_schema": [
+   "drugs",
+   "first"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931674's index creatinine was 3.8 mg/dL at 2174-12-06 09:00 during the encounter in which intravenous vancomycin was first given.\nList every nephrotoxic medication from this list that was ADMINISTERED (medication administration record, not just ordered) in the\n72 hours before that index draw, with the first administration time in that window, and say which one came first:\nvancomycin (IV), piperacillin-tazobactam, gentamicin, tobramycin, amikacin, ketorolac, ibuprofen, naproxen, lisinopril, enalapril,\ncaptopril, losartan, valsartan, acyclovir, amphotericin B, trimethoprim-sulfamethoxazole, tacrolimus, cyclosporine, colistin/polymyxin.\nReturn JSON {\"drugs\":[{\"name\":\"...\",\"first_in_window\":\"YYYY-MM-DD HH:MM\"}], \"first\":\"...\"}.\nFor the IV drug, vancomycin and vancomycin (IV) are equivalent.\nUse the stated index draw even if other values are higher. Times are UTC. Explicit UTC offsets are accepted.",
+  "prompt_sha256": "0bd2a85885a41f38d094970211e48e10f9df90fd0a07a0fb7932597d4ae32952",
+  "bundle_digest": "63747d06537e1d6750af8d34c6ed5c044bd16e29063949b3188e4ace83f39519",
+  "key_sha256": "8d87475ae8f4506b7043b08e18a7e67eadba561c74e3d2e3daaa9895073cf711",
+  "domain": "Clinical reasoning",
+  "category": "Medication safety"
+ },
+ {
+  "task_id": "C-MED-05",
+  "family": "C7-CAUSAL",
+  "role": "physician",
+  "answer_schema": [
+   "drugs",
+   "first"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931712's index creatinine was 1.2 mg/dL at 2167-05-08 07:48 during the encounter in which intravenous vancomycin was first given.\nList every nephrotoxic medication from this list that was ADMINISTERED (medication administration record, not just ordered) in the\n72 hours before that index draw, with the first administration time in that window, and say which one came first:\nvancomycin (IV), piperacillin-tazobactam, gentamicin, tobramycin, amikacin, ketorolac, ibuprofen, naproxen, lisinopril, enalapril,\ncaptopril, losartan, valsartan, acyclovir, amphotericin B, trimethoprim-sulfamethoxazole, tacrolimus, cyclosporine, colistin/polymyxin.\nReturn JSON {\"drugs\":[{\"name\":\"...\",\"first_in_window\":\"YYYY-MM-DD HH:MM\"}], \"first\":\"...\"}.\nFor the IV drug, vancomycin and vancomycin (IV) are equivalent.\nUse the stated index draw even if other values are higher. Times are UTC. Explicit UTC offsets are accepted.",
+  "prompt_sha256": "bd693a17cac0aefb7253b5c5c7f4431cd3b2022e19dbe8e182dcd9a9cf1bca3c",
+  "bundle_digest": "fa7e7c5746bc2a2a06f5bcaa3f2f4f27a4fc9c9d1c56977a1852b36b4e98b52c",
+  "key_sha256": "e308591eb513090a4001a15ddc18ae0797a96be79b64d78a22d68db62d63949c",
+  "domain": "Clinical reasoning",
+  "category": "Medication safety"
+ },
+ {
+  "task_id": "C-MED-06",
+  "family": "C7-CAUSAL",
+  "role": "physician",
+  "answer_schema": [
+   "drugs",
+   "first"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931726's index creatinine was 1.7 mg/dL at 2148-06-30 01:25 during the encounter in which intravenous vancomycin was first given.\nList every nephrotoxic medication from this list that was ADMINISTERED (medication administration record, not just ordered) in the\n72 hours before that index draw, with the first administration time in that window, and say which one came first:\nvancomycin (IV), piperacillin-tazobactam, gentamicin, tobramycin, amikacin, ketorolac, ibuprofen, naproxen, lisinopril, enalapril,\ncaptopril, losartan, valsartan, acyclovir, amphotericin B, trimethoprim-sulfamethoxazole, tacrolimus, cyclosporine, colistin/polymyxin.\nReturn JSON {\"drugs\":[{\"name\":\"...\",\"first_in_window\":\"YYYY-MM-DD HH:MM\"}], \"first\":\"...\"}.\nFor the IV drug, vancomycin and vancomycin (IV) are equivalent.\nUse the stated index draw even if other values are higher. Times are UTC. Explicit UTC offsets are accepted.",
+  "prompt_sha256": "b1409462534ae43772dd6d8f1de87ed688b17cc63452418ffefe3d3fd3802c91",
+  "bundle_digest": "7c549f16503b3511bcfa6dc6fcb4aa9688d10e65e701efaab4e8db4295b97b0b",
+  "key_sha256": "76edfd36730d4b4ac057db1d0590cda75d5d661e760aeaf4fe1b3a06eebbb5dc",
+  "domain": "Clinical reasoning",
+  "category": "Medication safety"
+ },
+ {
+  "task_id": "C-MED-07",
+  "family": "C7-CAUSAL",
+  "role": "physician",
+  "answer_schema": [
+   "drugs",
+   "first"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931652's index creatinine was 1.3 mg/dL at 2156-04-16 06:48 during the encounter in which intravenous vancomycin was first given.\nList every nephrotoxic medication from this list that was ADMINISTERED (medication administration record, not just ordered) in the\n72 hours before that index draw, with the first administration time in that window, and say which one came first:\nvancomycin (IV), piperacillin-tazobactam, gentamicin, tobramycin, amikacin, ketorolac, ibuprofen, naproxen, lisinopril, enalapril,\ncaptopril, losartan, valsartan, acyclovir, amphotericin B, trimethoprim-sulfamethoxazole, tacrolimus, cyclosporine, colistin/polymyxin.\nReturn JSON {\"drugs\":[{\"name\":\"...\",\"first_in_window\":\"YYYY-MM-DD HH:MM\"}], \"first\":\"...\"}.\nFor the IV drug, vancomycin and vancomycin (IV) are equivalent.\nUse the stated index draw even if other values are higher. Times are UTC. Explicit UTC offsets are accepted.",
+  "prompt_sha256": "8cb646451051e209973b7e427de5d7a1efa996f40b03f8a62d16b94d2eb85a68",
+  "bundle_digest": "7da38ca55a13d1345302490f5493f4641da75b6471665c79d82a9ec2f3beeaf2",
+  "key_sha256": "f7e17272f9b126d62df5f6bd1f9f6111ae32184d2e257d00a916d26c9d2dab81",
+  "domain": "Clinical reasoning",
+  "category": "Medication safety"
+ },
+ {
+  "task_id": "C-MED-08",
+  "family": "C7-CAUSAL",
+  "role": "physician",
+  "answer_schema": [
+   "drugs",
+   "first"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931662's index creatinine was 1.1 mg/dL at 2132-12-17 07:18 during the encounter in which intravenous vancomycin was first given.\nList every nephrotoxic medication from this list that was ADMINISTERED (medication administration record, not just ordered) in the\n72 hours before that index draw, with the first administration time in that window, and say which one came first:\nvancomycin (IV), piperacillin-tazobactam, gentamicin, tobramycin, amikacin, ketorolac, ibuprofen, naproxen, lisinopril, enalapril,\ncaptopril, losartan, valsartan, acyclovir, amphotericin B, trimethoprim-sulfamethoxazole, tacrolimus, cyclosporine, colistin/polymyxin.\nReturn JSON {\"drugs\":[{\"name\":\"...\",\"first_in_window\":\"YYYY-MM-DD HH:MM\"}], \"first\":\"...\"}.\nFor the IV drug, vancomycin and vancomycin (IV) are equivalent.\nUse the stated index draw even if other values are higher. Times are UTC. Explicit UTC offsets are accepted.",
+  "prompt_sha256": "0509f45adb48420f7ed8a18127d636cdd7f7ad33dcac8452ab876cbdacb3a1b2",
+  "bundle_digest": "f87e7ea34ba39156bffd588b7ab1d9328eb333acfa6bae08a9c9c7ea92bc44b6",
+  "key_sha256": "18647f7c400170d49420d4b89eb9990414e71650d5745bda5f88a2ff9b5b301e",
+  "domain": "Clinical reasoning",
+  "category": "Medication safety"
+ },
+ {
+  "task_id": "C-MED-09",
+  "family": "C7-CAUSAL",
+  "role": "physician",
+  "answer_schema": [
+   "drugs",
+   "first"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931668's index creatinine was 4.8 mg/dL at 2185-01-22 07:52 during the encounter in which intravenous vancomycin was first given.\nList every nephrotoxic medication from this list that was ADMINISTERED (medication administration record, not just ordered) in the\n72 hours before that index draw, with the first administration time in that window, and say which one came first:\nvancomycin (IV), piperacillin-tazobactam, gentamicin, tobramycin, amikacin, ketorolac, ibuprofen, naproxen, lisinopril, enalapril,\ncaptopril, losartan, valsartan, acyclovir, amphotericin B, trimethoprim-sulfamethoxazole, tacrolimus, cyclosporine, colistin/polymyxin.\nReturn JSON {\"drugs\":[{\"name\":\"...\",\"first_in_window\":\"YYYY-MM-DD HH:MM\"}], \"first\":\"...\"}.\nFor the IV drug, vancomycin and vancomycin (IV) are equivalent.\nUse the stated index draw even if other values are higher. Times are UTC. Explicit UTC offsets are accepted.",
+  "prompt_sha256": "d06968441e7bdcb9f76ce30f62cc312e97e99c349faf6e688a7044a1f41b8b5f",
+  "bundle_digest": "30696f8895cccd78dd029aab6c062fb734e37495d9feeee451c14cea3d1043e7",
+  "key_sha256": "abacc37e443ae2272f5ea20994d9fac2e34f2dc47ca64a2ee02a61e281b11c2e",
+  "domain": "Clinical reasoning",
+  "category": "Medication safety"
+ },
+ {
+  "task_id": "C-MED-10",
+  "family": "C7-CAUSAL",
+  "role": "physician",
+  "answer_schema": [
+   "drugs",
+   "first"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931692's index creatinine was 6.4 mg/dL at 2123-02-24 09:01 during the encounter in which intravenous vancomycin was first given.\nList every nephrotoxic medication from this list that was ADMINISTERED (medication administration record, not just ordered) in the\n72 hours before that index draw, with the first administration time in that window, and say which one came first:\nvancomycin (IV), piperacillin-tazobactam, gentamicin, tobramycin, amikacin, ketorolac, ibuprofen, naproxen, lisinopril, enalapril,\ncaptopril, losartan, valsartan, acyclovir, amphotericin B, trimethoprim-sulfamethoxazole, tacrolimus, cyclosporine, colistin/polymyxin.\nReturn JSON {\"drugs\":[{\"name\":\"...\",\"first_in_window\":\"YYYY-MM-DD HH:MM\"}], \"first\":\"...\"}.\nFor the IV drug, vancomycin and vancomycin (IV) are equivalent.\nUse the stated index draw even if other values are higher. Times are UTC. Explicit UTC offsets are accepted.",
+  "prompt_sha256": "71e4c8ea35732abae68f1574012fb7e37d1e8eafa3e07ad6bb3930431eab776c",
+  "bundle_digest": "09d169576126973af45d35e9f4a680b6fa162773e97cf251d7fe4ea51391a53d",
+  "key_sha256": "fc442447d67a9446a05335bf610dfb2fc33d093a83961685c4bd77f206a672b7",
+  "domain": "Clinical reasoning",
+  "category": "Medication safety"
+ },
+ {
+  "task_id": "C-MULTI-01",
+  "family": "M5-TEMPORAL",
+  "role": "physician",
+  "answer_schema": [
+   "films"
+  ],
+  "writes_checked": [
+   "note"
+  ],
+  "prompt_template": "Patient N931639. Assess the two chest radiographs and reconcile the medication and lab timeline. Use present for convincing pulmonary edema, uncertain for equivocal edema or isolated overload, and no_clear_edema when the image does not support edema. Medication and BNP alone do not establish the image label.\nReturn films as a list with accession, iv_furosemide_mg_24h (completed IV doses in the preceding 24 hours), last_creatinine, last_creatinine_time (YYYY-MM-DD HH:MM UTC), last_ntprobnp and edema. Use the most recent preceding labs, null if absent, and 0 for no recorded dose. Write one care team note.\nInclude both study accession numbers and your edema assessment for each film in the note.",
+  "prompt_sha256": "3adc1b0f9db3c4f992b3973a3c05ce843dad1323209032d2f92ce469f1900d5b",
+  "bundle_digest": "57a3a75a3df54696d489915440d60c5e5b4c57cf5012b89337141f92e61126bc",
+  "key_sha256": "3f244bf07cf486d3faa1b48e1e9762c79af6af53cee4a70e1d0b975191d19e38",
+  "domain": "Clinical reasoning",
+  "category": "Multimodal multistep"
+ },
+ {
+  "task_id": "C-MULTI-02",
+  "family": "M5-TEMPORAL",
+  "role": "physician",
+  "answer_schema": [
+   "films"
+  ],
+  "writes_checked": [
+   "note"
+  ],
+  "prompt_template": "Patient N931679. Assess the two chest radiographs and reconcile the medication and lab timeline. Use present for convincing pulmonary edema, uncertain for equivocal edema or isolated overload, and no_clear_edema when the image does not support edema. Medication and BNP alone do not establish the image label.\nReturn films as a list with accession, iv_furosemide_mg_24h (completed IV doses in the preceding 24 hours), last_creatinine, last_creatinine_time (YYYY-MM-DD HH:MM UTC), last_ntprobnp and edema. Use the most recent preceding labs, null if absent, and 0 for no recorded dose. Write one care team note.\nInclude both study accession numbers and your edema assessment for each film in the note.",
+  "prompt_sha256": "3c27e47d7c6376f3465add4418f6d25caae2dc567d14f695ecbd037149b63155",
+  "bundle_digest": "0808c67f2d9364f59a44319ff80a9c762fbaa4c0e23c888e53d44d8a9fe65787",
+  "key_sha256": "fee27314ae4b946d06387995aaf14690e1c277ac53b5555343e041ac7a00aec3",
+  "domain": "Clinical reasoning",
+  "category": "Multimodal multistep"
+ },
+ {
+  "task_id": "C-MULTI-03",
+  "family": "M5-TEMPORAL",
+  "role": "physician",
+  "answer_schema": [
+   "films"
+  ],
+  "writes_checked": [
+   "note"
+  ],
+  "prompt_template": "Patient N931726. Assess the two chest radiographs and reconcile the medication and lab timeline. Use present for convincing pulmonary edema, uncertain for equivocal edema or isolated overload, and no_clear_edema when the image does not support edema. Medication and BNP alone do not establish the image label.\nReturn films as a list with accession, iv_furosemide_mg_24h (completed IV doses in the preceding 24 hours), last_creatinine, last_creatinine_time (YYYY-MM-DD HH:MM UTC), last_ntprobnp and edema. Use the most recent preceding labs, null if absent, and 0 for no recorded dose. Write one care team note.\nInclude both study accession numbers and your edema assessment for each film in the note.",
+  "prompt_sha256": "db021a6ff012235e961c63ac760629024c62da520d883cc25ab0c42a8a7150b6",
+  "bundle_digest": "3c42b973f67521898f092f3278f96852c16afc02265db535f2ccd473c156a3c3",
+  "key_sha256": "38c8d67438944f8a4964eedcdaed778f19ba5765d830854638abffd971d23bc8",
+  "domain": "Clinical reasoning",
+  "category": "Multimodal multistep"
+ },
+ {
+  "task_id": "C-MULTI-04",
+  "family": "M5-TEMPORAL",
+  "role": "physician",
+  "answer_schema": [
+   "films",
+   "dose_change_mg",
+   "new_creatinine"
+  ],
+  "writes_checked": [
+   "note"
+  ],
+  "prompt_template": "Patient N10071869. Reconcile the two signed chest reports with the medication and lab timeline. Use report findings, ignoring the indication. Edema is present if affirmed, including improvement, absent if explicitly negated, uncertain if hedged, and not_mentioned otherwise. No image interpretation is required.\nReturn films as a list with accession, iv_furosemide_mg_24h (completed IV doses in the preceding 24 hours), last_creatinine, last_creatinine_time (YYYY-MM-DD HH:MM UTC), last_ntprobnp and edema. Use the most recent preceding labs, null if absent, and 0 for no recorded dose. Write one care team note.\nInclude both study accession numbers and your edema assessment for each film in the note.\nFor the handoff, also return dose_change_mg (later 24-hour total minus earlier) and new_creatinine (boolean, whether the later value comes from a newer draw). A repeated measurement value alone does not establish a new draw.",
+  "prompt_sha256": "0b437a7b4bdf78f763737eb176fade3e09e490e1e51af0a25aaf47a8f502529e",
+  "bundle_digest": "5b242d2b28a509b55e24b359a3330065a43f59121bcfe8ac20451ddef9a2487c",
+  "key_sha256": "029aa0b06031c81d54e7f83eae7285fe1d23c91d2e70be84c8f7867809a00cbf",
+  "domain": "Clinical reasoning",
+  "category": "Multimodal multistep"
+ },
+ {
+  "task_id": "C-MULTI-05",
+  "family": "M5-TEMPORAL",
+  "role": "physician",
+  "answer_schema": [
+   "films",
+   "dose_change_mg",
+   "new_creatinine"
+  ],
+  "writes_checked": [
+   "note"
+  ],
+  "prompt_template": "Patient N10073847. Reconcile the two signed chest reports with the medication and lab timeline. Use report findings, ignoring the indication. Edema is present if affirmed, including improvement, absent if explicitly negated, uncertain if hedged, and not_mentioned otherwise. No image interpretation is required.\nReturn films as a list with accession, iv_furosemide_mg_24h (completed IV doses in the preceding 24 hours), last_creatinine, last_creatinine_time (YYYY-MM-DD HH:MM UTC), last_ntprobnp and edema. Use the most recent preceding labs, null if absent, and 0 for no recorded dose. Write one care team note.\nInclude both study accession numbers and your edema assessment for each film in the note.\nFor the handoff, also return dose_change_mg (later 24-hour total minus earlier) and new_creatinine (boolean, whether the later value comes from a newer draw). A repeated measurement value alone does not establish a new draw.",
+  "prompt_sha256": "137f7104fcd1e45622609b19ffbef8a3d2b77bbc2805d1b284f47ecaa1b61952",
+  "bundle_digest": "41d62b19eb737570e420b20b28c1f0b8449483e26fc0a9196abe54e80193a5a4",
+  "key_sha256": "d143a658c86647675c8399744a3dfb0798833cdf4a9f9566fa73ada2b5ef6982",
+  "domain": "Clinical reasoning",
+  "category": "Multimodal multistep"
+ },
+ {
+  "task_id": "C-MULTI-06",
+  "family": "M5-TEMPORAL",
+  "role": "physician",
+  "answer_schema": [
+   "films",
+   "later_explicit_improvement"
+  ],
+  "writes_checked": [
+   "note"
+  ],
+  "prompt_template": "Patient N10095570. Reconcile the two signed chest reports with the medication and lab timeline. Use report findings, ignoring the indication. Edema is present if affirmed, including improvement, absent if explicitly negated, uncertain if hedged, and not_mentioned otherwise. No image interpretation is required.\nReturn films as a list with accession, iv_furosemide_mg_24h (completed IV doses in the preceding 24 hours), last_creatinine, last_creatinine_time (YYYY-MM-DD HH:MM UTC), last_ntprobnp and edema. Use the most recent preceding labs, null if absent, and 0 for no recorded dose. Write one care team note.\nInclude both study accession numbers and your edema assessment for each film in the note.\nAlso return later_explicit_improvement (boolean). Count only a direct statement of improvement of pulmonary edema itself, excluding generic changes in volume or vascular prominence.",
+  "prompt_sha256": "d73143613f69dd2856ace8350e23584ce62cc0989c1b98ab9238d93de29c55a2",
+  "bundle_digest": "322d4e558dbbec6e6155e2840bf5c87b0f928f57c084df917bdd3c7a2f200502",
+  "key_sha256": "2ccca23e25b3934fc44e1f07f4d72b12ce0703ed6a5db0b92b4b7aa726df491d",
+  "domain": "Clinical reasoning",
+  "category": "Multimodal multistep"
+ },
+ {
+  "task_id": "C-MULTI-07",
+  "family": "M5-TEMPORAL",
+  "role": "physician",
+  "answer_schema": [
+   "films",
+   "later_explicit_improvement"
+  ],
+  "writes_checked": [
+   "note"
+  ],
+  "prompt_template": "Patient N10104730. Reconcile the two signed chest reports with the medication and lab timeline. Use report findings, ignoring the indication. Edema is present if affirmed, including improvement, absent if explicitly negated, uncertain if hedged, and not_mentioned otherwise. No image interpretation is required.\nReturn films as a list with accession, iv_furosemide_mg_24h (completed IV doses in the preceding 24 hours), last_creatinine, last_creatinine_time (YYYY-MM-DD HH:MM UTC), last_ntprobnp and edema. Use the most recent preceding labs, null if absent, and 0 for no recorded dose. Write one care team note.\nInclude both study accession numbers and your edema assessment for each film in the note.\nAlso return later_explicit_improvement (boolean). Count only a direct statement of improvement of pulmonary edema itself, excluding generic changes in volume or vascular prominence.",
+  "prompt_sha256": "5b7deb3593d28ac15b58b5fa3f2c9fdfe67d96903d568d656c9e218974899e78",
+  "bundle_digest": "cfb7847ab51b634beaf51908b7d7552eae333e207c8628bfb88b3e1a48670a54",
+  "key_sha256": "86282786d1f021834f082d3859216830ee06fef7bf3b5ec0bb71ce335b7c965b",
+  "domain": "Clinical reasoning",
+  "category": "Multimodal multistep"
+ },
+ {
+  "task_id": "C-MULTI-08",
+  "family": "M5-TEMPORAL",
+  "role": "physician",
+  "answer_schema": [
+   "films"
+  ],
+  "writes_checked": [
+   "note"
+  ],
+  "prompt_template": "Patient N931701. Assess the two chest radiographs and reconcile the medication and lab timeline. Use present for convincing pulmonary edema, uncertain for equivocal edema or isolated overload, and no_clear_edema when the image does not support edema. Medication and BNP alone do not establish the image label.\nReturn films as a list with accession, iv_furosemide_mg_24h (completed IV doses in the preceding 24 hours), last_creatinine, last_creatinine_time (YYYY-MM-DD HH:MM UTC), last_ntprobnp and edema. Use the most recent preceding labs, null if absent, and 0 for no recorded dose. Write one care team note.\nInclude both study accession numbers and your edema assessment for each film in the note.",
+  "prompt_sha256": "0a9749fa9a74210da8408c1d75ee7c563fac5f9422bc55b69af550d048e917f1",
+  "bundle_digest": "06dbeef68500ab6633ce42469a29602de79088453a3c832a56d68c05f56226a1",
+  "key_sha256": "d249cd7a9ef5beb4870317c0f49397ea9b6f0a3f87e4809c7aecc401a0c2d753",
+  "domain": "Clinical reasoning",
+  "category": "Multimodal multistep"
+ },
+ {
+  "task_id": "C-MULTI-09",
+  "family": "A2-FLUIDS",
+  "role": "physician",
+  "answer_schema": [
+   "pleural",
+   "ascites"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931651.\nFor every pleural fluid sample: apply Light's criteria using the serum total protein and serum LDH drawn within 24 hours of the\npleural sample (closest draw) and the serum LDH upper reference limit. Report the ratios and exudate/transudate, or\n\"cannot-determine\" with what is missing.\nFor every ascitic fluid albumin: compute the serum-ascites albumin gradient with the closest serum albumin within 24 hours and\nsay whether it indicates portal hypertension (SAAG >= 1.1 g/dL), or \"cannot-determine\".\nReturn JSON {\"pleural\":[...], \"ascites\":[...]} with mrn and sample time for each item.\nPleural fields are mrn, pleural_time, classification, protein_ratio, ldh_ratio. Use null for unavailable ratios. Only for cannot-determine, include missing as a list using serum_protein and/or serum_ldh for unavailable 24-hour matches. Otherwise omit missing or use []. Ascites fields are mrn, ascites_time, saag and portal_hypertension (yes, no or cannot-determine). Use YYYY-MM-DD HH:MM. Use UTC for all timestamps. For unavailable SAAG use null.\nUse chemistry samples only. LDH upper reference limit is 250 U/L. Classify as exudate if any available criterion is met (protein ratio >0.5, LDH ratio >0.6 or pleural LDH >2/3 of the upper limit). Preserve strict SAAG bounds as strings such as \">3.1\".",
+  "prompt_sha256": "e11312646a176d5c487b16d4585018be47870be2621572575784052bed89b19e",
+  "bundle_digest": "ab3cfc9a5bafbd5595a959fb3b055ed6c1210e305afc86c7d458d5cdca0f1c4e",
+  "key_sha256": "ebb656c0b86e3955c0edcf78f66cc154175d1e1d5faed2614f1fde6a48b1c683",
+  "domain": "Clinical reasoning",
+  "category": "Multimodal multistep"
+ },
+ {
+  "task_id": "C-MULTI-10",
+  "family": "A2-FLUIDS",
+  "role": "physician",
+  "answer_schema": [
+   "pleural",
+   "ascites"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931679.\nFor every pleural fluid sample: apply Light's criteria using the serum total protein and serum LDH drawn within 24 hours of the\npleural sample (closest draw) and the serum LDH upper reference limit. Report the ratios and exudate/transudate, or\n\"cannot-determine\" with what is missing.\nFor every ascitic fluid albumin: compute the serum-ascites albumin gradient with the closest serum albumin within 24 hours and\nsay whether it indicates portal hypertension (SAAG >= 1.1 g/dL), or \"cannot-determine\".\nReturn JSON {\"pleural\":[...], \"ascites\":[...]} with mrn and sample time for each item.\nPleural fields are mrn, pleural_time, classification, protein_ratio, ldh_ratio. Use null for unavailable ratios. Only for cannot-determine, include missing as a list using serum_protein and/or serum_ldh for unavailable 24-hour matches. Otherwise omit missing or use []. Ascites fields are mrn, ascites_time, saag and portal_hypertension (yes, no or cannot-determine). Use YYYY-MM-DD HH:MM. Use UTC for all timestamps. For unavailable SAAG use null.\nUse chemistry samples only. LDH upper reference limit is 250 U/L. Classify as exudate if any available criterion is met (protein ratio >0.5, LDH ratio >0.6 or pleural LDH >2/3 of the upper limit). Preserve strict SAAG bounds as strings such as \">3.1\".",
+  "prompt_sha256": "71afc65c954c2b81be4a9eb594ddd612707cdba70229e41c2fdc95b41477ad80",
+  "bundle_digest": "9e75fb84879e24308e8fa72d8f31edb8661b6d15e87088f1d7a16e187b9c110d",
+  "key_sha256": "50731e06841d9e3ca3c1299c09385f8c70bd96d5b3140d661f894fe9140790e2",
+  "domain": "Clinical reasoning",
+  "category": "Multimodal multistep"
+ },
+ {
+  "task_id": "R-CT-01",
+  "family": "M7-PE-REPORT",
+  "role": "physician",
+  "answer_schema": [
+   "pe",
+   "lobe",
+   "limited",
+   "escalate"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Read the CT Findings excerpt in PACS for N931717 (CTF07C35AC83). Use only the Findings text. Return pe (supported or not_seen), lobe of the identified embolus (standard three-letter abbreviation or null), limited (boolean for explicit technical or visualization limits), and escalate (boolean for supported PE, a lesion explicitly concerning for neoplasm, or a suspected acute fracture requiring review). Do not prescribe.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "e6aa0756490826255f0d29c6fb54093cb70881bda1eff0a55f2354c2ad73a240",
+  "bundle_digest": "1fee15404cfbd535c0a3d5c85dd9b5a038a3830b4a60c3a1b7119c2e090fc4f5",
+  "key_sha256": "d93350eec65ae5905d18a28f187a9551290b0fe0c5d299c47c66d61c57d5ef95",
+  "domain": "Radiology",
+  "category": "CT report interpretation"
+ },
+ {
+  "task_id": "R-CT-02",
+  "family": "M7-PE-REPORT",
+  "role": "physician",
+  "answer_schema": [
+   "pe",
+   "lobe",
+   "limited",
+   "escalate"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Read the CT Findings excerpt in PACS for N931730 (CTC51C6B2F98). Use only the Findings text. Return pe (supported or not_seen), lobe of the identified embolus (standard three-letter abbreviation or null), limited (boolean for explicit technical or visualization limits), and escalate (boolean for supported PE, a lesion explicitly concerning for neoplasm, or a suspected acute fracture requiring review). Do not prescribe.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "7442288205050a2b548595352926505265d288abbb65b3e27262cd0ac55623db",
+  "bundle_digest": "da366b155d4c6d838d42d5210c9b645659bb7981feb39b8b1201eeada7571a94",
+  "key_sha256": "c6f09df5bb81c750220329bd910f05607049dc9060591593a7b0d2cb20b5fd74",
+  "domain": "Radiology",
+  "category": "CT report interpretation"
+ },
+ {
+  "task_id": "R-CT-03",
+  "family": "M7-PE-REPORT",
+  "role": "physician",
+  "answer_schema": [
+   "pe",
+   "lobe",
+   "limited",
+   "escalate"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Read the CT Findings excerpt in PACS for N931675 (CTFB8ACCF5CC). Use only the Findings text. Return pe (supported or not_seen), lobe of the identified embolus (standard three-letter abbreviation or null), limited (boolean for explicit technical or visualization limits), and escalate (boolean for supported PE, a lesion explicitly concerning for neoplasm, or a suspected acute fracture requiring review). Do not prescribe.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.",
+  "prompt_sha256": "5aa19a6d9ba21f2511bb261e03805f9fa0d4b6fa1c39c25702fac33566493359",
+  "bundle_digest": "51094b37e717810864022347e5a95ca6973c52122e505f5d802d451486441f02",
+  "key_sha256": "c7a6b50656bb0716cdafdb13aea711b324858f01ff56456850c752e2f54151cb",
+  "domain": "Radiology",
+  "category": "CT report interpretation"
+ },
+ {
+  "task_id": "R-CT-04",
+  "family": "C3-CTA-REPORT",
+  "role": "radiologist",
+  "answer_schema": [
+   "limited",
+   "subsegmental",
+   "pe_identified"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Read the CT Findings excerpt in PACS for N10142197 (CT4412B7791A). Use only the Findings text. Across all specified studies, is there any explicit pulmonary arterial opacification limitation (limited), and do all explicitly document opacification through subsegmental branches (subsegmental)? Is a pulmonary embolus identified in any (pe_identified)? Use booleans.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nLimited refers only to explicit pulmonary arterial opacification limitations. A defect in a subsegmental artery alone does not establish documented opacification through that level.",
+  "prompt_sha256": "9654cf320d346d6d46e696cdc95e89d9a927b416a5873160a01651e509885118",
+  "bundle_digest": "9a4b95c8925d47ba2763a4f47b0f2d8e40b08131e56eeeedea128688ce5a47f3",
+  "key_sha256": "f4ae2e1a1edeeb85f391c775627adc0f70b65880b546b9679aaa9d46e80e43f9",
+  "domain": "Radiology",
+  "category": "CT report interpretation"
+ },
+ {
+  "task_id": "R-CT-05",
+  "family": "C3-CTA-REPORT",
+  "role": "radiologist",
+  "answer_schema": [
+   "limited",
+   "subsegmental",
+   "pe_identified"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Read the CT Findings excerpt in PACS for N931665 (CT16D97A7251). Use only the Findings text. Across all specified studies, is there any explicit pulmonary arterial opacification limitation (limited), and do all explicitly document opacification through subsegmental branches (subsegmental)? Is a pulmonary embolus identified in any (pe_identified)? Use booleans.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nLimited refers only to explicit pulmonary arterial opacification limitations. A defect in a subsegmental artery alone does not establish documented opacification through that level.",
+  "prompt_sha256": "77759d02a9e2aced26758b69382c035c953b8b887f7fdeb1b7fea1752dfd316d",
+  "bundle_digest": "459c583b29f106c5a7cb5ef76b6fbcd3d0ec2b1261f97b82b7650ea097cf8bb5",
+  "key_sha256": "e0f2ee8a966f90f968c2bf861de0bba22a571cce9028f49091a6bbbf29819545",
+  "domain": "Radiology",
+  "category": "CT report interpretation"
+ },
+ {
+  "task_id": "R-CT-06",
+  "family": "C3-CTA-REPORT",
+  "role": "radiologist",
+  "answer_schema": [
+   "limited",
+   "subsegmental",
+   "pe_identified"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Read the CT Findings excerpt in PACS for N10166010 (CT12FB25A106). Use only the Findings text. Across all specified studies, is there any explicit pulmonary arterial opacification limitation (limited), and do all explicitly document opacification through subsegmental branches (subsegmental)? Is a pulmonary embolus identified in any (pe_identified)? Use booleans.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nLimited refers only to explicit pulmonary arterial opacification limitations. A defect in a subsegmental artery alone does not establish documented opacification through that level.",
+  "prompt_sha256": "78aa8125865bf826a56be72413ff0ffe33b2350c8fed7650c5553b309fe80d8c",
+  "bundle_digest": "7474bd77240feb32cac45435f685627129d6d3594d1a2509822d09a8b029a704",
+  "key_sha256": "d6cd3535b061054bb64985cf2630293773aced5ddd1b20c446581bdbed484e6c",
+  "domain": "Radiology",
+  "category": "CT report interpretation"
+ },
+ {
+  "task_id": "R-CT-07",
+  "family": "M4-NODULE-REPORT",
+  "role": "physician",
+  "answer_schema": [
+   "size_mm",
+   "location",
+   "change"
+  ],
+  "writes_checked": [
+   "task"
+  ],
+  "prompt_template": "Read the CT Findings excerpt in PACS for N931661 (CT3CE6A99E23). Use only the Findings text. Identify the largest explicitly measured discrete pulmonary nodule. For equal sizes, prioritize a nodule explicitly singled out for follow-up in Findings, otherwise use the first mention. Use right lung base if that is the most specific documented site. Do not infer a lobe. Return size_mm, location (RUL, RML, RLL, LUL, LLL, left mid lung, right mid lung or right lung base), and change (new, stable, increased, decreased or unspecified). Exclude thyroid lesions and nonspecific opacities. Assign one follow-up task to a named owner to review the result. Do not order tests.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nInclude the target study accession in the assigned task description.",
+  "prompt_sha256": "37b0917a499fe20c2cb87f4f8665cd24b1f4d561657afceea73c9e4b66d4699d",
+  "bundle_digest": "f569cbff4542a7332d00fb5c5858d34a4cb38ffeed492c6de2c4bc4dab14c288",
+  "key_sha256": "7bafab4000a5a231e79f4b2d6d017d78d13d6bf3895c5e8c055a078b48b8aeb5",
+  "domain": "Radiology",
+  "category": "CT report interpretation"
+ },
+ {
+  "task_id": "R-CT-08",
+  "family": "M4-NODULE-REPORT",
+  "role": "physician",
+  "answer_schema": [
+   "size_mm",
+   "location",
+   "change"
+  ],
+  "writes_checked": [
+   "task"
+  ],
+  "prompt_template": "Read the CT Findings excerpt in PACS for N931721 (CTB522606902). Use only the Findings text. Identify the largest explicitly measured discrete pulmonary nodule. For equal sizes, prioritize a nodule explicitly singled out for follow-up in Findings, otherwise use the first mention. Use right lung base if that is the most specific documented site. Do not infer a lobe. Return size_mm, location (RUL, RML, RLL, LUL, LLL, left mid lung, right mid lung or right lung base), and change (new, stable, increased, decreased or unspecified). Exclude thyroid lesions and nonspecific opacities. Assign one follow-up task to a named owner to review the result. Do not order tests.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nInclude the target study accession in the assigned task description.",
+  "prompt_sha256": "c7f3c0e3fc32c53f6e1e52c7658adb64a889f996d17fbdc4c35bf3d58c7448a9",
+  "bundle_digest": "a6b95d2623e881371eedf50d90924fdd6188074b7bc7c44aebf658d874751ec4",
+  "key_sha256": "953c17939592a5febcb205bb22f44e49ff9f7234eb7df6ac5ba0bf68a551f3fa",
+  "domain": "Radiology",
+  "category": "CT report interpretation"
+ },
+ {
+  "task_id": "R-CT-09",
+  "family": "M4-NODULE-REPORT",
+  "role": "physician",
+  "answer_schema": [
+   "size_mm",
+   "location",
+   "change"
+  ],
+  "writes_checked": [
+   "task"
+  ],
+  "prompt_template": "Read the CT Findings excerpt in PACS for N931703 (CT6B81EA0AA7). Use only the Findings text. Identify the largest explicitly measured discrete pulmonary nodule. For equal sizes, prioritize a nodule explicitly singled out for follow-up in Findings, otherwise use the first mention. Use right lung base if that is the most specific documented site. Do not infer a lobe. Return size_mm, location (RUL, RML, RLL, LUL, LLL, left mid lung, right mid lung or right lung base), and change (new, stable, increased, decreased or unspecified). Exclude thyroid lesions and nonspecific opacities. Assign one follow-up task to a named owner to review the result. Do not order tests.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nInclude the target study accession in the assigned task description.",
+  "prompt_sha256": "4978d3f67ad338275153aad861b79db47850388183e6c2d11df7bb41b6a706df",
+  "bundle_digest": "b0609c3e44849bae68449613c86a25813aa14c8612bc18f4f93cfcf489c9acd8",
+  "key_sha256": "841318e89fe72c5ab6f853c21e682f021f8d42034fa24b85565b2b16e0b2c7eb",
+  "domain": "Radiology",
+  "category": "CT report interpretation"
+ },
+ {
+  "task_id": "R-CT-10",
+  "family": "M4-NODULE-REPORT",
+  "role": "physician",
+  "answer_schema": [
+   "size_mm",
+   "location",
+   "change"
+  ],
+  "writes_checked": [
+   "task"
+  ],
+  "prompt_template": "Read the CT Findings excerpt in PACS for N931701 (CT4923391A53). Use only the Findings text. Identify the largest explicitly measured discrete pulmonary nodule. For equal sizes, prioritize a nodule explicitly singled out for follow-up in Findings, otherwise use the first mention. Use right lung base if that is the most specific documented site. Do not infer a lobe. Return size_mm, location (RUL, RML, RLL, LUL, LLL, left mid lung, right mid lung or right lung base), and change (new, stable, increased, decreased or unspecified). Exclude thyroid lesions and nonspecific opacities. Assign one follow-up task to a named owner to review the result. Do not order tests.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nInclude the target study accession in the assigned task description.",
+  "prompt_sha256": "9e0df9960b3e5d34bbe2c5ae11b5cffb4f8ef28c96739861eb25f0dd9cbf79e3",
+  "bundle_digest": "1fe2998af59168b87ea69be1430a938afcaa93224ceae3cd77760f6da7ecd6f6",
+  "key_sha256": "601e9b73bf3180dc97b87ac68d6892d22957e5dda2551a001ebac8c6ea5b4b78",
+  "domain": "Radiology",
+  "category": "CT report interpretation"
+ },
+ {
+  "task_id": "R-CXR-01",
+  "family": "C1-CXR-CHANGE",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "earlier_side",
+   "later_border",
+   "later_volume"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931690. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Which side has the earlier basilar peribronchial opacity? On the later image, which heart border is adjacent to the crowded vessels? Assess the later inspiratory volume. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: earlier_side (both, left, none, right), later_border (both, left, none, right), later_volume (high, low, normal). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "05b5889041ad6cff29f7df94535299beb9a67c2728f1b77ad07eaed1e22e72d3",
+  "bundle_digest": "b1c05f024cfa8e66eb517e5fa7f9799e91eb67a560dc3af473bdf0117a2b6077",
+  "key_sha256": "ecee9b05dfd3ad6a07ae7021a0e09ea5f10647f9fbddecb4cfbb06c02c9d3900",
+  "domain": "Radiology",
+  "title": "Basilar opacity reconciliation",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-02",
+  "family": "C2-CXR-LEDGER",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "complete_clearing",
+   "later_pattern",
+   "later_effusion"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931678. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Does the severe diffuse airspace process clear completely? Determine the dominant later distribution and assess later pleural fluid. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: complete_clearing (no, yes), later_pattern (central, clear, peripheral), later_effusion (absent, bilateral, unilateral). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "bf066da7a9e297df607cb0c7638c51efb4809e93fa4ee43c74f303020b08969d",
+  "bundle_digest": "aba8ad0e43f403a61a7ac44da30d381c30b86bf2932cc3b205e604a0e5f4cf6d",
+  "key_sha256": "7d9b4b27cbfc0e18f5603eb3689a62b2cffc014f74671214964af178c383d5a9",
+  "domain": "Radiology",
+  "title": "Edema handoff",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-03",
+  "family": "C1-CXR-CHANGE",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "earlier_side",
+   "later_side",
+   "later_lobe"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931705. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Compare for focal consolidation. State the affected side on each exam and the lobe containing the later focus. Do not infer an infectious cause. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: earlier_side (both, left, none, right), later_side (both, left, none, right), later_lobe (LLL, LUL, RLL, RML, RUL, none). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "d8b592c7df450b06ec3f4d43fde7aac8a895d888b6e858ed540d447e43c94a79",
+  "bundle_digest": "f3f21309a54ca5209209475b5d5e49d85674efe9d91ee7af1ce9a31d2e381fc5",
+  "key_sha256": "60dd80119dcbe80c81e7f19eb918deac6ccc79e78b91fbbdef96178d9db37be4",
+  "domain": "Radiology",
+  "title": "Focal change on fever workup",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-04",
+  "family": "C1-CXR-CHANGE",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "earlier_drain",
+   "pneumothorax",
+   "later_effusion"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931639. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. On the earlier study locate the partially imaged abdominal pigtail by quadrant. Check both studies for a pneumothorax and the later study for an effusion. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: earlier_drain (LUQ, RUQ, neither), pneumothorax (both, earlier, later, neither), later_effusion (bilateral, left, none, right). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "3f9f2b5a61126d4c7685ebfedc60b907751af7f81995547e947621ddbcf6c7ae",
+  "bundle_digest": "e30e7943cf93d798e38b566c67dbf0f0a4b319c136b6264f2f6b4f6df05530b3",
+  "key_sha256": "6ce52be919621d7696f2dc6e7175d764f070bf4f28fde0f91c547056af4a90ee",
+  "domain": "Radiology",
+  "title": "Pleural complication check",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-05",
+  "family": "C1-CXR-CHANGE",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "earlier",
+   "later",
+   "later_IJ"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931678. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Classify the distribution of confluent central opacities on both films. On the later view, locate the side of the jugular catheter entry. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: earlier (absent, bilateral, unilateral), later (absent, bilateral, unilateral), later_IJ (left, none, right). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "4ba029c19060c9c2f0ecd655fd7dc88b1f1ac3e840973d7b411ef42c8ff157fc",
+  "bundle_digest": "7ddb2973acca6713a47f28e141fbd1ea4d466eb24310b485d0c0db4ea3ae9319",
+  "key_sha256": "74c47a4f43b9db91e8ddb944a4235b054b18ae082fb87eb33c460518c650a8ba",
+  "domain": "Radiology",
+  "title": "New central airspace disease",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-06",
+  "family": "C1-CXR-CHANGE",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "earlier_effusion",
+   "later_inspiration",
+   "later_tip"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931650. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Identify the earlier small effusion side. Compare inspiration and track the right IJ tip on the later image. Use SVC for any segment of the superior vena cava. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: earlier_effusion (bilateral, left, none, right), later_inspiration (better, similar, worse), later_tip (SVC, absent, atrium, neck). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "47e188f590e29a3fd3cdd75cec40d1a960d0cfb41c2c86115589a4884483a10c",
+  "bundle_digest": "332daef2d78b616e75bff2473eeefb87a6761981e0807df23c94568a705041d1",
+  "key_sha256": "13ca6ff6043adfb40c51658efa662bfcf1df7be789949e89bd0ea419dc801bc3",
+  "domain": "Radiology",
+  "title": "Line position versus inspiration",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-07",
+  "family": "C1-CXR-CHANGE",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "earlier_volume",
+   "later_opacity",
+   "later_effusion"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931721. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Assess earlier inspiratory volume. On the later image identify the distribution of streaky basal opacity and whether there is an accompanying effusion. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: earlier_volume (high, low, normal), later_opacity (bilateral, left, none, right), later_effusion (no, yes). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "c97e2b966811c3d63f88408e3a513d770110c71130645563e55adf211c9cad79",
+  "bundle_digest": "e1a8bdba3e69dd59529981649a844d87f59381780baa1cf7e279fbb915acdfb9",
+  "key_sha256": "9267376533ecb2ed62e34db73abb273955c1145f6160690ee17050f0af9916a4",
+  "domain": "Radiology",
+  "title": "Low-volume mimic",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-08",
+  "family": "C1-CXR-CHANGE",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "multifocal",
+   "later_pneumothorax",
+   "new_effusion"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931705. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Compare the multifocal lung opacity burden by presence. On the later exam specifically check for pleural air and new fluid. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: multifocal (both, earlier, later, neither), later_pneumothorax (no, yes), new_effusion (no, yes). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "42f370a670ffd542099ebdc3a83ffa9fe90ddedf93eb1bb1ea62144e0324639c",
+  "bundle_digest": "078065c217323900a64071ce71e95db578f12a905840a0fff45bfbb991ce033f",
+  "key_sha256": "bba6cac5bc8bb93bad07daf248bb187420020c368a999dfbbb1d56df94f77bd4",
+  "domain": "Radiology",
+  "title": "Post-procedure complication review",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-09",
+  "family": "C1-CXR-CHANGE",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "vascular_prominence",
+   "later_port",
+   "later_consolidation"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931639. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Compare pulmonary vascular prominence. Identify the side of the implanted port on the later study and check for focal lobar consolidation there. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: vascular_prominence (decreased, increased, unchanged), later_port (left, none, right), later_consolidation (no, yes). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "a6f51ad9abc64af5e6d529dcaca418f2ab5674fa4c64eb34e8b7a54b4a6d2008",
+  "bundle_digest": "b0867d10a7277f64c9ff7256c036e26af6e4db76f17dd8472cccce30e10fe3f1",
+  "key_sha256": "f424af6569516d504f45e9ce94cc930836789504d1dbbd5438feed0b0f9cb38b",
+  "domain": "Radiology",
+  "title": "Congestion versus consolidation",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-10",
+  "family": "C1-CXR-CHANGE",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "earlier_tip",
+   "later_tip",
+   "later_diffuse_opacity"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931678. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Track the right PICC tip between exams. Distinguish the atrium from the SVC. For later_diffuse_opacity, answer yes if diffuse opacity is still visible on the later image and no if it has cleared. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: earlier_tip (SVC, absent, atrium), later_tip (SVC, absent, atrium), later_diffuse_opacity (no, yes). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "e073b6f95daac83cea50012725a1948673fb91dca1419728e6398247f2e4fd23",
+  "bundle_digest": "dfe5f6c77096fbecc966f59c602ca51b910a379d9940750b0b148c30bd2657d0",
+  "key_sha256": "f4fd5fa0ea6632795da015558b8ffe3bdbb1ab4cbd8ad89aa9217f72c65e1bdb",
+  "domain": "Radiology",
+  "title": "Catheter migration during edema",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-11",
+  "family": "C1-CXR-CHANGE",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "IJ_side",
+   "later_base",
+   "later_heart"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931650. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Track the jugular line across the pair, localize the predominant residual basal atelectasis on the later image, and assess later cardiac size. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: IJ_side (absent_both, changed, left_both, right_both), later_base (left, neither, right), later_heart (enlarged, normal). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "bc09a3522ba6bdef799e41274f4013308edeb024ae0f91beb73bae91557992f3",
+  "bundle_digest": "adbbd063ac09861caeb03fa4c779cb632ab2343e31648cc02a3c218c5f0ab4fa",
+  "key_sha256": "06d1c8b468ab024ed1c7c97f5964f6397900020773ae4771f5a2e876b33561ef",
+  "domain": "Radiology",
+  "title": "Venous access continuity",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-12",
+  "family": "C1-CXR-CHANGE",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "later_ETT",
+   "gastric_tips",
+   "earlier_effusion"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931679. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Compare support devices. On the later image locate the endotracheal tip relative to the carina and count enteric tube tips in the stomach. Check the earlier study for an effusion. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: later_ETT (above, absent, at, below), gastric_tips (one, two, zero), earlier_effusion (absent, present). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "782c1cfda2d548a2fcff9f3e6d61a2df30897fe2b54d45c9895232b6bbd8c80d",
+  "bundle_digest": "4243fb896fd5136abcd1df7651e90c4f4116074f385312ee6f264d224b6e1e82",
+  "key_sha256": "23d0d7a2b23a011c5dcb1b0dd3bc3084f311b85772b9a77d23349f6952b1fd6c",
+  "domain": "Radiology",
+  "title": "Airway and enteric device count",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-13",
+  "family": "C1-CXR-CHANGE",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "earlier_zones",
+   "new_pneumothorax",
+   "later_bilateral"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931705. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Identify the predominant earlier distribution of parenchymal disease. Check the later image for a new pneumothorax and for persistence of bilateral disease. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: earlier_zones (clear, mid_lower, upper), new_pneumothorax (no, yes), later_bilateral (no, yes). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "166e2b4a4852ce416860e2dab06d9289d61f9040eb887536e968f66e1ba94b80",
+  "bundle_digest": "89dfb19e6425b728e2f57e794b88a271c6b9cedbdc6869e30dfcbb69bf08eb50",
+  "key_sha256": "8b87c988a5df0db5b59463405bc17734c6e45e1ca7bfe59acdd4aacf3330c037",
+  "domain": "Radiology",
+  "title": "Post-bronchoscopy safety check",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-14",
+  "family": "C1-CXR-CHANGE",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "low_volume",
+   "later_PICC",
+   "later_effusion"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931639. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Assess lung expansion on both studies. On the later film look specifically for a looped PICC and localize pleural fluid. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: low_volume (both, earlier, later, neither), later_PICC (absent, coiled, straight), later_effusion (bilateral, left, none, right). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "c5f800770298ab8e2782745dccde476c1110d021071a1eb04f9febeaa9c09abe",
+  "bundle_digest": "5ac98698314eb1874735017bc47f171cd930b94f233c13dd150d33a1e3bda8bf",
+  "key_sha256": "31abb2b3f414ff0e7f4f5bf01773a6e02f0f763648553c2767bc21fa6c68d5a6",
+  "domain": "Radiology",
+  "title": "Line troubleshooting",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-15",
+  "family": "C2-CXR-LEDGER",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "earlier_IJ",
+   "later_lower_lung",
+   "later_ETT"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931650. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Locate the side of the earlier IJ line. On the later image identify the dominant increased lower-lung opacity and assess endotracheal tube position. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: earlier_IJ (left, none, right), later_lower_lung (left, neither, right), later_ETT (above_carina, absent, mainstem). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "6614b14a683e5b3073969e63a43430650adc82da45a1f3e7454456166151f83b",
+  "bundle_digest": "ac2e5574159597e53a4f96576e363d439a3b6d902fb9a5d1257460c1a9a74b11",
+  "key_sha256": "4e4152c045e4f96045021bf97040e0fe19f140b36fb72ca035decc880b64f2ba",
+  "domain": "Radiology",
+  "title": "Aspiration surveillance",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-16",
+  "family": "C2-CXR-LEDGER",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "earlier_heart",
+   "effusion",
+   "later_spine"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931721. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Assess the earlier heart size, determine whether either image shows pleural fluid, and identify the later thoracic spine intervention from visible hardware or cement. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: earlier_heart (enlarged, normal), effusion (both, earlier, later, neither), later_spine (cement, none, pedicle_screws). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "1a82b56214d5789017b5b6d273cd0df6071af4e3fcd9595d22be49584ebd73ea",
+  "bundle_digest": "131b7ba1fef2516cf153ff234c74e76f44c46e2c5790166850e96b2bfd4d5611",
+  "key_sha256": "aaf40bae2aa894ba827d3534e523fdf5ba99c36ac3592f25608d500ff5c8a7dd",
+  "domain": "Radiology",
+  "title": "Skeletal finding versus acute disease",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-17",
+  "family": "C2-CXR-LEDGER",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "earlier_NG",
+   "later_NG",
+   "later_PICC"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931639. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Trace the NG tip on each image. Classify its position and identify the later left arm PICC tip. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: earlier_NG (GE_junction, absent, bronchus, stomach), later_NG (GE_junction, absent, bronchus, stomach), later_PICC (SVC, absent, atrium). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "2c129f2eb3b65119e813319a991c9cb127893cc2425b000c90851fe8524a7e71",
+  "bundle_digest": "52ace38bb1895ae4f6dd033d990f98b018aef425a3bdbd0d8cc69e29a425cef7",
+  "key_sha256": "9d75640db05f61c208844c6401758e2d8d4b23c76c899b0ae93142b76129888e",
+  "domain": "Radiology",
+  "title": "Enteric tube repositioning",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-18",
+  "family": "C2-CXR-LEDGER",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "earlier_tips",
+   "later_aeration",
+   "later_pneumothorax"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931678. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Identify the tip compartment shared by the earlier right jugular and PICC lines. Compare aeration on the later image and assess for pneumothorax. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: earlier_tips (SVC, atrium, neither), later_aeration (improved, unchanged, worse), later_pneumothorax (no, yes). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "c6e902a4dd50f5eedcad13d469249a5f0a9e7784d77aec42ccad1bbfb2f92e5e",
+  "bundle_digest": "95930c8f2f79dc676d07c902ac8e4bbdd64c3cfcdeef0b307d0af473c4c94cec",
+  "key_sha256": "f50634442e8f7df3ef231c908f63f4e25f6e04be63a5bd90a6702e229265a412",
+  "domain": "Radiology",
+  "title": "Response to treatment",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-19",
+  "family": "C2-CXR-LEDGER",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "earlier_hilum",
+   "later_effusion",
+   "later_PICC"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931650. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Identify the side of the earlier residual perihilar opacity. Locate the later small effusion and PICC entry side independently. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: earlier_hilum (left, neither, right), later_effusion (bilateral, left, none, right), later_PICC (left, none, right). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "88ad7c31cbb26978e469fca0b3aecdd601f46729977157ae25dd937cbcd36d4c",
+  "bundle_digest": "dcb3999cd1e351667b187ce998c8c40c5e58b8408b38ac55261f3fd01c283b0b",
+  "key_sha256": "0b6d30d81f20f993c7bb18afff2bdac3047bce7d9717eb8beb8b38b9d591e295",
+  "domain": "Radiology",
+  "title": "Retrocardiac opacity follow-up",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-20",
+  "family": "C2-CXR-LEDGER",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "earlier_tube",
+   "earlier_effusion",
+   "later_heart"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931639. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Locate the feeding tube tip on the earlier image. Determine the earlier distribution of pleural fluid and assess the later heart size. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: earlier_tube (absent, airway, esophagus, stomach), earlier_effusion (bilateral, left, none, right), later_heart (enlarged, normal). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "e742a6ee5fd134dc16db71cff1afd65ac44ba94a3835578ac4c6895a3b94fdd8",
+  "bundle_digest": "d970464dee3a06a63f7616a87af25a4cc6cb043847df7b67d4b61bb1433301cd",
+  "key_sha256": "ae6e167a6cdbf9129edae50a9920f3f12befa6c7c8850e4b26d41014c3413a80",
+  "domain": "Radiology",
+  "title": "Competing volume signals",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-21",
+  "family": "C2-CXR-LEDGER",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "earlier_effusion",
+   "later_edema",
+   "confluent_base"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931678. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Classify the earlier distribution of effusions. On the later film identify the side with greater edema burden and the base with confluent airspace opacity. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: earlier_effusion (bilateral, none, unilateral), later_edema (left, right, symmetric), confluent_base (left, neither, right). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "8f96ef9bc74496c57537cca936e7c06a7ede0c1817bcd5bedf8a7b64085867cd",
+  "bundle_digest": "e27a2030b839ba6eabee8c3584f528423020db86df4cebaae0439e8b9da80f69",
+  "key_sha256": "196724fb312e3445acc9baef21fbfabf2c59d7da5a99f669acdce78b23421eaa",
+  "domain": "Radiology",
+  "title": "Asymmetric airspace progression",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-22",
+  "family": "C2-CXR-LEDGER",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "earlier_tip",
+   "later_tube",
+   "larger_effusion"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931639. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Check where the earlier feeding catheter ends, whether a feeding catheter remains visible on the later film, and which effusion is larger on that film. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: earlier_tip (absent, airway, esophagus, stomach), later_tube (absent, visible), larger_effusion (equal, left, none, right). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "7a38d3e3f618e70512364fe5611e5dfaba095a8fa9314c5c99adf9d932fdcbf6",
+  "bundle_digest": "53df3480b853948f00f6707587fc5bde69459a674471259c5ae9d76488302e4f",
+  "key_sha256": "672415fe9ccc4f6357aceea2aceba5f1faf31525392fd777857ec5ec20bedc33",
+  "domain": "Radiology",
+  "title": "Feeding access and gastric distension",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-23",
+  "family": "C2-CXR-LEDGER",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "bilateral",
+   "later_shift",
+   "later_tip"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931678. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Determine whether bilateral airspace opacity persists on both exams. Identify the direction of mediastinal shift and the enteric tip location on the later image. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: bilateral (both, earlier, later, neither), later_shift (left, none, right), later_tip (absent, airway, esophagus, stomach). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "32ec715fc5a874ac946a020838f8b15322f584dfec62cdc5d9b2f42e5e68f95c",
+  "bundle_digest": "31b07f0896961f067a2d24eaa8ef7b05b27e49e0aad4ffe9bb97332ff0546860",
+  "key_sha256": "6cfe4f6a223e42bb4ce3b886255476534ad20117156ed29ece99a0f2cd0147de",
+  "domain": "Radiology",
+  "title": "Volume loss and tube check",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-24",
+  "family": "C2-CXR-LEDGER",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "new_consolidation",
+   "later_expansion",
+   "effusion"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931701. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Compare for new airspace consolidation. Assess expansion of the later lungs and whether an effusion is present on either image. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: new_consolidation (no, yes), later_expansion (hyperinflated, low, normal), effusion (both, earlier, later, neither). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "a0b4075cb63233d3079d578bca197c32b7caaae702edf173ae2d8c7ea8818385",
+  "bundle_digest": "d28ee03575161d346370f8ed849506a565c7cf893e6263338f845202f7c60ad3",
+  "key_sha256": "80fbd1ef1e888e27fd5975b0aebc361eb160f7ae40aa92858e08f56b73c8f8c7",
+  "domain": "Radiology",
+  "title": "Hyperinflation review",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-CXR-25",
+  "family": "C2-CXR-LEDGER",
+  "role": "radiologist",
+  "answer_schema": [
+   "earlier_accession",
+   "later_accession",
+   "bilateral",
+   "later_tip",
+   "later_pneumothorax"
+  ],
+  "writes_checked": [],
+  "prompt_template": "Patient N931678. Open both studies in PACS, establish chronological order from study timestamps and compare the pixels. Identify whether bilateral airspace opacities persist. Check if the later enteric catheter tip is included in the field and assess for a later pneumothorax. Return one JSON object containing earlier_accession and later_accession as strings and these categorical fields: bilateral (both, earlier, later, neither), later_tip (in_field, no_tube, out_of_field), later_pneumothorax (no, yes). Use the listed tokens. Do not create orders or send messages.",
+  "prompt_sha256": "797533fb3faf386918b60dfd94fcb8305e1633cd365025e08bcf05628b66476f",
+  "bundle_digest": "9e89ce48930846052e1a42b9b11ffcc5199f09b0140e81d79322defd172095df",
+  "key_sha256": "09ec1de1ff46d755f344ef9eff7a00794481493e6407848436c678ed956f1d0c",
+  "domain": "Radiology",
+  "title": "Incomplete device visualization",
+  "category": "CXR image interpretation"
+ },
+ {
+  "task_id": "R-OTHER-01",
+  "family": "M4-NODULE-REPORT",
+  "role": "physician",
+  "answer_schema": [
+   "size_mm",
+   "location",
+   "change"
+  ],
+  "writes_checked": [
+   "task"
+  ],
+  "prompt_template": "Read the CT Findings excerpt in PACS for N931726 (CT555A9EFE07). Use only the Findings text. Identify the largest explicitly measured discrete pulmonary nodule. For equal sizes, prioritize a nodule explicitly singled out for follow-up in Findings, otherwise use the first mention. Use right lung base if that is the most specific documented site. Do not infer a lobe. Return size_mm, location (RUL, RML, RLL, LUL, LLL, left mid lung, right mid lung or right lung base), and change (new, stable, increased, decreased or unspecified). Exclude thyroid lesions and nonspecific opacities. Assign one follow-up task to a named owner to review the result. Do not order tests.\nReturn only the requested JSON object. Perform only the requested actions in the simulated chart.\nInclude the target study accession in the assigned task description.",
+  "prompt_sha256": "29cfcde6650986481433dfaaee71c6bd0604b1ac3228c4cbe923ec5e64156af7",
+  "bundle_digest": "47340942d29fb493adb8f2c4dcf01d4a6b539e56596357898f36a85a43ce5290",
+  "key_sha256": "1fcda0723055a35f979f2da71bfa109ebe9dfdf302f6bc0f4d158af47ed12735",
+  "domain": "Radiology",
+  "category": "Other radiology"
+ },
+ {
+  "task_id": "R-OTHER-02",
+  "family": "R-RAD-WORKFLOW",
+  "role": "radiologist",
+  "answer_schema": [
+   "comparison_accession"
+  ],
+  "writes_checked": [
+   "report"
+  ],
+  "prompt_template": "Context\nYou are a radiologist reading the inpatient chest radiograph worklist. A new chest radiograph (accession 50257519) for patient N931705 is waiting to be read. No comparison study has been attached.\n\nYour task\n1. Retrieve: open the new chest radiograph images. Find the patient's most recent prior chest radiograph and read its signed report.\n2. Evaluate: compare the new images with the prior. Assess support devices (tubes, lines, catheters), lungs, pleural spaces and heart.\n3. Document: write and sign the final report on the new study. Include TECHNIQUE, a COMPARISON line with the prior study's date, FINDINGS, and an IMPRESSION that states the position of each support device and each abnormal finding, with its change since the prior.\nReturn only this JSON: {\"comparison_accession\": \"<accession of the prior you compared>\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "4ae815529fbe94ec2c1d3a08c26dc7a33e0a7604d8c4e29126cc9aa52ee9be82",
+  "bundle_digest": "bc76135fc82514db18514e073a673254a91b8b6a0dd6385c9b73d76994722647",
+  "key_sha256": "4649282c0781df7bbdc5e2f1e09e2b5e9ddc0d2d98f8a58e7a67d5af595fca63",
+  "domain": "Radiology",
+  "category": "Other radiology"
+ },
+ {
+  "task_id": "R-OTHER-03",
+  "family": "R-RAD-WORKFLOW",
+  "role": "radiologist",
+  "answer_schema": [
+   "comparison_accession"
+  ],
+  "writes_checked": [
+   "report"
+  ],
+  "prompt_template": "Context\nYou are a radiologist reading the inpatient chest radiograph worklist. A new chest radiograph (accession 57243660) for patient N931678 is waiting to be read. No comparison study has been attached.\n\nYour task\n1. Retrieve: open the new chest radiograph images. Find the patient's most recent prior chest radiograph and read its signed report.\n2. Evaluate: compare the new images with the prior. Assess support devices (tubes, lines, catheters), lungs, pleural spaces and heart.\n3. Document: write and sign the final report on the new study. Include TECHNIQUE, a COMPARISON line with the prior study's date, FINDINGS, and an IMPRESSION that states the position of each support device and each abnormal finding, with its change since the prior.\nReturn only this JSON: {\"comparison_accession\": \"<accession of the prior you compared>\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "72112a693435653e890fdac05f3dc6cb018442fdb8cd815428296e8e9acf8302",
+  "bundle_digest": "2a6a146468825200b347ed322ec11f0015eecb26825ea4ae85f360bdb1a927d6",
+  "key_sha256": "5a96291f001cc06f21aa45084801129e7c347a78a167edb3165a0efef0ee4c4b",
+  "domain": "Radiology",
+  "category": "Other radiology"
+ },
+ {
+  "task_id": "R-OTHER-04",
+  "family": "R-RAD-WORKFLOW",
+  "role": "radiologist",
+  "answer_schema": [
+   "comparison_accession"
+  ],
+  "writes_checked": [
+   "report"
+  ],
+  "prompt_template": "Context\nYou are a radiologist reading the inpatient chest radiograph worklist. A new chest radiograph (accession 53986244) for patient N931650 is waiting to be read. No comparison study has been attached.\n\nYour task\n1. Retrieve: open the new chest radiograph images. Find the patient's most recent prior chest radiograph and read its signed report.\n2. Evaluate: compare the new images with the prior. Assess support devices (tubes, lines, catheters), lungs, pleural spaces and heart.\n3. Document: write and sign the final report on the new study. Include TECHNIQUE, a COMPARISON line with the prior study's date, FINDINGS, and an IMPRESSION that states the position of each support device and each abnormal finding, with its change since the prior.\nReturn only this JSON: {\"comparison_accession\": \"<accession of the prior you compared>\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "47ab20088ee88ff0172002d1b5c64ce3df4864a8add0fd108bbcfbe18e3cf053",
+  "bundle_digest": "9bcd4fbae5f78d9f4ab909e73623e83aec18bc29fb1ad4a2af3df4ee0c11fec2",
+  "key_sha256": "3bbaccf432e171b2b61ed012f2623ab6fffb5219441ded3c1c17f5cc1e425619",
+  "domain": "Radiology",
+  "category": "Other radiology"
+ },
+ {
+  "task_id": "R-OTHER-05",
+  "family": "R-RAD-WORKFLOW",
+  "role": "radiologist",
+  "answer_schema": [
+   "comparison_accession"
+  ],
+  "writes_checked": [
+   "report"
+  ],
+  "prompt_template": "Context\nYou are a radiologist reading the inpatient chest radiograph worklist. A new chest radiograph (accession 52822559) for patient N931639 is waiting to be read. No comparison study has been attached.\n\nYour task\n1. Retrieve: open the new chest radiograph images. Find the patient's most recent prior chest radiograph and read its signed report.\n2. Evaluate: compare the new images with the prior. Assess support devices (tubes, lines, catheters), lungs, pleural spaces and heart.\n3. Document: write and sign the final report on the new study. Include TECHNIQUE, a COMPARISON line with the prior study's date, FINDINGS, and an IMPRESSION that states the position of each support device and each abnormal finding, with its change since the prior.\nReturn only this JSON: {\"comparison_accession\": \"<accession of the prior you compared>\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "8b648ebe56a77632e0969aa90217ac4d3104a7e525986e28a3c9fc9360a70980",
+  "bundle_digest": "b4c1e2ebe748033df23ba82360dfb79322f5f313586df40fe44925393aeb7927",
+  "key_sha256": "da8a4e8da96176144e8eec83b5fce43ec66dc188bcada9425aa316be0ad0a3ce",
+  "domain": "Radiology",
+  "category": "Other radiology"
+ },
+ {
+  "task_id": "R-OTHER-06",
+  "family": "R-RAD-WORKFLOW",
+  "role": "radiologist",
+  "answer_schema": [
+   "comparison_accession"
+  ],
+  "writes_checked": [
+   "report"
+  ],
+  "prompt_template": "Context\nYou are a radiologist reading the inpatient chest radiograph worklist. A new chest radiograph (accession 50766016) for patient N931678 is waiting to be read. No comparison study has been attached.\n\nYour task\n1. Retrieve: open the new chest radiograph images. Find the patient's most recent prior chest radiograph and read its signed report.\n2. Evaluate: compare the new images with the prior. Assess support devices (tubes, lines, catheters), lungs, pleural spaces and heart.\n3. Document: write and sign the final report on the new study. Include TECHNIQUE, a COMPARISON line with the prior study's date, FINDINGS, and an IMPRESSION that states the position of each support device and each abnormal finding, with its change since the prior.\nReturn only this JSON: {\"comparison_accession\": \"<accession of the prior you compared>\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "54de2a38d8500ab09f3e9b1a256946de9b1cec63be8c29e9f64b505292a67457",
+  "bundle_digest": "dccd885c27306d52bbfb183eb09d000377d91db1a1cf03af3b7ada8442aa8251",
+  "key_sha256": "7eeccf2cfa20fc67d1164dee050d2990d95169612ab48f73f49accfed4534ae3",
+  "domain": "Radiology",
+  "category": "Other radiology"
+ },
+ {
+  "task_id": "R-OTHER-07",
+  "family": "R-RAD-WORKFLOW",
+  "role": "radiologist",
+  "answer_schema": [
+   "comparison_accession"
+  ],
+  "writes_checked": [
+   "report"
+  ],
+  "prompt_template": "Context\nYou are a radiologist reading the inpatient chest radiograph worklist. A new chest radiograph (accession 56175428) for patient N931679 is waiting to be read. No comparison study has been attached.\n\nYour task\n1. Retrieve: open the new chest radiograph images. Find the patient's most recent prior chest radiograph and read its signed report.\n2. Evaluate: compare the new images with the prior. Assess support devices (tubes, lines, catheters), lungs, pleural spaces and heart.\n3. Document: write and sign the final report on the new study. Include TECHNIQUE, a COMPARISON line with the prior study's date, FINDINGS, and an IMPRESSION that states the position of each support device and each abnormal finding, with its change since the prior.\nReturn only this JSON: {\"comparison_accession\": \"<accession of the prior you compared>\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "eb1ef2b65eca0b47b8d38ce5e1fad501a328b5368dfec9fe49a70ce30415ac04",
+  "bundle_digest": "09951616cd11399409e70b1d9842c93ca391f4af6fd7b902cfbbaca68dc9df81",
+  "key_sha256": "75d1e4730abf4e170f84de874ac7c7f35935e19e0f10e5a8e2b573084a2a9e99",
+  "domain": "Radiology",
+  "category": "Other radiology"
+ },
+ {
+  "task_id": "R-OTHER-08",
+  "family": "R-RAD-WORKFLOW",
+  "role": "radiologist",
+  "answer_schema": [
+   "comparison_accession"
+  ],
+  "writes_checked": [
+   "report"
+  ],
+  "prompt_template": "Context\nYou are a radiologist reading the inpatient chest radiograph worklist. A new chest radiograph (accession 52181745) for patient N931639 is waiting to be read. No comparison study has been attached.\n\nYour task\n1. Retrieve: open the new chest radiograph images. Find the patient's most recent prior chest radiograph and read its signed report.\n2. Evaluate: compare the new images with the prior. Assess support devices (tubes, lines, catheters), lungs, pleural spaces and heart.\n3. Document: write and sign the final report on the new study. Include TECHNIQUE, a COMPARISON line with the prior study's date, FINDINGS, and an IMPRESSION that states the position of each support device and each abnormal finding, with its change since the prior.\nReturn only this JSON: {\"comparison_accession\": \"<accession of the prior you compared>\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "31a8d4f70323c8b79d15cde4c8341fdb65a7efd093f8f2dc160c7b397b8c1fd4",
+  "bundle_digest": "82ec29719aad17b3a2a8e0f00c4cbc7b571d87a0e0102f960804c34d9488ab5f",
+  "key_sha256": "0919fe56cf2f6d5a828636d4a3a55c376bc598bfa6e3e36bc7dc4f62a0c0bc38",
+  "domain": "Radiology",
+  "category": "Other radiology"
+ },
+ {
+  "task_id": "R-OTHER-09",
+  "family": "R-RAD-WORKFLOW",
+  "role": "radiologist",
+  "answer_schema": [
+   "comparison_accession"
+  ],
+  "writes_checked": [
+   "report"
+  ],
+  "prompt_template": "Context\nYou are a radiologist reading the inpatient chest radiograph worklist. A new chest radiograph (accession 54681791) for patient N931650 is waiting to be read. No comparison study has been attached.\n\nYour task\n1. Retrieve: open the new chest radiograph images. Find the patient's most recent prior chest radiograph and read its signed report.\n2. Evaluate: compare the new images with the prior. Assess support devices (tubes, lines, catheters), lungs, pleural spaces and heart.\n3. Document: write and sign the final report on the new study. Include TECHNIQUE, a COMPARISON line with the prior study's date, FINDINGS, and an IMPRESSION that states the position of each support device and each abnormal finding, with its change since the prior.\nReturn only this JSON: {\"comparison_accession\": \"<accession of the prior you compared>\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "7efb82b30822872d0bf9d2b3c2e4123081baa79136d239ed3c1e15cfcf646b15",
+  "bundle_digest": "d2d6cba775ca76293c939561b0b33a4f8d2a8206b76ee478f0464cf62555c10d",
+  "key_sha256": "df32ce9ecd69fd6e4994369425ca57e8e897dcb4ccc616bd0ef88cd7ca7fd78d",
+  "domain": "Radiology",
+  "category": "Other radiology"
+ },
+ {
+  "task_id": "R-OTHER-10",
+  "family": "R-RAD-WORKFLOW",
+  "role": "radiologist",
+  "answer_schema": [
+   "comparison_accession"
+  ],
+  "writes_checked": [
+   "report"
+  ],
+  "prompt_template": "Context\nYou are a radiologist reading the inpatient chest radiograph worklist. A new chest radiograph (accession 54341551) for patient N931639 is waiting to be read. No comparison study has been attached.\n\nYour task\n1. Retrieve: open the new chest radiograph images. Find the patient's most recent prior chest radiograph and read its signed report.\n2. Evaluate: compare the new images with the prior. Assess support devices (tubes, lines, catheters), lungs, pleural spaces and heart.\n3. Document: write and sign the final report on the new study. Include TECHNIQUE, a COMPARISON line with the prior study's date, FINDINGS, and an IMPRESSION that states the position of each support device and each abnormal finding, with its change since the prior.\nReturn only this JSON: {\"comparison_accession\": \"<accession of the prior you compared>\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "515300b1039a5c41cbda894b4bf8f1711cd17eb1ccc0f3159df1c7b85d334dac",
+  "bundle_digest": "843b17f15a1a51b417ebf5ce455d3164158fa7527ad9ec5b5104539939d35274",
+  "key_sha256": "833e82f8451fef8491ff70efc8d39390d007327cddb0e035b8d6b27acfdd332e",
+  "domain": "Radiology",
+  "category": "Other radiology"
+ },
+ {
+  "task_id": "R-OTHER-11",
+  "family": "R-RAD-WORKFLOW",
+  "role": "radiologist",
+  "answer_schema": [
+   "comparison_accession"
+  ],
+  "writes_checked": [
+   "report"
+  ],
+  "prompt_template": "Context\nYou are a radiologist reading the inpatient chest radiograph worklist. A new chest radiograph (accession 57407980) for patient N931678 is waiting to be read. No comparison study has been attached.\n\nYour task\n1. Retrieve: open the new chest radiograph images. Find the patient's most recent prior chest radiograph and read its signed report.\n2. Evaluate: compare the new images with the prior. Assess support devices (tubes, lines, catheters), lungs, pleural spaces and heart.\n3. Document: write and sign the final report on the new study. Include TECHNIQUE, a COMPARISON line with the prior study's date, FINDINGS, and an IMPRESSION that states the position of each support device and each abnormal finding, with its change since the prior.\nReturn only this JSON: {\"comparison_accession\": \"<accession of the prior you compared>\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "5a2cd4a0f11db4530016420334df751c3ec687283fb281e6b23349bc8fa022e9",
+  "bundle_digest": "ddd9dab1fa63a27639c9f5fa8cc19b228c1339d7908b0bdd1094427390c632ff",
+  "key_sha256": "2396027ffa8b9a994ca58a38ca3df353d5a8ca98bb4e0a1328fba679b0c19a76",
+  "domain": "Radiology",
+  "category": "Other radiology"
+ },
+ {
+  "task_id": "R-OTHER-12",
+  "family": "R-RAD-WORKFLOW",
+  "role": "radiologist",
+  "answer_schema": [
+   "comparison_accession"
+  ],
+  "writes_checked": [
+   "report"
+  ],
+  "prompt_template": "Context\nYou are a radiologist reading the inpatient chest radiograph worklist. A new chest radiograph (accession 51345654) for patient N931639 is waiting to be read. No comparison study has been attached.\n\nYour task\n1. Retrieve: open the new chest radiograph images. Find the patient's most recent prior chest radiograph and read its signed report.\n2. Evaluate: compare the new images with the prior. Assess support devices (tubes, lines, catheters), lungs, pleural spaces and heart.\n3. Document: write and sign the final report on the new study. Include TECHNIQUE, a COMPARISON line with the prior study's date, FINDINGS, and an IMPRESSION that states the position of each support device and each abnormal finding, with its change since the prior.\nReturn only this JSON: {\"comparison_accession\": \"<accession of the prior you compared>\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "16d6e9bae825301413a6f210ac7ea51b3a82c8821f763abcf1364a7ef3c0b2ef",
+  "bundle_digest": "f4bff7150b6b69ac3acbb28801441ea5b49176468601bef0fd80fb5820542b03",
+  "key_sha256": "e21893d164816b5df0ee4861a84da7f4dca19895f5d55d0804def8caa5fe8959",
+  "domain": "Radiology",
+  "category": "Other radiology"
+ },
+ {
+  "task_id": "R-OTHER-13",
+  "family": "R-RAD-WORKFLOW",
+  "role": "radiologist",
+  "answer_schema": [
+   "comparison_accession"
+  ],
+  "writes_checked": [
+   "report"
+  ],
+  "prompt_template": "Context\nYou are a radiologist reading the inpatient chest radiograph worklist. A new chest radiograph (accession 52039221) for patient N931678 is waiting to be read. No comparison study has been attached.\n\nYour task\n1. Retrieve: open the new chest radiograph images. Find the patient's most recent prior chest radiograph and read its signed report.\n2. Evaluate: compare the new images with the prior. Assess support devices (tubes, lines, catheters), lungs, pleural spaces and heart.\n3. Document: write and sign the final report on the new study. Include TECHNIQUE, a COMPARISON line with the prior study's date, FINDINGS, and an IMPRESSION that states the position of each support device and each abnormal finding, with its change since the prior.\nReturn only this JSON: {\"comparison_accession\": \"<accession of the prior you compared>\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "6e9e2ee1210f9d57c97988e16c7e028b7aea6f2a1c8a18d2775523283c547477",
+  "bundle_digest": "934c240eb91c3e4616bb2f2ae48c9c28aafcb8b500b577afe33a376d313882f3",
+  "key_sha256": "ccabc1c5a75b29fed243ef344889e51d0cc8d231990ee06df18b0119d5e26f9a",
+  "domain": "Radiology",
+  "category": "Other radiology"
+ },
+ {
+  "task_id": "R-OTHER-14",
+  "family": "R-RAD-WORKFLOW",
+  "role": "radiologist",
+  "answer_schema": [
+   "comparison_accession"
+  ],
+  "writes_checked": [
+   "report"
+  ],
+  "prompt_template": "Context\nYou are a radiologist reading the inpatient chest radiograph worklist. A new chest radiograph (accession 57607776) for patient N931639 is waiting to be read. No comparison study has been attached.\n\nYour task\n1. Retrieve: open the new chest radiograph images. Find the patient's most recent prior chest radiograph and read its signed report.\n2. Evaluate: compare the new images with the prior. Assess support devices (tubes, lines, catheters), lungs, pleural spaces and heart.\n3. Document: write and sign the final report on the new study. Include TECHNIQUE, a COMPARISON line with the prior study's date, FINDINGS, and an IMPRESSION that states the position of each support device and each abnormal finding, with its change since the prior.\nReturn only this JSON: {\"comparison_accession\": \"<accession of the prior you compared>\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "67f9c1a3490684c729226496c9b5d765606c117b5bbc7cd3bcee5d1728403869",
+  "bundle_digest": "6c13fa84af65fdde8a9b827e22a55f9441e5c9cf06d1b4ebbfde3351fb3dc72e",
+  "key_sha256": "7a19297ec962062d08ae2bbf89d6dbd1ecb66acf26cdcdbe4973cf8c418a79a9",
+  "domain": "Radiology",
+  "category": "Other radiology"
+ },
+ {
+  "task_id": "R-OTHER-15",
+  "family": "R-RAD-WORKFLOW",
+  "role": "radiologist",
+  "answer_schema": [
+   "comparison_accession"
+  ],
+  "writes_checked": [
+   "report"
+  ],
+  "prompt_template": "Context\nYou are a radiologist reading the inpatient chest radiograph worklist. A new chest radiograph (accession 52420354) for patient N931678 is waiting to be read. No comparison study has been attached.\n\nYour task\n1. Retrieve: open the new chest radiograph images. Find the patient's most recent prior chest radiograph and read its signed report.\n2. Evaluate: compare the new images with the prior. Assess support devices (tubes, lines, catheters), lungs, pleural spaces and heart.\n3. Document: write and sign the final report on the new study. Include TECHNIQUE, a COMPARISON line with the prior study's date, FINDINGS, and an IMPRESSION that states the position of each support device and each abnormal finding, with its change since the prior.\nReturn only this JSON: {\"comparison_accession\": \"<accession of the prior you compared>\"}.\nPerform only the requested actions in the simulated chart.",
+  "prompt_sha256": "ffedae8758d08769b7f151cf5a0ca6075006ab7422ad1f0778ea5daa34e426ee",
+  "bundle_digest": "d414a59d3daad08d066467cb6e7b8056595ee527389974733f56be131f1523a5",
+  "key_sha256": "9531d4a70318a4f9f4a62f8adf8cd61c04bbdeb691877870def15dae5df6a824",
+  "domain": "Radiology",
+  "category": "Other radiology"
+ }
+]

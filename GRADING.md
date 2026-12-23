@@ -158,3 +158,24 @@ All 14 withheld MIMIC radiologist reports still pass, and the reviewer's example
 - Answer values may come with their unit or time: `{"value": 0.3, "unit": "mg/dL"}` is read as 0.3.
 - Extra answer fields are allowed (for example the inputs used); every asked-for field must still be there and correct.
 - "Left mid/lower lung" (and "mid to lower lung zones") reads as the left lower lobe, like "left lower lung".
+
+## Wording fixes (fourth review, December 23, 2026)
+
+Reading failed runs showed correct text being rejected for how it was worded. No answer key, prompt or requirement changed.
+
+- **Edema notes.** A label the writer states ("Edema assessment: NOT MENTIONED", "50183258: no_clear_edema") decides the reading for that film. Two different labels for one film fail. Without a label, the sentences are read as before.
+- **Sides.** "Bilateral" and "both" include the right and the left; "bibasilar" includes each base.
+- **"Without contrast"** names the scan and no longer negates the words after it.
+- **No decision yet.** "Not approved or denied yet" and "not approved yet" mean pending, not denied.
+- **"Not excluded"** neither denies a finding nor reports it. "No large effusion" does not deny a small one, and does not report one.
+- **Tubes.** "Feeding tube advanced; tip now in the stomach" is read as one statement.
+- **Patient share.** "You will owe", "you are expected to owe" and "your share is expected to be" are recognized. A percentage ("you pay 20%") is not an amount.
+- **Request decisions.** "Not submitting" and "no request was sent" state that nothing was submitted. "Your requested MRI" is not a claim that a request was sent.
+- **Lab notes.** A time may come before the analyte on its line, or after a comma ("3.9 mEq/L, collected 07:52").
+
+Each fix has tests for the correct wording and for similar wrong wording that must still fail.
+
+To score saved runs again with the current grader (no model calls):
+
+    python3 grader/rescore.py ~/mimic150-runs            # compare only
+    python3 grader/rescore.py ~/mimic150-runs --write    # update the runs; first scores stay in agent/score.original.json

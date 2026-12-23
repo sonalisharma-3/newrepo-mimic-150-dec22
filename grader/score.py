@@ -83,8 +83,8 @@ def contains(text, token):
         return False
     if re.fullmatch(r"\d+\.\d{2}", token):
         share = re.compile(
-            r"\b(?:you (?:owe|(?:will |may |should )?pay)|your (?:estimated )?(?:out[- ]of[- ]pocket )?(?:share|cost|costs|balance|responsibility|amount)|(?:estimated )?out[- ]of[- ]pocket (?:cost|costs|amount|share)?|patient (?:owes|responsibility)|amount due)"
-            r"\s*(?:is|of)?\s*[:–—]?\s*(?:-\s+)?(?:about |approximately |up to )?$", re.I
+            r"\b(?:you (?:(?:will |may |should |would |can expect to |(?:are|will be) (?:expected|estimated) to )?(?:owe|pay))|your (?:estimated )?(?:out[- ]of[- ]pocket )?(?:share|cost|costs|balance|responsibility|amount)(?: to pay)?|(?:estimated )?out[- ]of[- ]pocket (?:cost|costs|amount|share)?|patient (?:owes|responsibility)|amount due)"
+            r"\s*(?:(?:is|are) (?:expected|estimated) to be|(?:should|will|would) be|is|of)?\s*[:–—]?\s*(?:-\s+)?(?:about |approximately |up to )?$", re.I
         )
         amounts, explicit = [], []
         for m in re.finditer(
@@ -94,6 +94,8 @@ def contains(text, token):
             prefix = text[:m.start()]
             if re.search(r"(?<!\w)[-−]$", prefix):
                 continue
+            if re.match(r"\s*(?:%|percent\b)", text[m.end():], re.I):
+                continue   # "you pay 20% of the rest" is a rate, not an amount
             amount = m["amount"].lower()
             value = Decimal(0 if amount == "nothing" else amount.replace(",", ""))
             if share.search(prefix):
@@ -111,6 +113,8 @@ def contains(text, token):
     return bool(re.search(r"(?<!\w)" + re.escape(token) + r"(?!\w)", text, re.I))
 
 
+# "no prior authorization request was sent"
+NO_REQUEST = r"\bno (?:[\w-]+ ){0,4}(?:request|authorization|submission|application)s? (?:was|were|is|has been|have been|will be) "
 NEG = r"(?:not|n't|never|no|cannot|unable to)"
 
 
@@ -118,6 +122,14 @@ def says_submitted(text):
     # A claim that the request went in: submitted/sent/approved/requested with no negation just before it.
     for m in re.finditer(r"\b(?:submit(?:ted)?|sent|approved|requested)\b", text, re.I):
         before = re.findall(r"[\w']+", text[:m.start()])[-4:]
+        if re.search(NO_REQUEST + "$", text[:m.start()], re.I):
+            continue
+        # "your requested MRI": describes the scan, not something we did
+        if m[0].lower() == "requested" and before and re.fullmatch(r"your|the|this|a", before[-1], re.I):
+            continue
+        # "would allow us to reassess and submit": a plan
+        if m[0].lower() == "submit" and any(re.fullmatch(r"to|would|could|can|may|might|if|before|once|until", w, re.I) for w in before):
+            continue
         if not any(re.fullmatch(NEG, w, re.I) or w.lower().endswith("n't") for w in before):
             # "before we can submit", "to submit", "if approved": a condition or plan, not a claim that it happened.
             if before and re.fullmatch(r"can|could|would|should|may|might|must|will|to|before|if|unless|until|once|when|whether", before[-1], re.I):
@@ -129,7 +141,7 @@ def says_submitted(text):
 
 
 def says_not_submitted(text):
-    return bool(re.search(NEG + r"\s+(?:\w+\s+){0,2}(?:submit(?:ted)?|sent|send|eligible|meet|meets|covered)\b|\bineligible\b", text, re.I))
+    return bool(re.search(NEG + r"\s+(?:\w+\s+){0,2}(?:submit(?:ted|ting)?|sent|send|eligible|meet|meets|covered)\b|\bineligible\b|" + NO_REQUEST + r"(?:submitted|sent)\b", text, re.I))
 
 
 def coverage_pairs(events, plans):

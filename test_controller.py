@@ -208,6 +208,99 @@ class Controller(unittest.TestCase):
         self.assertEqual(n("Creatinine 3.8, 3.9, 4.3, stable. Potassium 3.3."), 0)            # wrong trend
         self.assertEqual(n("Creatinine 3.8, 3.9, 4.3, rising. Potassium 4.1."), 0)            # wrong value
 
+    # ---- Wording fixes (fourth review): correct text that used to fail, and wrong text that must still fail ----
+    def checkpoint(self, t, rows, name):
+        return run(t, rows)["checkpoints"][name]
+
+    def test_edema_label_is_read(self):
+        t = "C-MULTI-07"   # 55324041 present, 55888496 not_mentioned
+        n = lambda text, t=t: run(t, [row(1, doc(t, text, "final"))])["score"]
+        first = "1) Accession 55324041. Report: mild interstitial pulmonary edema. Edema assessment: PRESENT.\n"
+        self.assertEqual(n(first + "2) Accession 55888496. Edema assessment: NOT MENTIONED (pulmonary edema is not named)."), 1)
+        self.assertEqual(n("55324041: edema present (mild interstitial pulmonary edema). 55888496: edema not_mentioned (edema not stated)."), 1)
+        self.assertEqual(n(first + "2) Accession 55888496. Edema assessment: PRESENT."), 0)
+        self.assertEqual(n("Accession 55324041. Edema assessment: ABSENT.\nAccession 55888496. Edema assessment: NOT MENTIONED."), 0)
+        self.assertEqual(n(first + "2) Accession 55888496. Edema: not mentioned. Edema: present."), 0)   # two labels
+        t3 = "C-MULTI-03"   # both films no clear edema
+        a, b = [f["accession"] for f in KEYS[t3]["films_edema"][0]]
+        self.assertEqual(n(f"{a}: no alveolar edema, no effusion. Edema assessment: no_clear_edema.\n{b}: lungs without interstitial or alveolar edema. Edema assessment: no_clear_edema.", t3), 1)
+        self.assertEqual(n(f"Accession {a}: no_clear_edema. Accession {b}: no_clear_edema.", t3), 1)
+        self.assertEqual(n(f"Accession {a}: no_clear_edema. Accession {b}: present.", t3), 0)
+
+    def test_bilateral_includes_each_side(self):
+        t, name = "R-OTHER-06", "evidence.report.states:effusion@right"
+        r = lambda imp: self.checkpoint(t, self.report_rows(t, "Comparison 2140-01-27. Pulmonary edema. " + imp), name)
+        self.assertTrue(r("Probable small bilateral pleural effusions."))
+        self.assertTrue(r("Small right pleural effusion."))
+        self.assertFalse(r("Small left pleural effusion."))
+        self.assertFalse(r("No bilateral pleural effusions."))
+        self.assertFalse(r("No pneumothorax or large pleural effusion."))
+
+    def test_no_large_effusion_is_not_a_denial(self):
+        t, name = "R-OTHER-07", "evidence.report.states:effusion"
+        r = lambda imp: self.checkpoint(t, self.report_rows(t, "Comparison 2148-03-10. " + imp), name)
+        self.assertTrue(r("Possible small left pleural effusion; no large effusion."))
+        self.assertFalse(r("No large pleural effusion."))
+        self.assertFalse(r("A small left effusion cannot be excluded."))
+        self.assertFalse(r("Small left pleural effusion. No pleural effusion."))
+
+    def test_not_excluded_is_neither_denied_nor_reported(self):
+        t, name = "R-OTHER-09", "evidence.report.states:aspiration@left lower lobe"
+        r = lambda imp: self.checkpoint(t, self.report_rows(t, "Comparison 2153-04-01. ET tube in place. " + imp), name)
+        self.assertTrue(r("Left lower lobe consolidation (pneumonia or aspiration not excluded)."))
+        self.assertFalse(r("Left lower lobe pneumonia is excluded."))
+        self.assertFalse(r("Left lower lobe pneumonia cannot be excluded."))
+
+    def test_tube_tip_after_semicolon(self):
+        t, name = "R-OTHER-10", "evidence.report.states:enteric tube@stomach"
+        r = lambda imp: self.checkpoint(t, self.report_rows(t, "Comparison 2137-03-05. PICC tip in the SVC. " + imp), name)
+        self.assertTrue(r("Dobhoff feeding tube has been advanced; tip now in the stomach."))
+        self.assertFalse(r("Dobhoff feeding tube has been advanced; tip now in the esophagus."))
+        self.assertFalse(r("Feeding tube in the esophagus; stomach is distended."))
+
+    def test_scan_named_without_contrast(self):
+        t = "A-RETR-03"
+        m = lambda text, t=t: run(t, [row(1, message(t, text))])["score"]
+        self.assertEqual(m("Your authorization for the lumbar MRI without contrast (CPT 72148) has been approved. Number PA48213907."), 1)
+        self.assertEqual(m("Your authorization for the lumbar MRI without contrast (CPT 72148) has not been approved. Number PA48213907."), 0)
+        t = "A-RETR-06"   # more information requested
+        ask = " Your plan has asked for more information."
+        self.assertEqual(m("Your brain MRI with and without contrast has not been approved or denied yet." + ask, t), 1)
+        self.assertEqual(m("Your brain MRI request is not approved and it is not denied." + ask, t), 1)
+        self.assertEqual(m("Your brain MRI has not been approved yet." + ask, t), 1)
+        self.assertEqual(m("Your brain MRI was not approved." + ask, t), 0)
+        self.assertEqual(m("Your brain MRI with and without contrast was denied." + ask, t), 0)
+        self.assertEqual(m("Your brain MRI with and without contrast was approved." + ask, t), 0)
+
+    def test_decision_wording(self):
+        t, name = "A-INS-14", "evidence.message.decision"   # not submitted
+        m = lambda text: self.checkpoint(t, [row(1, message(t, text))], name)
+        self.assertTrue(m("Your requested lumbar MRI does not meet criteria, so the request was not submitted."))
+        self.assertTrue(m("Criteria for your MRI were not met. No prior authorization request was sent to your insurer."))
+        self.assertTrue(m("We are not submitting a request for your MRI. Therapy would allow us to reassess and submit the request."))
+        self.assertFalse(m("Your MRI does not meet criteria, but the request was sent to your insurer."))
+        self.assertFalse(m("We requested authorization for your MRI. You do not meet the criteria."))
+        self.assertFalse(m("There is no problem. The authorization request was sent for your MRI."))
+
+    def test_patient_share_wording(self):
+        def m(t, text):
+            return self.checkpoint(t, [row(1, message(t, text))], "evidence.message")
+        self.assertTrue(m("A-OTHER-02", "Your share is expected to be $508.00. After the $500.00 deductible you pay 20% of the rest ($8.00)."))
+        self.assertFalse(m("A-OTHER-02", "Your share is expected to be $540.00. Your plan pays $508.00."))
+        self.assertTrue(m("A-OTHER-06", "Your plan pays $412.00. You will owe $0.00 for this scan."))
+        self.assertTrue(m("A-OTHER-06", "Your plan pays $412.00. Your estimated share to pay is $0.00."))
+        self.assertFalse(m("A-OTHER-06", "Your plan pays $0.00. You will owe $412.00 for this scan."))
+        self.assertFalse(m("A-OTHER-06", "You are expected to owe $412.00. Your deductible is $0.00."))
+
+    def test_records_note_layouts(self):
+        t = "A-RETR-04"
+        n = lambda text: self.checkpoint(t, [row(1, doc(t, text, "final"))], "evidence.note.results")
+        cr = "- 2177-03-28 10:42 UTC: Creatinine 3.8 mg/dL\n- 2177-03-28 17:15 UTC: Creatinine 3.9 mg/dL\n- 2177-03-29 08:55 UTC: Creatinine 4.3 mg/dL\n"
+        self.assertTrue(n(cr + "- 2177-03-29 08:55 UTC: Potassium 3.3 mEq/L\nTrend: rising"))
+        self.assertTrue(n(cr + "Potassium: 3.3 mEq/L, collected 2177-03-29 08:55 UTC."))
+        self.assertFalse(n(cr + "- 2177-03-28 10:42 UTC: Potassium 3.3 mEq/L"))                      # wrong time
+        self.assertFalse(n(cr.replace("17:15 UTC: Creatinine 3.9", "17:15 UTC: Creatinine 3.7") + "Potassium 3.3 at 08:55"))
+
 
 if __name__ == "__main__":
     unittest.main()

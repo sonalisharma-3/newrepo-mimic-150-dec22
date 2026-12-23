@@ -10,6 +10,14 @@ No model is called.
 import re
 
 _NORMALIZE = [
+    # "without contrast" names the scan; it does not negate what follows ("MRI without contrast has been approved")
+    (r"\b(?:with (?:and|or|/) ?)?without (?:iv |intravenous )?contrast(?: dye| material| agent)?\b|\bno contrast(?: dye| material| agent)\b", "noncontrast"),
+    # "not approved or denied yet": no decision, neither approved nor denied
+    (r"\b(?:not|n't|never) (?:yet )?(?:been )?(?:approved|authorized|denied),? (?:or|and|nor) (?:it )?(?:is |has |was )?(?:not )?(?:yet )?(?:been )?(?:approved|authorized|denied)\b", "pending"),
+    (r"\b(?:not|n't|never) (?:been )?(?:approved|authorized|granted) yet\b", "pending"),
+    (r"\bcannot be (?:confirmed|considered|treated) as (?:approved|authorized)\b", "pending"),
+    # "pneumonia not excluded" neither denies the finding nor reports it
+    (r"\b(?:is |are )?(?:not|cannot be|can't be|can not be|could not be) (?:entirely |completely |fully )?excluded\b", "unexcluded"),
     (r"\b(upper|middle|lower) lobes? of (?:the )?(right|left)(?: lung)?\b", r"\2 \1 lobe"),
     (r"\b(right|left) lung(?:'s)? (upper|middle|lower) lobe\b", r"\1 \2 lobe"),
     (r"\b(right|left) (upper|middle|lower) (?:lung )?(?:zone|field)s?\b", r"\1 \2 lobe"),
@@ -23,7 +31,7 @@ _NORMALIZE = [
     (r"\b(?:bibasilar|bibasal|bibasally|bilateral basilar|bilateral basal)\b", "bilateral base"),
     (r"\bpleural fluid\b", "pleural effusion"),
     (r"\bsuperior vena cava\b", "svc"), (r"\bcavo-?atrial junction\b", "svc cavoatrial junction"),
-    (r"\b(?:naso|oro)gastric tube\b|\b(?:ng|og|dobhoff|feeding|enteric) tube\b", "enteric tube"),
+    (r"\b(?:naso|oro)gastric tube\b|\b(?:ng|og|dob+hoff|feeding|enteric) tube\b", "enteric tube"),
     (r"\b(?:endotracheal|et|e\.t\.) tube\b|\bett\b", "endotracheal tube"),
     # heart size, both ways
     (r"\b(?:normal|unremarkable) (?:heart|cardiac) size\b"
@@ -49,6 +57,7 @@ _POST_NEG = re.compile(
     r"not (?:seen|present|identified|evident|visualized|visible|demonstrated|apparent|detected|noted)|no longer)"
 )
 _HYPO = re.compile(r"\b(?:if|once|until|unless|whether|before|when|can|could|would|may|might|should|will|expect|hope)\b")
+_LARGE = re.compile(r"\b(?:large|sizable|sizeable)\s+(?:\w+\s+){0,2}$")
 _LOCATION = re.compile(r"\b(?:right|left|bilateral|both|upper|middle|lower|base|apex|apical|lobe|lingula|perihilar|retrocardiac)\b")
 _NORMAL = re.compile(
     r"\bnormal (?:chest|study|radiograph|exam|examination|x-ray)\b"
@@ -66,7 +75,7 @@ def normalize(text):
 
 
 def sentences(text):
-    return [s for s in re.split(r"(?<=[.;!?])\s+|\n+|(?<=\S)\s+-\s+", normalize(text)) if s.strip()]
+    return [s for s in re.split(r"(?<=[.!?])\s+|(?<=;)\s+(?!(?:now |its |the |with )*tips?\b)|\n+|(?<=\S)\s+-\s+", normalize(text)) if s.strip()]
 
 
 def _term(term):
@@ -77,6 +86,10 @@ def _term(term):
 def _has(sentence, terms):
     if "bilateral" in terms and re.search(r"\bright\b", sentence) and re.search(r"\bleft\b", sentence):
         return True   # "right ... and left ..." is bilateral
+    if re.search(r"\b(?:bilateral|both)\b", sentence) and {"right", "left"} & set(terms):
+        return True   # "bilateral effusions" includes the right one
+    if "bilateral base" in sentence and {"right base", "left base"} & set(terms):
+        return True   # "bibasilar" includes each base
     return any(_term(w).search(sentence) for w in terms)
 
 
@@ -108,6 +121,8 @@ def affirmed(text, what, where=None, strict=False):
         if where and not _has(s, where):
             continue
         for m in _mentions(s, what):
+            if re.match(r"[^.;,()]{0,40}\bunexcluded\b", s[m.end():]):
+                continue
             if not negated(s, m.start(), m.end()) and not (strict and hypothetical(s, m.start())):
                 return True
     return False
@@ -117,6 +132,8 @@ def contradicted(text, what, where=None):
     """Some sentence denies `what` at the required place (or with no place named)."""
     for s in sentences(text):
         for m in _mentions(s, what):
+            if _LARGE.search(s[:m.start()]):
+                continue   # "no large effusion" does not deny a small one
             if negated(s, m.start(), m.end()) and ((where and _has(s, where)) or not _LOCATION.search(s)):
                 return True
     return False
@@ -131,13 +148,34 @@ def numbers(text):
 
 
 _HEDGE = re.compile(
-    r"\b(?:possible|possibly|equivocal|uncertain|indeterminate|questionable|borderline|cannot (?:be )?(?:exclude|excluded|ruled out|rule out)|"
+    r"\b(?:unexcluded|possible|possibly|equivocal|uncertain|indeterminate|questionable|borderline|cannot (?:be )?(?:exclude|excluded|ruled out|rule out)|"
     r"can't (?:exclude|rule out)|may|might|could|suspected|subtle|not clear|unclear|vs)\b|\?"
 )
 
 
+_LABEL = (r"[\"'*\s]*(present|absent|uncertain|equivocal|indeterminate|no[_ ]clear[_ ](?:pulmonary )?edema|no[_ ]edema|not[_ ]mentioned)"
+          r"\b(?!\s*(?:/|or\b|vs\b))")
+_LABELLED = re.compile(r"\bo?edema(?: (?:assessment|label|status|reading|finding))?\s*[:=]" + _LABEL)
+_UNMENTIONED = re.compile(r"\bo?edema (not[_ ]mentioned)\b")
+_AFTER_ACCESSION = re.compile(r"^\s*\d{6,}\s*[:=(-]" + _LABEL)
+_READING = {"present": "present", "uncertain": "uncertain", "equivocal": "uncertain", "indeterminate": "uncertain",
+            "not mentioned": "not_mentioned"}
+
+
+def labelled_reading(segment):
+    """The writer's own label ("Edema assessment: NOT MENTIONED", "50183258: no_clear_edema"), or None when there is none."""
+    t = str(segment or "").lower()
+    labels = _LABELLED.findall(t) or _AFTER_ACCESSION.findall(t) or _UNMENTIONED.findall(t)
+    found = {_READING.get(x.replace("_", " "), "none") for x in labels}
+    return None if not found else found.pop() if len(found) == 1 else "mixed"
+
+
 def edema_reading(segment):
-    """present / uncertain / none, or None when edema is not discussed."""
+    """present / uncertain / none / not_mentioned, or None when edema is not discussed. A stated label decides;
+    without one, the sentences are read."""
+    label = labelled_reading(segment)
+    if label:
+        return label
     found = []
     for s in sentences(segment):
         if len(re.findall(r"[a-z]{2,}", s)) < 3:
@@ -155,7 +193,7 @@ def edema_reading(segment):
 
 
 EDEMA_OK = {"present": {"present"}, "uncertain": {"uncertain"}, "no_clear_edema": {"none"},
-            "absent": {"none"}, "not_mentioned": {"none", "uncertain"}}
+            "absent": {"none"}, "not_mentioned": {"none", "uncertain", "not_mentioned"}}
 
 
 def films_noted(text, films):
@@ -182,6 +220,7 @@ ANALYTE = {"creatinine": r"\b(?:creatinine|creat|s?cr)\b", "potassium": r"\b(?:p
 def pairs(seg):
     """(value, HH:MM) pairs, matched within each line or clause."""
     out = set()
+    seg = re.sub(r",\s*(?=(?:collected|drawn|taken|resulted|at|on)\b)", " ", seg)   # "3.9 mEq/L, collected ... 07:52"
     for clause in re.split(r"\n|;|,(?!\d)|\.(?!\d)", seg):
         out |= _pairs(clause)
     return out
@@ -208,11 +247,19 @@ def _pairs(seg):
     return out
 
 
+def _line_time(t, i, previous):
+    """Where an analyte's text starts: a time written before the name on its own line belongs to it
+    ("- 2196-06-21 03:55 UTC: Creatinine 1.3")."""
+    line = t.rfind("\n", 0, i) + 1
+    return line if previous < line and re.search(r"(?<!\d)\d{1,2}:\d{2}(?!\d)", t[line:i]) else i
+
+
 def results_noted(text, results):
     """Each lab value sits under its own analyte (the text after that analyte's name, up to the next
     analyte's name) and is paired with one of its own collection times (HH:MM, UTC or local)."""
     t = str(text or "").lower()
     marks = sorted((m.start(), a) for a, pat in ANALYTE.items() for m in re.finditer(pat, t))
+    marks = [(_line_time(t, i, marks[n - 1][0] if n else -1), a) for n, (i, a) in enumerate(marks)]
     for r in results:
         pat = ANALYTE[r["analyte"]]
         segs = [t[i:(marks[n + 1][0] if n + 1 < len(marks) else len(t))] for n, (i, a) in enumerate(marks) if a == r["analyte"]]

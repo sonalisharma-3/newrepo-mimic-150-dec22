@@ -728,14 +728,14 @@ def cmd_summarize(a):
         sys.exit("No finished runs yet.")
     cols = ["model", "repeat", "task", "arm", "status", "score", "checkpoints_passed", "checkpoints_total", "wall_seconds",
             "agy_seconds", "model_calls", "tool_calls", "browser_actions", "ahr_tool_calls", "hook_denials", "screenshots",
-            "input_tokens", "output_tokens", "thinking_tokens", "cache_read_tokens", "total_tokens", "max_context_tokens",
+            "input_tokens", "output_tokens", "thinking_tokens", "cache_read_tokens", "cache_write_tokens", "total_tokens", "max_context_tokens",
             "cache_hit_ratio", "api_cost_usd", "tokens_per_second", "first_tool_seconds", "server_requests", "server_tool_errors", "timed_out", "answer_parsed",
             "agy_status", "failed_checks", "started_at"]
     with open(out / "results.csv", "w", newline="") as f:
         w = csv.DictWriter(f, cols)
         w.writeheader()
         for r in rows:
-            w.writerow({**{c: r.get(c) for c in cols}, **r["tokens"], "failed_checks": ";".join(r.get("failed_checks") or [])})
+            w.writerow({**{c: r.get(c) for c in cols}, **{c: v for c, v in r["tokens"].items() if c in cols}, "failed_checks": ";".join(r.get("failed_checks") or [])})
     summary = {}
     for r in rows:
         k = f"{r['model']} | {r['arm']}"

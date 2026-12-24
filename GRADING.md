@@ -173,7 +173,9 @@ Reading failed runs showed correct text being rejected for how it was worded. No
 - **Request decisions.** "Not submitting" and "no request was sent" state that nothing was submitted. "Your requested MRI" is not a claim that a request was sent.
 - **Lab notes.** A time may come before the analyte on its line, or after a comma ("3.9 mEq/L, collected 07:52").
 
-Each fix has tests for the correct wording and for similar wrong wording that must still fail.
+- **Drafts written through the tools.** On draft tasks, a preliminary DiagnosticReport counts as a draft. A document's description, and the title of an attachment with no data, count as part of its text.
+
+Each wording fix has tests for the correct wording and for similar wrong wording that must still fail.
 
 To score saved runs again with the current grader (no model calls):
 

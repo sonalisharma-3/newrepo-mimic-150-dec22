@@ -48,6 +48,12 @@ export const COMBINED = {
       dryRun: { type: 'boolean', description: 'true: only check, never write' } } },
     async run(call, a) {
       const target = pick(a, ['resourceType', 'id', 'ref', 'method', 'operation', 'body']);
+      // Same rule as the chart's "New care task" form: a new task must say who it is assigned to.
+      const type = a.resourceType || a.body?.resourceType;
+      const creating = !a.operation && !a.id && !a.ref && String(a.method || 'POST').toUpperCase() === 'POST';
+      if (type === 'Task' && creating && !String(a.body?.owner?.display || a.body?.owner?.reference || '').trim()) {
+        return { written: false, blockedBecause: 'a new Task needs an owner: who it is assigned to, as body.owner = { "display": "<team or person, e.g. Referral coordinator>" }' };
+      }
       const check = await call('opus:write_preflight', { ...target, ...pick(a, ['expectedVersion']) });
       const blocked = failed(check) ? 'the check itself failed'
         : check.roleCheck?.allowed === false ? `role ${check.roleCheck.role} may not do this (roles that may: ${(check.roleCheck.rolesThatMay || []).join(', ')})`

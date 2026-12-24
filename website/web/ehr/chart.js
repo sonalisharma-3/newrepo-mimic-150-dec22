@@ -725,7 +725,7 @@ export async function renderChart({ patientId, activity, sub, query, go, render,
         btn('Book follow-up', { small: true, write: true, perm: ['Appointment', 'create'], testid: 'order-book-appointment', onClick: bookPatientAppointment }),
         btn('New care task', { small: true, write: true, perm: ['Task', 'create'], testid: 'order-new-task', onClick: () => formDialog({ title: 'New care coordination task', testid: 'care-task-form', submitLabel: 'Create task', fields: [
           { name: 'description', label: 'Task description', required: true, wide: true, placeholder: 'Follow-up, referral, or care coordination action' },
-          { name: 'owner', label: 'Assigned to (owner)', placeholder: 'e.g. Primary care / Endocrinology / Care coordinator' },
+          { name: 'owner', label: 'Assigned to (owner)', required: true, placeholder: 'e.g. Primary care / Endocrinology / Care coordinator' },
           { name: 'priority', label: 'Priority', type: 'select', options: ['routine', 'urgent', 'stat'], value: 'routine' },
         ], onSubmit: async (v) => { await fhir.create({ resourceType: 'Task', status: 'requested', intent: 'order', priority: v.priority || 'routine', code: { coding: [{ system: 'urn:hospital-desktop:task', code: 'care-coordination' }], text: 'Care coordination' }, description: v.description, for: subject, requester: { display: identity.display }, ...(v.owner ? { owner: { display: v.owner } } : {}), authoredOn: now() }); done('Care task created'); } }) })));
     const orderCard = (o) => {

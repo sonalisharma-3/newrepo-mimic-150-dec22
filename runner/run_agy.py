@@ -12,6 +12,7 @@ Runs are written outside the repo (default ~/mimic150-runs), one folder per run:
   <out>/<model>/rep<k>/<task>/<arm>/       answer.json changes.json trace.json run.json  (from the grader)
   <out>/<model>/rep<k>/<task>/<arm>/agent/  prompt, agy stream, full transcript, hook log, screenshots,
                                             browser trace, metrics.json
+Model names: ids from `agy models` run in agy; cc-<claude model>-<effort> in Claude Code; cx-<gpt model>-<effort> in Codex.
 A finished run is never repeated; re-running the same command resumes where it stopped.
 """
 import argparse, concurrent.futures as cf, csv, datetime as dt, json, os, re, shutil, signal, subprocess, sys, threading, time
@@ -30,6 +31,39 @@ BLOCKED_BROWSER = ["browser_evaluate", "browser_run_code", "browser_run_code_uns
 
 def is_cc(model):
     return model.startswith("cc-")
+
+
+# Models named "cx-<gpt model>-<effort>" (e.g. cx-gpt-6.3-astra-medium) run in Codex on your ChatGPT plan, the same way.
+CODEX = shutil.which("codex") or str(next(iter(sorted(Path.home().glob(".nvm/versions/node/v2*/bin/codex"))), "codex"))
+CODEX_OFF = ["shell_tool", "unified_exec", "apps", "browser_use", "browser_use_external", "browser_use_full_cdp_access", "in_app_browser",
+             "computer_use", "image_generation", "multi_agent", "plugins", "memories", "hooks", "goals", "tool_suggest", "view_image", "sleep_tool"]
+
+
+def is_cx(model):
+    return model.startswith("cx-")
+
+
+def codex_cmd(model, servers, off):
+    """Codex with only this run's MCP servers: no shell, files, web, plugins, memory or user settings; ChatGPT login only."""
+    base, effort = cc_parts(model)
+    q = json.dumps   # JSON strings and lists are valid TOML
+    conf = [f"model_reasoning_effort={q(effort)}", 'web_search="disabled"', 'approval_policy="never"', 'forced_login_method="chatgpt"']
+    for name, v in servers.items():
+        k = f"mcp_servers.{name}."
+        conf += [k + 'default_tools_approval_mode="approve"', k + "startup_timeout_sec=60", k + "tool_timeout_sec=120", k + "required=true"]
+        if "url" in v:
+            conf.append(k + "url=" + q(v["url"]))
+        else:
+            env = "{" + ", ".join(f"{a} = {q(b)}" for a, b in v["env"].items()) + "}"
+            conf += [k + "command=" + q(v["command"]), k + "args=" + q(v["args"]), k + "env=" + env,
+                     k + "disabled_tools=" + q(BLOCKED_BROWSER + (["browser_take_screenshot"] if off else []))]
+    cmd = [CODEX, "exec", "--json", "--ephemeral", "--ignore-user-config", "--ignore-rules", "--skip-git-repo-check",
+           "--no-subagents", "-s", "read-only", "-m", base]
+    for f in CODEX_OFF:
+        cmd += ["--disable", f]
+    for c in conf:
+        cmd += ["-c", c]
+    return cmd + ["-"]
 
 
 def cc_parts(model):
@@ -96,6 +130,15 @@ def model_words(agent):
                 for b in e.get("message", {}).get("content", []):
                     if b.get("type") in ("text", "thinking"):
                         parts.append(b.get("text") or b.get("thinking") or "")
+    x = agent / "codex_stream.jsonl"
+    if x.exists():
+        for line in x.read_text(errors="replace").splitlines():
+            try:
+                it = json.loads(line).get("item") or {}
+            except ValueError:
+                continue
+            if it.get("type") in ("agent_message", "reasoning"):
+                parts.append(it.get("text") or "")
     if (agent / "response.txt").exists():
         parts.append((agent / "response.txt").read_text(errors="replace"))
     return "\n".join(parts)
@@ -345,6 +388,49 @@ def cc_translate(agent):
     (agent / "stream.jsonl").write_text("".join(json.dumps(x) + "\n" for x in ev))
 
 
+def cx_translate(agent, seconds):
+    """Codex's stream (codex_stream.jsonl) rewritten as agy-style events (stream.jsonl). The original is kept. Codex reports
+    tokens once per run, not per model call; its input_tokens include cached ones and its output_tokens include reasoning."""
+    ev, steps, thread, usage, text, error = [], [], None, None, "", None
+    for line in (agent / "codex_stream.jsonl").read_text(errors="replace").splitlines():
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        t, it = e.get("type"), e.get("item") or {}
+        if t == "thread.started":
+            thread = e.get("thread_id")
+        elif t == "item.completed" and it.get("type") == "agent_message":
+            text = it.get("text") or ""
+        elif t == "item.completed" and it.get("type") == "mcp_tool_call":
+            st = {"step_index": len(steps), "state": "DONE", "step_type": "tool", "tool_name": "call_mcp_tool",
+                  "tool_info": {"name": "call_mcp_tool", "parameters": {"ServerName": it.get("server"), "ToolName": it.get("tool"), "Arguments": it.get("arguments")}}}
+            if it.get("error") or it.get("status") == "failed" or (it.get("result") or {}).get("isError"):
+                st["error"] = True
+            steps.append(st)
+        elif t == "item.completed" and it.get("type") in ("command_execution", "web_search", "file_change"):   # must never happen
+            steps.append({"step_index": len(steps), "state": "DONE", "step_type": "tool", "tool_name": it["type"], "tool_info": {"name": it["type"]}})
+        elif t == "turn.completed":
+            usage = e.get("usage") or {}
+        elif t == "turn.failed":
+            error = (e.get("error") or {}).get("message") or "turn failed"
+        elif t == "error":
+            error = e.get("message") or "error"
+    ev.append({"event": "init", "conversation_id": thread, "init": {"harness": "codex"}})
+    if usage is not None:
+        cached, written = usage.get("cached_input_tokens", 0), usage.get("cache_write_input_tokens", 0)
+        inp, outp = usage.get("input_tokens", 0) - cached, usage.get("output_tokens", 0)
+        steps.append({"step_index": len(steps), "state": "DONE", "step_type": "model", "usage": {
+            "input_tokens": inp, "output_tokens": outp, "thinking_tokens": usage.get("reasoning_output_tokens", 0),
+            "cache_read_tokens": cached, "total_tokens": inp + outp}})
+        error = None
+    ev += [{"event": "step_update", "step_update": s} for s in steps]
+    if usage is not None or error:
+        ev.append({"event": "result", "result": {"status": "ERROR" if error else "SUCCESS", "response": "" if error else text, "error": error,
+                   "conversation_id": thread, "duration_seconds": round(seconds, 3), "usage": usage}})
+    (agent / "stream.jsonl").write_text("".join(json.dumps(x) + "\n" for x in ev))
+
+
 def metrics_for(run_dir, meta, prices):
     agent = run_dir / "agent"
     init, result, steps = parse_stream(agent / "stream.jsonl") if (agent / "stream.jsonl").exists() else ({}, {}, [])
@@ -391,9 +477,9 @@ def metrics_for(run_dir, meta, prices):
         "agy_status": result.get("status"), "agy_exit_code": meta.get("agy_exit_code"),
         "timed_out": meta.get("timed_out", False),
         "agy_seconds": result.get("duration_seconds"), "num_turns": result.get("num_turns"),
-        "model_calls": len(calls), "steps": len(steps), "tool_calls": len(tools), "tool_errors": tool_errors,
+        "model_calls": None if is_cx(meta["model"]) else len(calls), "steps": len(steps), "tool_calls": len(tools), "tool_errors": tool_errors,
         "tokens": tok, "tokens_reported_by_agy_result": result.get("usage"),
-        "max_context_tokens": max(ctx) if ctx else 0,
+        "max_context_tokens": None if is_cx(meta["model"]) else max(ctx) if ctx else 0,   # Codex reports run totals only
         "cache_hit_ratio": round(tok["cache_read_tokens"] / (tok["input_tokens"] + tok["cache_read_tokens"]), 4) if (tok["input_tokens"] + tok["cache_read_tokens"]) else None,
         "api_cost_usd": cost["total"] if cost else None, "api_cost_breakdown": cost,
         "cost_reported_by_claude_code": result.get("total_cost_usd"),
@@ -421,7 +507,7 @@ def metrics_for(run_dir, meta, prices):
 
 def price_for(prices, model):
     """Prices are per model family; effort suffixes (-low/-medium/-high/-xhigh) share their family's price."""
-    model = model[3:] if is_cc(model) else model
+    model = model[3:] if is_cc(model) or is_cx(model) else model
     if model in prices:
         return prices[model]
     base = re.sub(r"-(low|medium|high|xhigh|max)$", "", model)
@@ -529,12 +615,21 @@ def run_one(task_id, arm, model, rep, out, minutes, prices):
                "--disable-slash-commands", "--no-session-persistence", "--permission-mode", "dontAsk",
                "--allowedTools", "mcp__ehrbrowser", *(["mcp__ahr"] if arm == "ahr" else []),
                "--disallowedTools", *[f"mcp__ehrbrowser__{t}" for t in blocked]]
+    if is_cx(model):
+        aenv = {k: v for k, v in os.environ.items() if not k.startswith(("OPENAI_", "CODEX_"))}   # the ChatGPT plan login only, never an API key
+        aenv["PATH"] = f"{NODE_BIN}:{os.environ.get('PATH', '')}"
+        benv = {"PATH": aenv["PATH"], "HOME": str(Path.home()), "npm_config_cache": str(Path.home() / ".npm"),
+                "NODE_OPTIONS": "--no-network-family-autoselection", "PLAYWRIGHT_BROWSERS_PATH": str(Path.home() / "Library/Caches/ms-playwright")}
+        cx = {"ehrbrowser": {**browser, "env": benv}}
+        if arm == "ahr":
+            cx["ahr"] = {"url": tools_url}
+        cmd = codex_cmd(model, cx, off)
     started = dt.datetime.now(dt.timezone.utc)
     log(f"START {model} {task_id} {arm} rep{rep}")
     timed_out = False
-    out_file = agent / ("claude_stream.jsonl" if is_cc(model) else "stream.jsonl")
+    out_file = agent / ("claude_stream.jsonl" if is_cc(model) else "codex_stream.jsonl" if is_cx(model) else "stream.jsonl")
     with open(out_file, "w") as so, open(agent / "stderr.txt", "w") as se, open(agent / "prompt.txt") as si:
-        p = subprocess.Popen(cmd, cwd=ws, env=aenv, stdout=so, stderr=se, stdin=si if is_cc(model) else subprocess.DEVNULL,
+        p = subprocess.Popen(cmd, cwd=ws, env=aenv, stdout=so, stderr=se, stdin=si if is_cc(model) or is_cx(model) else subprocess.DEVNULL,
                              start_new_session=True)
         try:
             code = p.wait(timeout=minutes * 60 + 30)  # strict: agy's own limit plus 30 s to write its result
@@ -543,6 +638,9 @@ def run_one(task_id, arm, model, rep, out, minutes, prices):
             os.killpg(p.pid, signal.SIGKILL)
             code = p.wait()
     ended = dt.datetime.now(dt.timezone.utc)
+    if is_cx(model):
+        cx_translate(agent, (ended - started).total_seconds())
+        (agent / "billing.txt").write_text("Codex forced_login_method: chatgpt (ChatGPT plan; no API key in the environment)\n")
     if is_cc(model):
         cc_translate(agent)
         # Plan check: Claude Code reports how it signed in. "none" means your Claude subscription login, not an API key.
@@ -617,8 +715,8 @@ def run_one(task_id, arm, model, rep, out, minutes, prices):
             "started_at": started.isoformat(), "ended_at": ended.isoformat(),
             "wall_seconds": round((ended - started).total_seconds(), 3), "time_limit_minutes": minutes,
             "agy_exit_code": code, "timed_out": timed_out, "answer_parsed": has_json,
-            "harness": "claude-code" if is_cc(model) else "agy",
-            "agy_version": CLAUDE_VERSION if is_cc(model) else AGY_VERSION, "playwright_mcp": PLAYWRIGHT_MCP, "runner_version": RUNNER_VERSION,
+            "harness": "claude-code" if is_cc(model) else "codex" if is_cx(model) else "agy",
+            "agy_version": CLAUDE_VERSION if is_cc(model) else CODEX_VERSION if is_cx(model) else AGY_VERSION, "playwright_mcp": PLAYWRIGHT_MCP, "runner_version": RUNNER_VERSION,
             "benchmark_commit": BENCH_COMMIT}
     if off:   # nothing visual is kept
         for f in (run_dir / "agent").rglob("*"):
@@ -633,7 +731,7 @@ def run_one(task_id, arm, model, rep, out, minutes, prices):
     if is_cc(model):   # Claude Code reports the plan's limits in its stream
         rl = [l for l in (agent / "claude_stream.jsonl").read_text(errors="replace").splitlines() if '"rate_limit_event"' in l]
         (agent / "plan_usage.txt").write_text("Claude plan limit events during this run:\n" + "\n".join(rl[-5:]))
-    else:
+    elif not is_cx(model):
         (agent / "plan_usage.txt").write_text(f"after this run ({dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M:%S} UTC):\n" + sh([AGY, "usage"]).stdout)
     alerts = watch(run_dir, m)
     (agent / "alerts.json").write_text(json.dumps(alerts, indent=1))
@@ -797,13 +895,13 @@ def cmd_report(a):
         r.update(timed_out=bool(m.get("timed_out")), shots=m.get("screenshots") or 0,
                  cp=(m.get("checkpoints_passed") or 0) / m["checkpoints_total"] if m.get("checkpoints_total") else 0.0)
     def pretty(model):
-        cc = is_cc(model)
-        model = model[3:] if cc else model
+        cc, cx = is_cc(model), is_cx(model)
+        model = model[3:] if cc or cx else model
         base = re.sub(r"-(low|medium|high|xhigh|max)$", "", model)
         effort = model[len(base) + 1:]
         name = {"claude-opus-5-5": "Claude Opus 5.5", "claude-sonnet-5-5": "Claude Sonnet 5.5", "claude-fable-5-2": "Claude Fable 5.2"}.get(
-            base, " ".join(w.capitalize() for w in base.split("-")))
-        return (f"{name} ({effort})" if effort else name) + (" · Claude Code" if cc else "")
+            base, " ".join(w.capitalize() for w in base.split("-")).replace("Gpt ", "GPT-"))
+        return (f"{name} ({effort})" if effort else name) + (" · Claude Code" if cc else " · Codex" if cx else "")
     avg = lambda g, k: sum(r[k] for r in g) / len(g) if g else None
     def k_(x):
         return "—" if x is None else (f"{x / 1000:,.0f}k" if x >= 10000 else f"{x:,.0f}")
@@ -907,6 +1005,7 @@ def cmd_check(a):
 
 AGY_VERSION = sh([AGY, "--version"]).stdout.strip() if Path(AGY).exists() else None
 CLAUDE_VERSION = sh([CLAUDE, "--version"]).stdout.strip() if Path(CLAUDE).exists() else None
+CODEX_VERSION = sh([CODEX, "--version"]).stdout.strip() if Path(CODEX).exists() else None
 BENCH_COMMIT = sh(["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"]).stdout.strip() or None
 
 if __name__ == "__main__":

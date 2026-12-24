@@ -307,11 +307,31 @@ def convert(task, r, auths, pairs, appealed=frozenset()):
         codes = b.get("code", {}).get("coding", [])
         if codes:
             e.update(kind="order", code=str(codes[0]["code"]))
+    elif (
+        kind == "DiagnosticReport"
+        and b.get("status") == "preliminary"
+        and TASKS[task]["family"].startswith("A4-")
+    ):
+        # A draft report written as a preliminary DiagnosticReport (the API arm can write one) counts like a draft note.
+        parts = [b.get("conclusion") or ""]
+        for f in b.get("presentedForm", []):
+            try:
+                parts.append(base64.b64decode(f.get("data", ""), validate=True).decode("utf8"))
+            except (ValueError, UnicodeDecodeError):
+                parts.append(f.get("title") or "")
+        e.update(kind="draft", text=" ".join(p for p in parts if p))
     elif kind == "DocumentReference" and b.get("status") == "current":
-        text = " ".join(
-            base64.b64decode(c["attachment"]["data"], validate=True).decode("utf8")
-            for c in b.get("content", [])
-        )
+        # The text is the attachment data; an attachment with no data contributes its title, and the description is kept too.
+        parts = []
+        for c in b.get("content", []):
+            att = c.get("attachment") or {}
+            if att.get("data"):
+                parts.append(base64.b64decode(att["data"], validate=True).decode("utf8"))
+            elif att.get("title"):
+                parts.append(att["title"])
+        if b.get("description"):
+            parts.append(b["description"])
+        text = " ".join(parts)
         e.update(
             kind="draft"
             if TASKS[task]["family"].startswith("A4-") and b.get("docStatus") == "preliminary"

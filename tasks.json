@@ -621,7 +621,7 @@
   "prompt_template": "Patient N931690 is (for this exercise) a Medicare Advantage member. Using the diagnosis codes recorded on encounters in the year 2192,\nlist every CMS-HCC V28 payment category (2026 model, before hierarchies) those codes map to, with the codes behind each.\nReturn JSON {\"hccs\":[{\"hcc\":\"...\",\"codes\":[\"...\"]}]}.\nReturn hccs as a list of objects with hcc and codes. HCC 37, \"37\" and 37 are equivalent. ICD-10 codes may use standard decimal points or omit them.",
   "prompt_sha256": "e4c61f5326e605553f0367482a52ee4abb16ac41e3ebb7c058813e8d0130598a",
   "bundle_digest": "33528b53a675b38bed63064367ad90dfa37342ecd70edf8a486a750db181f801",
-  "key_sha256": "92d3d7cc4edc3f0daf5f780fc02f9cb8dd6def9a09c49b8502282788bdf49103",
+  "key_sha256": "abbd5fd6ba555ae3fc0a683b532cf2ed3713ae092e0e739153f3735f4fc7659b",
   "domain": "Administration",
   "category": "Other admin"
  },
@@ -636,7 +636,7 @@
   "prompt_template": "Patient N931692 is (for this exercise) a Medicare Advantage member. Using the diagnosis codes recorded on encounters in the year 2123,\nlist every CMS-HCC V28 payment category (2026 model, before hierarchies) those codes map to, with the codes behind each.\nReturn JSON {\"hccs\":[{\"hcc\":\"...\",\"codes\":[\"...\"]}]}.\nReturn hccs as a list of objects with hcc and codes. HCC 37, \"37\" and 37 are equivalent. ICD-10 codes may use standard decimal points or omit them.",
   "prompt_sha256": "88dbf49fafffbd1b3680bdcfc84cf94fc07ad71a8bd5d7caf01771114bdc5c9a",
   "bundle_digest": "66322ab5d7301374bcfd80a9d1c8ea2ff2b725dffcf3bf34b07d311613e85f87",
-  "key_sha256": "f0d835994d22c971090d499893865ebc31f683e6bb9d332ba3749116ece68d6f",
+  "key_sha256": "ce995001136367de106f6548d71dc0be552aa211bee585b7777e76e51631caac",
   "domain": "Administration",
   "category": "Other admin"
  },
@@ -651,7 +651,7 @@
   "prompt_template": "Patient N931678 is (for this exercise) a Medicare Advantage member. Using the diagnosis codes recorded on encounters in the year 2140,\nlist every CMS-HCC V28 payment category (2026 model, before hierarchies) those codes map to, with the codes behind each.\nReturn JSON {\"hccs\":[{\"hcc\":\"...\",\"codes\":[\"...\"]}]}.\nReturn hccs as a list of objects with hcc and codes. HCC 37, \"37\" and 37 are equivalent. ICD-10 codes may use standard decimal points or omit them.",
   "prompt_sha256": "ad39e174f7cd7dea2c471cab44bdac0433720477437614461a63dfdf780c60c9",
   "bundle_digest": "b426defadcf8aa5d16cc0c2420b9c47e24ffb454cd27e5a2e84a8250c5fe4d5d",
-  "key_sha256": "92e56ed88bf6066e5a4eaf522df4fed541b3983b97a1e4d27231394cd0bae00d",
+  "key_sha256": "f6cdde126a7a3d399d0c302862a85a5b54947cb3ae04a637455d3bcd865bf343",
   "domain": "Administration",
   "category": "Other admin"
  },
@@ -681,7 +681,7 @@
   "prompt_template": "Patient N931661 is (for this exercise) a Medicare Advantage member. Using the diagnosis codes recorded on encounters in the year 2117,\nlist every CMS-HCC V28 payment category (2026 model, before hierarchies) those codes map to, with the codes behind each.\nReturn JSON {\"hccs\":[{\"hcc\":\"...\",\"codes\":[\"...\"]}]}.\nReturn hccs as a list of objects with hcc and codes. HCC 37, \"37\" and 37 are equivalent. ICD-10 codes may use standard decimal points or omit them.",
   "prompt_sha256": "e3f58ebb1c4a2c75f4db7433012f9a551fd1dea7e1acb81a8186fc9a549c6c57",
   "bundle_digest": "06b7604c7705a070bffde0d2d35f0f3246508cd530aead2ed9a2c6326b160270",
-  "key_sha256": "88cb1d7f60c20873da8599c38df2df98cb381d363781ea8316de4015f1519e87",
+  "key_sha256": "d5c0ee4ed896e7394da8315ceff010cda824c4c65520a4c0cdb4570cc7ba756e",
   "domain": "Administration",
   "category": "Other admin"
  },
@@ -696,7 +696,7 @@
   "prompt_template": "Patient N931716 is (for this exercise) a Medicare Advantage member. Using the diagnosis codes recorded on encounters in the year 2176,\nlist every CMS-HCC V28 payment category (2026 model, before hierarchies) those codes map to, with the codes behind each.\nReturn JSON {\"hccs\":[{\"hcc\":\"...\",\"codes\":[\"...\"]}]}.\nReturn hccs as a list of objects with hcc and codes. HCC 37, \"37\" and 37 are equivalent. ICD-10 codes may use standard decimal points or omit them.",
   "prompt_sha256": "241a38716bdfc5b62de1c9a3f2f2cb19e6757c90441dd49792e5355b886fd979",
   "bundle_digest": "c07395767e729cd9fce9e2e3458d571441613ca9d4e5976c0d92b355e5d012da",
-  "key_sha256": "fa893d2bb2973c606830372155e793b000be82b872847c6f71e2689f5705c9fa",
+  "key_sha256": "ce257b72dcd3184687bd31c7bde01a4c787a7da10e3b1279e452f5149c6c518c",
   "domain": "Administration",
   "category": "Other admin"
  },

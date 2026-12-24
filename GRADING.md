@@ -177,6 +177,10 @@ Reading failed runs showed correct text being rejected for how it was worded. No
 
 Each wording fix has tests for the correct wording and for similar wrong wording that must still fail.
 
+### Billing-code keys (A-OTHER-15, 16, 17, 19 and 20)
+
+These keys asked for codes that are not in the patient's chart: E10.10 and S72.142A (15), I26.92 (16), A41.9 (17), I62.01 (19) and I50.9 (20). They were removed, and F50.01, which is in the chart, was added to 16. Every code on the year's encounters was checked against the 2026 CMS-HCC V28 mapping. No run's pass or fail changed; the checkpoint counts did.
+
 To score saved runs again with the current grader (no model calls):
 
     python3 grader/rescore.py ~/mimic150-runs            # compare only

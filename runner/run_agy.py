@@ -12,7 +12,7 @@ Runs are written outside the repo (default ~/mimic150-runs), one folder per run:
   <out>/<model>/rep<k>/<task>/<arm>/       answer.json changes.json trace.json run.json  (from the grader)
   <out>/<model>/rep<k>/<task>/<arm>/agent/  prompt, agy stream, full transcript, hook log, screenshots,
                                             browser trace, metrics.json
-Model names: ids from `agy models` run in agy; cc-<claude model>-<effort> in Claude Code; cx-<gpt model>-<effort> in Codex.
+Model names: ids from `agy models`, cc-<claude model>-<effort>, or cx-<gpt model>-<effort>.
 A finished run is never repeated; re-running the same command resumes where it stopped.
 """
 import argparse, concurrent.futures as cf, csv, datetime as dt, json, os, re, shutil, signal, subprocess, sys, threading, time
@@ -483,8 +483,8 @@ def metrics_for(run_dir, meta, prices):
         "cache_hit_ratio": round(tok["cache_read_tokens"] / (tok["input_tokens"] + tok["cache_read_tokens"]), 4) if (tok["input_tokens"] + tok["cache_read_tokens"]) else None,
         "api_cost_usd": cost["total"] if cost else None, "api_cost_breakdown": cost,
         "cost_reported_by_claude_code": result.get("total_cost_usd"),
-        "cost_note": "api_cost_usd = this run's real token counts (from agy or Claude Code) x the model's official API price per token (prices.json). "
-                     "Runs use a subscription plan, never an API key: the agy plan with paid AI credits off, or for Claude Code your Claude subscription (agent/billing.txt). Plan usage around each run is in agent/plan_usage.txt.",
+        "cost_note": "api_cost_usd = this run's real token counts x the model's official API price per token (prices.json). "
+                     "Runs use a subscription plan, never an API key: the agy plan with paid AI credits off, or your Claude or ChatGPT subscription (agent/billing.txt). Plan usage around each run is in agent/plan_usage.txt.",
         "paid_ai_credits": False,
         "tokens_per_second": round(tok["output_tokens"] / result["duration_seconds"], 2) if result.get("duration_seconds") else None,
         "first_tool_seconds": first_tool_seconds(steps),
@@ -901,7 +901,8 @@ def cmd_report(a):
         effort = model[len(base) + 1:]
         name = {"claude-opus-5-5": "Claude Opus 5.5", "claude-sonnet-5-5": "Claude Sonnet 5.5", "claude-fable-5-2": "Claude Fable 5.2"}.get(
             base, " ".join(w.capitalize() for w in base.split("-")).replace("Gpt ", "GPT-"))
-        return (f"{name} ({effort})" if effort else name) + (" · Claude Code" if cc else " · Codex" if cx else "")
+        early = not cc and base.startswith("claude-")   # 7 first trial runs, before the full Claude runs
+        return f"{name} ({effort}{', early trial' if early else ''})" if effort else name
     avg = lambda g, k: sum(r[k] for r in g) / len(g) if g else None
     def k_(x):
         return "—" if x is None else (f"{x / 1000:,.0f}k" if x >= 10000 else f"{x:,.0f}")
